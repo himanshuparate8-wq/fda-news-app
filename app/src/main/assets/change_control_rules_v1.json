@@ -1,0 +1,3942 @@
+{
+  "packVersion": "2026.12.1",
+  "lastVerifiedDate": "2026-12-30",
+  "validatedScope": "Generic oral solid dosage forms (immediate-release and modified-release tablets/capsules) across US FDA, EU EMA/EC, and Health Canada.",
+  "sources": [
+    {
+      "id": "us_21cfr314_70",
+      "market": "US",
+      "authority": "US FDA",
+      "title": "21 CFR 314.70 — Supplements and other changes to an approved NDA (applied to ANDAs via 21 CFR 314.97)",
+      "version": "Current eCFR",
+      "effectiveDate": "Current",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-B/section-314.70",
+      "lastVerifiedDate": "2026-12-30"
+    },
+    {
+      "id": "us_fda_2004",
+      "market": "US",
+      "authority": "US FDA CDER",
+      "title": "Guidance for Industry: Changes to an Approved NDA or ANDA (Revision 1)",
+      "version": "April 2004, Rev. 1",
+      "effectiveDate": "2004-04",
+      "url": "https://www.fda.gov/media/71846/download",
+      "lastVerifiedDate": "2026-12-30"
+    },
+    {
+      "id": "us_supac_ir",
+      "market": "US",
+      "authority": "US FDA CDER",
+      "title": "SUPAC-IR: Immediate Release Solid Oral Dosage Forms — Scale-Up and Postapproval Changes",
+      "version": "November 1995",
+      "effectiveDate": "1995-11",
+      "url": "https://www.fda.gov/media/70949/download",
+      "lastVerifiedDate": "2026-12-30"
+    },
+    {
+      "id": "us_supac_mr",
+      "market": "US",
+      "authority": "US FDA CDER",
+      "title": "SUPAC-MR: Modified Release Solid Oral Dosage Forms — Scale-Up and Postapproval Changes",
+      "version": "September 1997",
+      "effectiveDate": "1997-09",
+      "url": "https://www.fda.gov/media/70956/download",
+      "lastVerifiedDate": "2026-12-30"
+    },
+    {
+      "id": "eu_reg_1234",
+      "market": "EU",
+      "authority": "European Commission",
+      "title": "Commission Regulation (EC) No 1234/2008 concerning variations (consolidated as amended by Delegated Regulation (EU) 2024/1701)",
+      "version": "Consolidated 2025-01-01",
+      "effectiveDate": "2025-01-01",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02008R1234-20250101",
+      "lastVerifiedDate": "2026-12-30"
+    },
+    {
+      "id": "eu_guidelines_2025",
+      "market": "EU",
+      "authority": "European Commission / EMA",
+      "title": "EC Variations Classification Guidelines C/2025/5045 (Chapter Q Quality codes)",
+      "version": "C/2025/5045 (22 Sep 2025)",
+      "effectiveDate": "2026-01-15",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025XC05045",
+      "lastVerifiedDate": "2026-12-30"
+    },
+    {
+      "id": "ca_post_noc_quality",
+      "market": "CA",
+      "authority": "Health Canada",
+      "title": "Guidance Document: Post-Notice of Compliance (NOC) Changes — Quality Document (Appendix 1: Human Pharmaceuticals)",
+      "version": "Revised 2019-06-26 (Effective 2019-07-31)",
+      "effectiveDate": "2019-07-31",
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/post-notice-compliance-changes/quality-document/guidance.html",
+      "lastVerifiedDate": "2026-12-30"
+    }
+  ],
+  "changeTypes": [
+    {
+      "id": "mfg_site",
+      "title": "Manufacturing Site (Drug Product / API)",
+      "shortTitle": "Mfg Site",
+      "category": "Manufacturing",
+      "description": "Addition or replacement of a drug product, API, primary packaging, or QC testing site.",
+      "keywords": [
+        "site",
+        "facility",
+        "manufacturer",
+        "plant",
+        "cmo",
+        "packaging site",
+        "testing site",
+        "qc",
+        "transfer"
+      ],
+      "questions": [
+        {
+          "id": "site_scope",
+          "prompt": "Which operation is moving to or being added at the new site?",
+          "helpText": "Select the primary regulated activity performed at the proposed site.",
+          "type": "choice",
+          "options": [
+            {
+              "value": "dp_manufacture",
+              "label": "Drug product manufacture / processing"
+            },
+            {
+              "value": "api_manufacture",
+              "label": "API / drug substance manufacture"
+            },
+            {
+              "value": "primary_packaging",
+              "label": "Primary packaging"
+            },
+            {
+              "value": "qc_testing",
+              "label": "QC testing (release / stability)"
+            }
+          ]
+        },
+        {
+          "id": "satisfactory_cgmp",
+          "prompt": "Does the new site have a satisfactory cGMP / EU GMP inspection for this operation type?",
+          "helpText": "Under FDA Sec. VI.B.1–2, an uninspected site or one without satisfactory cGMP for the operation requires a PAS.",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "same_process_specs",
+          "prompt": "Do the manufacturing process, equipment principles, and approved specifications remain unchanged?",
+          "helpText": "Answer No if the transfer also changes route of synthesis, manufacturing principle, or specifications.",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "api_has_cep",
+          "prompt": "If API site: is the change supported by a valid Ph. Eur. CEP?",
+          "helpText": "Relevant for EU (Q.III.1) and Health Canada (App. 1 #2). Answer No if not an API change or no CEP.",
+          "type": "yes_no_unknown"
+        }
+      ]
+    },
+    {
+      "id": "batch_size",
+      "title": "Batch Size (Scale-Up / Scale-Down)",
+      "shortTitle": "Batch Size",
+      "category": "Manufacturing",
+      "description": "Commercial or pilot batch scale-up or scale-down for drug product.",
+      "keywords": [
+        "batch",
+        "scale",
+        "scale-up",
+        "scale-down",
+        "10x",
+        "supac",
+        "lot size"
+      ],
+      "questions": [
+        {
+          "id": "scale_direction",
+          "prompt": "What is the magnitude and direction of the batch size change?",
+          "helpText": "Compare against the approved / pilot biobatch size.",
+          "type": "choice",
+          "options": [
+            {
+              "value": "up_to_10x",
+              "label": "Scale-up up to and including 10×"
+            },
+            {
+              "value": "over_10x",
+              "label": "Scale-up greater than 10×"
+            },
+            {
+              "value": "downscale",
+              "label": "Scale-down (downscaling)"
+            }
+          ]
+        },
+        {
+          "id": "same_equipment_process",
+          "prompt": "Are equipment operating principles, manufacturing process, and in-process controls unchanged?",
+          "helpText": "Changes only to equipment capacity of the same design/operating principle count as Yes.",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "specs_unchanged",
+          "prompt": "Do drug product specifications and stability profile remain unchanged?",
+          "helpText": "Must meet approved release and shelf-life specifications.",
+          "type": "yes_no_unknown"
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "title": "Manufacturing Equipment",
+      "shortTitle": "Equipment",
+      "category": "Manufacturing",
+      "description": "Replacement or addition of manufacturing equipment (same or different operating principle).",
+      "keywords": [
+        "equipment",
+        "blender",
+        "granulator",
+        "tablet press",
+        "coater",
+        "operating principle",
+        "supac"
+      ],
+      "questions": [
+        {
+          "id": "same_design_principle",
+          "prompt": "Is the new equipment of the same design and operating principles?",
+          "helpText": "SUPAC-IR/MR Level 1 vs Level 2 boundary (e.g. V-blender to bin blender vs high-shear mixer).",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "affects_mr_release",
+          "prompt": "Could the equipment change affect modified-release characteristics or critical quality attributes?",
+          "helpText": "Answer Yes if the equipment governs release rate, coating uniformity on MR, or critical quality attributes.",
+          "type": "yes_no_unknown"
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "title": "Manufacturing Process",
+      "shortTitle": "Process",
+      "category": "Manufacturing",
+      "description": "Changes to manufacturing steps, operating parameters, or manufacturing principle.",
+      "keywords": [
+        "process",
+        "granulation",
+        "compression",
+        "parameters",
+        "mixing time",
+        "drying",
+        "coating"
+      ],
+      "questions": [
+        {
+          "id": "same_mfg_principle",
+          "prompt": "Does the process stay within the same manufacturing principle?",
+          "helpText": "Example of different principle: wet to dry granulation, or direct compression to wet granulation.",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "within_validated_ranges",
+          "prompt": "Are adjusted parameters within approved / validated ranges with unchanged specs?",
+          "helpText": "Answer No if operating outside previously validated parameter ranges.",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "affects_release_profile",
+          "prompt": "Could the process change affect controlled/modified release or bioavailability?",
+          "helpText": "Answer Yes if dissolution/release rate or in vivo performance may be affected.",
+          "type": "yes_no_unknown"
+        }
+      ]
+    },
+    {
+      "id": "specification",
+      "title": "Specification (Tighten / Widen / Add / Delete)",
+      "shortTitle": "Specification",
+      "category": "Control & Specs",
+      "description": "Tightening or widening acceptance criteria, or adding/deleting a specification test.",
+      "keywords": [
+        "specification",
+        "spec",
+        "limit",
+        "acceptance criteria",
+        "tighten",
+        "widen",
+        "relax",
+        "delete test",
+        "add test",
+        "usp",
+        "ph eur"
+      ],
+      "questions": [
+        {
+          "id": "spec_action",
+          "prompt": "What type of specification change is proposed?",
+          "helpText": "Select the exact change to the drug product test or acceptance criterion.",
+          "type": "choice",
+          "options": [
+            {
+              "value": "tighten",
+              "label": "Tighten acceptance criterion"
+            },
+            {
+              "value": "add_test",
+              "label": "Add a new test & acceptance criterion"
+            },
+            {
+              "value": "widen",
+              "label": "Widen / relax acceptance criterion"
+            },
+            {
+              "value": "delete_test",
+              "label": "Delete an existing test"
+            }
+          ]
+        },
+        {
+          "id": "compendial_update",
+          "prompt": "Is the change solely to comply with an updated official compendium (USP/NF, Ph. Eur., Schedule B)?",
+          "helpText": "Compendial alignment may qualify for reduced reporting under 21 CFR 314.70(c)(2)(iii) or HC App. 1 #30.",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "non_significant_obsolete",
+          "prompt": "If deleting a test: is the test non-significant or obsolete (not a CQA)?",
+          "helpText": "Answer No if not deleting a test or if the test controls a critical quality attribute.",
+          "type": "yes_no_unknown"
+        }
+      ]
+    },
+    {
+      "id": "analytical_method",
+      "title": "Analytical Method / Test Procedure",
+      "shortTitle": "Analytical Method",
+      "category": "Control & Specs",
+      "description": "Minor update, replacement, compendial adoption, or deletion of a test procedure.",
+      "keywords": [
+        "analytical",
+        "method",
+        "hplc",
+        "dissolution",
+        "assay",
+        "procedure",
+        "validation",
+        "compendial"
+      ],
+      "questions": [
+        {
+          "id": "method_change_type",
+          "prompt": "What kind of analytical procedure change is proposed?",
+          "helpText": "Distinguish minor method adjustments from a new or replacement regulatory procedure.",
+          "type": "choice",
+          "options": [
+            {
+              "value": "minor_update",
+              "label": "Minor change / adjustment within same technique"
+            },
+            {
+              "value": "new_or_replace",
+              "label": "New or replacement regulatory analytical procedure"
+            },
+            {
+              "value": "compendial",
+              "label": "Adopt / align with official compendial method"
+            },
+            {
+              "value": "delete_method",
+              "label": "Delete an analytical procedure"
+            }
+          ]
+        },
+        {
+          "id": "equivalent_or_better",
+          "prompt": "Does the method provide equal or increased assurance of quality (validated/verified)?",
+          "helpText": "Must demonstrate equivalence or improved specificity, accuracy, and precision with unchanged limits.",
+          "type": "yes_no_unknown"
+        }
+      ]
+    },
+    {
+      "id": "packaging",
+      "title": "Container Closure / Packaging",
+      "shortTitle": "Packaging / CCS",
+      "category": "Packaging",
+      "description": "Changes to primary container closure material, container type, pack size, or secondary packaging.",
+      "keywords": [
+        "packaging",
+        "container",
+        "closure",
+        "ccs",
+        "hdpe",
+        "bottle",
+        "blister",
+        "foil",
+        "pack size",
+        "carton"
+      ],
+      "questions": [
+        {
+          "id": "pkg_change_scope",
+          "prompt": "What is the scope of the container closure / packaging change?",
+          "helpText": "Select the highest-impact packaging element being changed.",
+          "type": "choice",
+          "options": [
+            {
+              "value": "same_type_material",
+              "label": "Same primary container type/material (e.g. HDPE to HDPE)"
+            },
+            {
+              "value": "new_container_type",
+              "label": "New primary container type (e.g. bottle to blister, HDPE to PET)"
+            },
+            {
+              "value": "pack_size",
+              "label": "Pack size / count change only (same CCS)"
+            },
+            {
+              "value": "secondary_only",
+              "label": "Non-functional secondary packaging only"
+            }
+          ]
+        },
+        {
+          "id": "equal_or_better_protection",
+          "prompt": "Does the proposed packaging provide equal or better moisture/light/oxygen protection?",
+          "helpText": "Less protective primary packaging typically requires major prior approval.",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "controls_dose",
+          "prompt": "Does the container closure system meter or control the dose delivered to the patient?",
+          "helpText": "For standard oral solid bottles/blisters, answer No.",
+          "type": "yes_no_unknown"
+        }
+      ]
+    },
+    {
+      "id": "api_source",
+      "title": "Supplier / API Source",
+      "shortTitle": "API Source",
+      "category": "API / Supply",
+      "description": "Adding or replacing an API supplier, CEP update, or new DMF/ASMF.",
+      "keywords": [
+        "api",
+        "supplier",
+        "drug substance",
+        "dmf",
+        "asmf",
+        "cep",
+        "vendor",
+        "active substance"
+      ],
+      "questions": [
+        {
+          "id": "has_cep_or_dmf",
+          "prompt": "How is the proposed API source supported?",
+          "helpText": "CEP support qualifies for streamlined filing in EU (Q.III.1) and Health Canada (App. 1 #2).",
+          "type": "choice",
+          "options": [
+            {
+              "value": "valid_cep",
+              "label": "Supported by a valid Ph. Eur. CEP"
+            },
+            {
+              "value": "same_route_spec",
+              "label": "Same synthesis route & specs (no new ASMF/DMF route change)"
+            },
+            {
+              "value": "new_dmf_asmf",
+              "label": "New DMF / ASMF or different synthesis route"
+            }
+          ]
+        },
+        {
+          "id": "same_impurity_profile",
+          "prompt": "Are the impurity profile, solid-state form (polymorph/PSD), and API specs unchanged?",
+          "helpText": "Answer No if new impurities require qualification or physical properties differ.",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "satisfactory_api_gmp",
+          "prompt": "Does the API manufacturer have satisfactory cGMP / EU GMP compliance?",
+          "helpText": "Required for non-major site/supplier pathways.",
+          "type": "yes_no_unknown"
+        }
+      ]
+    },
+    {
+      "id": "shelf_life_storage",
+      "title": "Shelf Life / Storage Conditions",
+      "shortTitle": "Shelf Life",
+      "category": "Stability",
+      "description": "Extension or reduction of shelf life / expiration dating, or change in labelled storage conditions.",
+      "keywords": [
+        "shelf life",
+        "expiry",
+        "expiration",
+        "stability",
+        "storage",
+        "temperature",
+        "protocol"
+      ],
+      "questions": [
+        {
+          "id": "stability_action",
+          "prompt": "Which stability / shelf-life change is proposed?",
+          "helpText": "Distinguish real-time data under an approved protocol from extrapolation or storage condition changes.",
+          "type": "choice",
+          "options": [
+            {
+              "value": "extend_realtime_approved",
+              "label": "Extend shelf life (real-time data, approved protocol)"
+            },
+            {
+              "value": "extend_extrapolated_or_new_proto",
+              "label": "Extend shelf life (pilot/extrapolated data or new protocol)"
+            },
+            {
+              "value": "reduce_shelf_life",
+              "label": "Reduce shelf life / expiration dating period"
+            },
+            {
+              "value": "change_storage",
+              "label": "Change labelled storage conditions"
+            }
+          ]
+        },
+        {
+          "id": "is_ir_film_coated",
+          "prompt": "Is the product an immediate-release film-coated tablet?",
+          "helpText": "Under EU C/2025/5045 Q.II.f.1(b)(1) (effective 15 Jan 2026), real-time extension is Type IA only for IR film-coated tablets (Type IB for other oral solids).",
+          "type": "yes_no_unknown"
+        },
+        {
+          "id": "more_restrictive_storage",
+          "prompt": "If changing storage conditions: is the new condition more restrictive (tighter)?",
+          "helpText": "Answer No if relaxing temperature/humidity or if not changing storage conditions.",
+          "type": "yes_no_unknown"
+        }
+      ]
+    },
+    {
+      "id": "labelling_cmc",
+      "title": "Labelling – CMC (Quality Sections)",
+      "shortTitle": "Labelling (CMC)",
+      "category": "Labelling",
+      "description": "CMC-driven updates to USPI/labels, EU SmPC/PL, or Health Canada Product Monograph.",
+      "keywords": [
+        "labelling",
+        "labeling",
+        "smpc",
+        "product monograph",
+        "uspi",
+        "carton",
+        "editorial",
+        "cautionary"
+      ],
+      "questions": [
+        {
+          "id": "label_cmc_scope",
+          "prompt": "What type of CMC labelling change is proposed?",
+          "helpText": "Clinical/safety labelling changes are outside this CMC module.",
+          "type": "choice",
+          "options": [
+            {
+              "value": "editorial_minor",
+              "label": "Editorial / typographical / formatting only (no meaning change)"
+            },
+            {
+              "value": "consequential_cmc",
+              "label": "Consequential to another CMC change (e.g. packaging, storage, description)"
+            },
+            {
+              "value": "strengthen_warning",
+              "label": "Add / strengthen quality or storage cautionary statement"
+            },
+            {
+              "value": "new_claim_or_relax",
+              "label": "Other standalone CMC text modification"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "us_site_no_cgmp_pas",
+      "market": "US",
+      "changeTypeId": "mfg_site",
+      "priority": 100,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "satisfactory_cgmp": "no"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute product from the new site until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "FDA GDUFA/PDUFA PAS review goal (check current user-fee goal letter; not fixed in 21 CFR 314.70).",
+      "clause": "21 CFR 314.70(b); FDA Changes Guidance (2004) Sec. VI.B.1–2",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated facility information & establishment registration/FEI",
+          "ctdSection": "3.2.P.3.1 / Form 356h",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative batch records & process validation/verification summary",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.3.5",
+          "required": "Submit"
+        },
+        {
+          "title": "Executed batch analysis (1–3 batches) & comparative dissolution profiles (if DP)",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Accelerated & long-term stability data/commitment",
+          "ctdSection": "3.2.P.8.2 / 3.2.P.8.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Moving to a site that has never been inspected by FDA for the operation type, has discontinued the operation >2 years, or lacks a satisfactory cGMP inspection is a Major Change requiring a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_site_mr_dp_pas",
+      "market": "US",
+      "changeTypeId": "mfg_site",
+      "priority": 95,
+      "dosageFormFilter": "MR_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "dp_manufacture",
+        "satisfactory_cgmp": "yes"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute product from the new site until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70 (follows applicable GDUFA/PDUFA PAS goal).",
+      "clause": "21 CFR 314.70(b); FDA Changes Guidance (2004) Sec. VI.B.3",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated manufacturer & facility details (FEI)",
+          "ctdSection": "3.2.P.3.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative multi-point dissolution profiles (SUPAC-MR)",
+          "ctdSection": "3.2.P.2 / 3.2.P.5.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Executed batch records & certificate of analysis",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.5.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data (3 months accelerated + long-term commitment)",
+          "ctdSection": "3.2.P.8.2 / 3.2.P.8.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "A move to a different manufacturing site for manufacture or processing of modified-release solid oral dosage forms is classified as a Major Change (PAS) under Sec. VI.B.3.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_site_ir_dp_cbe30",
+      "market": "US",
+      "changeTypeId": "mfg_site",
+      "priority": 80,
+      "dosageFormFilter": "IR_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "dp_manufacture",
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement, unless FDA notifies otherwise (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt before distribution; formal approval follows FDA review.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. VI.C.1.a",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated manufacturing site & FEI",
+          "ctdSection": "3.2.P.3.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis & comparative dissolution (SUPAC-IR Case B/C)",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated master/executed batch records",
+          "ctdSection": "3.2.P.3.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Stability commitment (1–3 batches long-term)",
+          "ctdSection": "3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "A move to a different manufacturing site for an IR solid oral drug product with a satisfactory cGMP inspection and unchanged process/specifications is a Moderate Change (CBE-30).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_site_api_cbe30",
+      "market": "US",
+      "changeTypeId": "mfg_site",
+      "priority": 75,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "api_manufacture",
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. VI.C.1.a",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated API site & DMF Letter of Authorization (if applicable)",
+          "ctdSection": "3.2.S.2.1 / 1.4.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative API batch analysis & impurity profile",
+          "ctdSection": "3.2.S.4.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Drug product batch analysis & stability commitment",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "A move to a different API manufacturing site with satisfactory cGMP inspection and unchanged synthesis/specifications is a Moderate Change (CBE-30).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_site_primary_pkg_cbe30",
+      "market": "US",
+      "changeTypeId": "mfg_site",
+      "priority": 75,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "primary_packaging",
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. VI.C.1.c",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated primary packaging site & FEI",
+          "ctdSection": "3.2.P.3.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Packaging validation / container closure integrity verification",
+          "ctdSection": "3.2.P.3.5",
+          "required": "Retain"
+        },
+        {
+          "title": "Stability commitment for first commercial batch packaged at new site",
+          "ctdSection": "3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "A move to a different primary packaging site for IR or MR solid oral dosage forms (with satisfactory cGMP inspection) is a Moderate Change (CBE-30) under Sec. VI.C.1.c.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_site_qc_cbe30",
+      "market": "US",
+      "changeTypeId": "mfg_site",
+      "priority": 75,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "qc_testing",
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. VI.C.1.d",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated testing site name, address & FEI",
+          "ctdSection": "3.2.P.3.1 / 3.2.S.2.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Method transfer / verification protocol & report",
+          "ctdSection": "3.2.P.5.3",
+          "required": "Retain"
+        }
+      ],
+      "rationale": "Moving to a different QC testing site with satisfactory cGMP inspection using approved procedures is a CBE-30 supplement under Sec. VI.C.1.d.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_site_dp_or_pkg_iain",
+      "market": "EU",
+      "changeTypeId": "mfg_site",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": [
+          "dp_manufacture",
+          "primary_packaging"
+        ],
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "Type IA IN",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify the competent authority immediately after implementation (Reg. 1234/2008 Art. 8).",
+      "reviewTimeline": "Agency informs MAH of outcome within 30 days of receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.1(a)/(b) (legacy B.II.b.1)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Manufacturing Authorisation (MIA) / EU GMP certificate",
+          "ctdSection": "Module 1 / Annex",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated Module 3.2.P.3.1 manufacturer details",
+          "ctdSection": "3.2.P.3.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis data (1–2 batches) & validation scheme",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.3.5",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Addition or replacement of a non-sterile oral solid finished product manufacturing or primary packaging site with valid EU GMP and unchanged process is a Type IA IN variation under Q.II.b.1.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_site_dp_diff_process_ib",
+      "market": "EU",
+      "changeTypeId": "mfg_site",
+      "priority": 75,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": [
+          "dp_manufacture",
+          "primary_packaging"
+        ],
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "no"
+      },
+      "category": "Type IB (verify if Type II)",
+      "severity": "MODERATE",
+      "implementationTiming": "Notify before implementation; wait 30 days for acceptance (Reg. 1234/2008 Art. 9).",
+      "reviewTimeline": "30 days (Type IB); 60 days if classified as Type II for complex/novel process.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.1(e) / Q.II.b.1(c)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "MIA / EU GMP certificate & QP declaration",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated 3.2.P.3.1, 3.2.P.3.3, process validation & comparative dissolution",
+          "ctdSection": "3.2.P.3 / 3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis & stability data/commitment",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "When process/specs also change at the new FP site, Q.II.b.1(e) is Type IB (or Type II under Q.II.b.1(c) if a complex/novel manufacturing process applies); RA review required.",
+      "requiresJudgement": true
+    },
+    {
+      "id": "eu_site_qc_ia",
+      "market": "EU",
+      "changeTypeId": "mfg_site",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "qc_testing",
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (generally in the annual update under Reg. 1234/2008 as amended by 2024/1701).",
+      "reviewTimeline": "Agency informs MAH of outcome within 30 days of receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.2(a) (physicochemical/microbiological QC site)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated Module 3.2.P.3.1 testing site details",
+          "ctdSection": "3.2.P.3.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Confirmation of successful method transfer",
+          "ctdSection": "3.2.P.5.3",
+          "required": "Retain"
+        }
+      ],
+      "rationale": "Addition or replacement of a finished product QC testing site performing physicochemical/microbiological procedures is a Type IA variation under Q.II.b.2.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_site_api_cep_ia",
+      "market": "EU",
+      "changeTypeId": "mfg_site",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "api_manufacture",
+        "api_has_cep": "yes",
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update) or IA IN if adding a new manufacturer.",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.III.1(a) (CEP)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Copy of current valid Ph. Eur. CEP + Letter of Access (CEP 2.0)",
+          "ctdSection": "Module 1 / 3.2.S",
+          "required": "Submit"
+        },
+        {
+          "title": "QP declaration of GMP compliance for active substance",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated 3.2.S sections & batch analysis data",
+          "ctdSection": "3.2.S.2.1 / 3.2.S.4.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Submission of a new or updated Ph. Eur. CEP for a chemical active substance meeting Q.III.1 conditions is a Type IA variation.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_site_api_same_iain",
+      "market": "EU",
+      "changeTypeId": "mfg_site",
+      "priority": 82,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "api_manufacture",
+        "api_has_cep": "no",
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "Type IA IN",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify immediately after implementation (Reg. 1234/2008 Art. 8).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.I.a.1(a)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "QP declaration of EU GMP compliance for API site",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated 3.2.S.2.1 & declaration that route/specs are unchanged",
+          "ctdSection": "3.2.S.2.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative batch analysis data (at least 2 batches)",
+          "ctdSection": "3.2.S.4.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Under C/2025/5045 Q.I.a.1(a), addition/replacement of a chemical AS manufacturing site meeting conditions 1–3 (same route, specs, GMP) is Type IA IN.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_site_api_diff_ii",
+      "market": "EU",
+      "changeTypeId": "mfg_site",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "api_manufacture",
+        "api_has_cep": "no",
+        "same_process_specs": "no"
+      },
+      "category": "Type II",
+      "severity": "MAJOR",
+      "implementationTiming": "Prior approval required before implementation (Reg. 1234/2008 Art. 10).",
+      "reviewTimeline": "Typically 60 days (extendable to 90 days in specified cases).",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.I.a.1(b) / Q.I.a.1(f)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.S dossier or new ASMF + Letter of Access",
+          "ctdSection": "3.2.S",
+          "required": "Submit"
+        },
+        {
+          "title": "Impurity profile comparison & qualification (if needed)",
+          "ctdSection": "3.2.S.3.2",
+          "required": "Submit"
+        },
+        {
+          "title": "QP declaration & batch analysis data",
+          "ctdSection": "Module 1 / 3.2.S.4.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Addition/replacement of an API site requiring significant dossier update, substantially different route of synthesis, or a new ASMF is a Type II major variation.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_site_mr_dp_l1",
+      "market": "CA",
+      "changeTypeId": "mfg_site",
+      "priority": 95,
+      "dosageFormFilter": "MR_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "dp_manufacture"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Health Canada SNDS/SANDS performance standard (typically 180–300 days; not fixed in Quality Guidance).",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #23",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.1 & DEL/GMP evidence",
+          "ctdSection": "3.2.P.3.1 / Module 1",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative dissolution / bioavailability data (as applicable)",
+          "ctdSection": "3.2.P.2 / Module 5",
+          "required": "Submit"
+        },
+        {
+          "title": "Executed batch records, CoAs & stability data/commitment",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Replacement or addition of a drug product manufacturing site for a modified-release dosage form is a Level I Supplement under Appendix 1 Change #23.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_site_ir_dp_l3",
+      "market": "CA",
+      "changeTypeId": "mfg_site",
+      "priority": 80,
+      "dosageFormFilter": "IR_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "dp_manufacture",
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; notify Health Canada in the Annual Notification.",
+      "reviewTimeline": "Annual notification (no prior NOC required).",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #23 (Conditions 1–4)",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.1 & valid DEL/GMP compliance",
+          "ctdSection": "3.2.P.3.1",
+          "required": "Retain"
+        },
+        {
+          "title": "Comparative dissolution profiles & batch analysis (1–2 batches)",
+          "ctdSection": "3.2.P.2 / 3.2.P.5.4",
+          "required": "Retain"
+        },
+        {
+          "title": "Stability commitment on commercial batches",
+          "ctdSection": "3.2.P.8.2",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Replacement/addition of an IR oral solid drug product site meeting Conditions 1–4 (valid GMP, unchanged process/specs) is a Level III Annual Notification.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_site_ir_dp_l1",
+      "market": "CA",
+      "changeTypeId": "mfg_site",
+      "priority": 75,
+      "dosageFormFilter": "IR_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "dp_manufacture",
+        "same_process_specs": "no"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance (follows SNDS/SANDS review targets).",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #23",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.1, 3.2.P.3.3 & process validation",
+          "ctdSection": "3.2.P.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative dissolution & batch analysis data",
+          "ctdSection": "3.2.P.2 / 3.2.P.5.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data & commitment",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "IR drug product site changes that do not meet Appendix 1 Change #23 Conditions 1–4 require a Level I Supplement.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_site_pkg_or_qc_l3",
+      "market": "CA",
+      "changeTypeId": "mfg_site",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": [
+          "primary_packaging",
+          "qc_testing"
+        ],
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification (no prior NOC required).",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #23 (Primary packaging / Testing)",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.1 & valid DEL/GMP compliance",
+          "ctdSection": "3.2.P.3.1",
+          "required": "Retain"
+        },
+        {
+          "title": "Method transfer / packaging validation summary",
+          "ctdSection": "3.2.P.3.5 / 3.2.P.5.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Primary packaging or QC testing site changes meeting Conditions 1–3 under Appendix 1 Change #23 are Level III Annual Notifications.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_site_api_l3",
+      "market": "CA",
+      "changeTypeId": "mfg_site",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "api_manufacture",
+        "satisfactory_cgmp": "yes",
+        "same_process_specs": "yes"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #2",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "CEP + Letter of Access or comparative API batch analysis",
+          "ctdSection": "3.2.S.4.4 / Module 1",
+          "required": "Retain"
+        },
+        {
+          "title": "Updated 3.2.S.2.1 & GMP compliance confirmation",
+          "ctdSection": "3.2.S.2.1",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Addition/replacement of an API site supported by a valid CEP or meeting Change #2 conditions (unchanged synthesis/impurity profile/specs & GMP) is Level III.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_site_api_l1",
+      "market": "CA",
+      "changeTypeId": "mfg_site",
+      "priority": 75,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "site_scope": "api_manufacture",
+        "same_process_specs": "no"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance (follows SNDS/SANDS review targets).",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #2",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.S / Master File Letter of Access",
+          "ctdSection": "3.2.S / 1.2.6",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative API & DP batch analysis and stability data",
+          "ctdSection": "3.2.S.4.4 / 3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "API site changes not meeting Appendix 1 Change #2 conditions require a Level I Supplement.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_batch_up_10x_ar",
+      "market": "US",
+      "changeTypeId": "batch_size",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "scale_direction": [
+          "up_to_10x",
+          "downscale"
+        ],
+        "same_equipment_process": "yes",
+        "specs_unchanged": "yes"
+      },
+      "category": "Annual Report",
+      "severity": "MINOR",
+      "implementationTiming": "May implement and distribute immediately; report in the next Annual Report (21 CFR 314.70(d)).",
+      "reviewTimeline": "Reported annually; no prior FDA approval required.",
+      "clause": "21 CFR 314.70(d); SUPAC-IR Sec. V Level 1; SUPAC-MR Sec. V Level 1",
+      "sourceId": "us_supac_ir",
+      "supportingDocuments": [
+        {
+          "title": "Updated master/executed batch records",
+          "ctdSection": "3.2.P.3.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Release testing CoA (compendial/application specs)",
+          "ctdSection": "3.2.P.5.4",
+          "required": "Retain"
+        },
+        {
+          "title": "Long-term stability on 1 batch (reported in Annual Report)",
+          "ctdSection": "3.2.P.8.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Batch size changes up to and including 10× pilot/biobatch (or downscaling within validated limits) using the same equipment principles and specs qualify as Level 1 (Annual Report).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_batch_over_10x_cbe30",
+      "market": "US",
+      "changeTypeId": "batch_size",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "scale_direction": "over_10x",
+        "same_equipment_process": "yes",
+        "specs_unchanged": "yes"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c); SUPAC-IR Sec. V Level 2; SUPAC-MR Sec. V Level 2; FDA Changes Guidance (2004) Sec. VII.C.1.a",
+      "sourceId": "us_supac_ir",
+      "supportingDocuments": [
+        {
+          "title": "Updated batch records & batch analysis data",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.5.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative dissolution profile (Case B for IR; multi-media for MR)",
+          "ctdSection": "3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "3 months accelerated stability + 1 batch long-term commitment",
+          "ctdSection": "3.2.P.8.2 / 3.2.P.8.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Batch scale-up beyond 10× pilot/biobatch with unchanged equipment principles and specs is a SUPAC Level 2 change submitted as a CBE-30 supplement.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_batch_up_10x_ia",
+      "market": "EU",
+      "changeTypeId": "batch_size",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "scale_direction": [
+          "up_to_10x",
+          "downscale"
+        ],
+        "same_equipment_process": "yes",
+        "specs_unchanged": "yes"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update under Reg. 1234/2008).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.4(a)/(b) (legacy B.II.b.4)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.2 batch formula & 3.2.P.3.3 process description",
+          "ctdSection": "3.2.P.3.2 / 3.2.P.3.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis data (1–2 batches) & validation scheme",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.3.5",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability commitment for first commercial-scale batch",
+          "ctdSection": "3.2.P.8.2",
+          "required": "Retain"
+        }
+      ],
+      "rationale": "Up to 10-fold scale-up or downscaling of a standard oral solid finished product meeting Q.II.b.4 conditions is a Type IA variation.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_batch_over_10x_ib",
+      "market": "EU",
+      "changeTypeId": "batch_size",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "scale_direction": "over_10x",
+        "same_equipment_process": "yes",
+        "specs_unchanged": "yes"
+      },
+      "category": "Type IB",
+      "severity": "MODERATE",
+      "implementationTiming": "Notify before implementation; accepted if no unfavourable opinion within 30 days (Reg. 1234/2008 Art. 9).",
+      "reviewTimeline": "30 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.4(c)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.2 & 3.2.P.3.3",
+          "ctdSection": "3.2.P.3.2 / 3.2.P.3.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Process validation data & batch analysis (at least 2 batches)",
+          "ctdSection": "3.2.P.3.5 / 3.2.P.5.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data/commitment",
+          "ctdSection": "3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Batch size increase beyond 10-fold for standard oral solid finished products (non-complex process) is a Type IB variation under Q.II.b.4(c).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_batch_mr_over_10x_l1",
+      "market": "CA",
+      "changeTypeId": "batch_size",
+      "priority": 95,
+      "dosageFormFilter": "MR_ORAL_SOLID",
+      "conditions": {
+        "scale_direction": "over_10x"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance (follows SNDS/SANDS targets).",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #24",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.2 & 3.2.P.3.3",
+          "ctdSection": "3.2.P.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative multi-point dissolution & batch analysis",
+          "ctdSection": "3.2.P.2 / 3.2.P.5.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data & commitment",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Increase in batch size beyond a factor of 10× for a modified-release drug product requires a Level I Supplement under Appendix 1 Change #24.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_batch_standard_l3",
+      "market": "CA",
+      "changeTypeId": "batch_size",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "scale_direction": [
+          "up_to_10x",
+          "downscale"
+        ],
+        "same_equipment_process": "yes",
+        "specs_unchanged": "yes"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #24",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.2 & executed batch records",
+          "ctdSection": "3.2.P.3.2 / 3.2.P.3.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Batch analysis & stability commitment",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8.2",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Scale-up up to 10× (MR or IR) or downscaling meeting Change #24 conditions is a Level III Annual Notification.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_batch_ir_over_10x_l3",
+      "market": "CA",
+      "changeTypeId": "batch_size",
+      "priority": 80,
+      "dosageFormFilter": "IR_ORAL_SOLID",
+      "conditions": {
+        "scale_direction": "over_10x",
+        "same_equipment_process": "yes",
+        "specs_unchanged": "yes"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #24 (IR product, Conditions 1–5)",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.2 & process validation",
+          "ctdSection": "3.2.P.3.2 / 3.2.P.3.5",
+          "required": "Retain"
+        },
+        {
+          "title": "Comparative dissolution & batch analysis",
+          "ctdSection": "3.2.P.2 / 3.2.P.5.4",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Increase in batch size of an immediate-release oral solid meeting Conditions 1–5 of Appendix 1 Change #24 is a Level III Annual Notification.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_equip_same_ar",
+      "market": "US",
+      "changeTypeId": "equipment",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_design_principle": "yes",
+        "affects_mr_release": "no"
+      },
+      "category": "Annual Report",
+      "severity": "MINOR",
+      "implementationTiming": "May implement and distribute immediately; report in the next Annual Report (21 CFR 314.70(d)).",
+      "reviewTimeline": "Annual report; no prior FDA approval required.",
+      "clause": "21 CFR 314.70(d); SUPAC-IR Sec. VI.A Level 1; FDA Changes Guidance (2004) Sec. VII.D.1",
+      "sourceId": "us_supac_ir",
+      "supportingDocuments": [
+        {
+          "title": "Updated batch records & equipment qualification",
+          "ctdSection": "3.2.P.3.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Release testing CoA & 1 batch on long-term stability",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Alternative equipment of the same design and operating principles (same or different capacity) with no MR impact is a SUPAC Level 1 change (Annual Report).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_equip_diff_mr_pas",
+      "market": "US",
+      "changeTypeId": "equipment",
+      "priority": 95,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_design_principle": "no",
+        "affects_mr_release": "yes"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70 (follows GDUFA/PDUFA PAS goal).",
+      "clause": "21 CFR 314.70(b); FDA Changes Guidance (2004) Sec. VII.B.1; SUPAC-MR Sec. VI.A Level 2",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 & equipment qualification/validation",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.3.5",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative dissolution (Case C / multi-media)",
+          "ctdSection": "3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "3 months accelerated stability (1–3 batches) + long-term commitment",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Equipment of a different design/operating principle that may affect modified-release characteristics or critical quality attributes requires a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_equip_diff_ir_cbe30",
+      "market": "US",
+      "changeTypeId": "equipment",
+      "priority": 80,
+      "dosageFormFilter": "IR_ORAL_SOLID",
+      "conditions": {
+        "same_design_principle": "no",
+        "affects_mr_release": "no"
+      },
+      "category": "CBE-30 Supplement (verify SUPAC-IR Level 2 PAS)",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receipt under 2004 Guidance Sec. VII.C.1.a (or wait for PAS if SUPAC-IR Level 2 applies).",
+      "reviewTimeline": "30-day waiting period (CBE-30); confirm whether PAS is warranted.",
+      "clause": "FDA Changes Guidance (2004) Sec. VII.C.1.a; SUPAC-IR Sec. VI.A Level 2",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Justification for equipment change & updated batch records",
+          "ctdSection": "3.2.P.3.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Case C comparative dissolution profile",
+          "ctdSection": "3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "3 months accelerated stability + long-term commitment",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "FDA 2004 Guidance Sec. VII.C.1.a places general equipment changes in CBE-30 (superseding earlier SUPAC-IR VI.A Level 2 PAS where applicable), but RA should verify process criticality.",
+      "requiresJudgement": true
+    },
+    {
+      "id": "eu_equip_same_ia",
+      "market": "EU",
+      "changeTypeId": "equipment",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_design_principle": "yes",
+        "affects_mr_release": "no"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.3(a)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 manufacturing process description",
+          "ctdSection": "3.2.P.3.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis & declaration of no adverse impact",
+          "ctdSection": "3.2.P.5.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Minor equipment change using the same operating principle with no impact on specifications or release profile qualifies as Type IA under Q.II.b.3(a).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_equip_diff_ii",
+      "market": "EU",
+      "changeTypeId": "equipment",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_design_principle": "no",
+        "affects_mr_release": "yes"
+      },
+      "category": "Type II",
+      "severity": "MAJOR",
+      "implementationTiming": "Prior approval required before implementation (Reg. 1234/2008 Art. 10).",
+      "reviewTimeline": "Typically 60 days (extendable to 90 days).",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.3(b)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3, process validation & comparative dissolution",
+          "ctdSection": "3.2.P.3 / 3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis & stability data",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Substantial equipment/process change that may have a significant impact on quality, safety, or efficacy (e.g. modified release) is a Type II variation under Q.II.b.3(b).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_equip_diff_ib",
+      "market": "EU",
+      "changeTypeId": "equipment",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_design_principle": "no",
+        "affects_mr_release": "no"
+      },
+      "category": "Type IB",
+      "severity": "MODERATE",
+      "implementationTiming": "Notify before implementation; accepted if no unfavourable opinion within 30 days.",
+      "reviewTimeline": "30 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.3 (default Type IB)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 & comparative batch analysis/dissolution",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.5.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability commitment / initiated studies",
+          "ctdSection": "3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Equipment change of different operating principle without substantial impact on Q/S/E defaults to Type IB under Q.II.b.3.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_equip_same_l3",
+      "market": "CA",
+      "changeTypeId": "equipment",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_design_principle": "yes",
+        "affects_mr_release": "no"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #25 (Conditions 1–8)",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 & equipment qualification",
+          "ctdSection": "3.2.P.3.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Batch analysis & stability commitment",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8.2",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Minor/non-critical equipment changes using the same operating principle with no in vivo or release impact are Level III under Appendix 1 Change #25.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_equip_diff_l1",
+      "market": "CA",
+      "changeTypeId": "equipment",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_design_principle": "no"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #25",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3, validation & comparative dissolution",
+          "ctdSection": "3.2.P.3 / 3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis & stability data",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Equipment changes involving different operating principles or critical/MR impact do not meet Change #25 Conditions 1–8 and require a Level I Supplement.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_proc_major_pas",
+      "market": "US",
+      "changeTypeId": "process",
+      "priority": 95,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "affects_release_profile": "yes"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70 (follows GDUFA/PDUFA PAS goal).",
+      "clause": "21 CFR 314.70(b)(2)(iii); FDA Changes Guidance (2004) Sec. VII.B.1",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 & process validation report",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.3.5",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative dissolution / in vivo BE study (if required)",
+          "ctdSection": "3.2.P.2 / Module 5",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data (3 months accelerated + long-term commitment)",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Process changes that may affect controlled/modified release or bioavailability have a substantial potential for adverse effect and require a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_proc_diff_principle_pas",
+      "market": "US",
+      "changeTypeId": "process",
+      "priority": 92,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_mfg_principle": "no"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b)(2)(iii); FDA Changes Guidance (2004) Sec. VII.B.3; SUPAC-IR Sec. VI.B Level 3",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3, process validation & comparative dissolution",
+          "ctdSection": "3.2.P.3 / 3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "In vivo bioequivalence study or biowaiver justification",
+          "ctdSection": "Module 5",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data (1–3 batches accelerated + long-term)",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Changing the type of manufacturing process (e.g. wet to dry granulation or direct compression) is a SUPAC Level 3 / Major Change requiring a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_proc_within_ar",
+      "market": "US",
+      "changeTypeId": "process",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_mfg_principle": "yes",
+        "within_validated_ranges": "yes",
+        "affects_release_profile": "no"
+      },
+      "category": "Annual Report",
+      "severity": "MINOR",
+      "implementationTiming": "May implement immediately; report in Annual Report (21 CFR 314.70(d)).",
+      "reviewTimeline": "Annual report.",
+      "clause": "21 CFR 314.70(d); FDA Changes Guidance (2004) Sec. VII.D.2; SUPAC-IR Sec. VI.B Level 1",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated batch records & process summary",
+          "ctdSection": "3.2.P.3.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Release testing CoA",
+          "ctdSection": "3.2.P.5.4",
+          "required": "Retain"
+        }
+      ],
+      "rationale": "Adjustments to process parameters within validated ranges using the same manufacturing principle and with no release impact are Minor Changes (Annual Report).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_proc_outside_cbe30",
+      "market": "US",
+      "changeTypeId": "process",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_mfg_principle": "yes",
+        "within_validated_ranges": "no",
+        "affects_release_profile": "no"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. VII.C.1.a",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 & re-validation summary",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.3.5",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative dissolution & batch analysis",
+          "ctdSection": "3.2.P.2 / 3.2.P.5.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability commitment (1 batch long-term)",
+          "ctdSection": "3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Process parameter changes outside validated ranges (same principle, no MR/release impact) are Moderate Changes (CBE-30) under Sec. VII.C.1.a.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_proc_major_ii",
+      "market": "EU",
+      "changeTypeId": "process",
+      "priority": 95,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "affects_release_profile": "yes"
+      },
+      "category": "Type II",
+      "severity": "MAJOR",
+      "implementationTiming": "Prior approval required before implementation (Reg. 1234/2008 Art. 10).",
+      "reviewTimeline": "Typically 60 days (extendable to 90 days).",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.3(b)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 & validation data",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.3.5",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative dissolution / BE data & stability",
+          "ctdSection": "3.2.P.2 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Substantial changes to the manufacturing process that may significantly impact quality, safety, or efficacy are Type II under Q.II.b.3(b).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_proc_diff_principle_ii",
+      "market": "EU",
+      "changeTypeId": "process",
+      "priority": 92,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_mfg_principle": "no"
+      },
+      "category": "Type II",
+      "severity": "MAJOR",
+      "implementationTiming": "Prior approval required before implementation (Reg. 1234/2008 Art. 10).",
+      "reviewTimeline": "Typically 60 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.3(b)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3, validation data & comparative dissolution",
+          "ctdSection": "3.2.P.3 / 3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis & stability data",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Changing the manufacturing principle is a substantial process change requiring Type II prior approval under Q.II.b.3(b).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_proc_minor_ia",
+      "market": "EU",
+      "changeTypeId": "process",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_mfg_principle": "yes",
+        "within_validated_ranges": "yes",
+        "affects_release_profile": "no"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.3(a)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 & batch analysis data",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.5.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Confirmation that stability studies are initiated (per 2026 Q.II.b.3(a) Cond. 7)",
+          "ctdSection": "3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Minor change in the manufacturing process of a non-sterile oral solid meeting Q.II.b.3(a) conditions is Type IA.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_proc_outside_ib",
+      "market": "EU",
+      "changeTypeId": "process",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_mfg_principle": "yes",
+        "within_validated_ranges": "no",
+        "affects_release_profile": "no"
+      },
+      "category": "Type IB",
+      "severity": "MODERATE",
+      "implementationTiming": "Notify before implementation; accepted if no unfavourable opinion within 30 days.",
+      "reviewTimeline": "30 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.b.3",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 & process validation",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.3.5",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative dissolution & batch analysis",
+          "ctdSection": "3.2.P.2 / 3.2.P.5.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Process parameter changes outside validated ranges without substantial Q/S/E impact default to Type IB under Q.II.b.3.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_proc_minor_l3",
+      "market": "CA",
+      "changeTypeId": "process",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_mfg_principle": "yes",
+        "within_validated_ranges": "yes",
+        "affects_release_profile": "no"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #25 (Conditions 1–8)",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3 & batch analysis",
+          "ctdSection": "3.2.P.3.3 / 3.2.P.5.4",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Minor process changes within the same manufacturing principle meeting Change #25 Conditions 1–8 are Level III Annual Notifications.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_proc_major_l1",
+      "market": "CA",
+      "changeTypeId": "process",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_mfg_principle": "no"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #25",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3, validation & comparative dissolution/BE",
+          "ctdSection": "3.2.P.3 / 3.2.P.2 / Module 5",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data & commitment",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Changing the manufacturing principle (e.g. wet to dry granulation) requires a Level I Supplement under Appendix 1 Change #25.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_proc_release_l1",
+      "market": "CA",
+      "changeTypeId": "process",
+      "priority": 82,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "affects_release_profile": "yes"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #25",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.3.3, validation & in vivo/dissolution data",
+          "ctdSection": "3.2.P.3 / 3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data & commitment",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Process changes that may impact release profile or require in vivo/biowaiver support require a Level I Supplement under Change #25.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_spec_tighten_ar",
+      "market": "US",
+      "changeTypeId": "specification",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": "tighten"
+      },
+      "category": "Annual Report",
+      "severity": "MINOR",
+      "implementationTiming": "May implement immediately; report in Annual Report (21 CFR 314.70(d)(2)(i)).",
+      "reviewTimeline": "Annual report.",
+      "clause": "21 CFR 314.70(d)(2)(i); FDA Changes Guidance (2004) Sec. VIII.D.1",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated specification table (3.2.P.5.1)",
+          "ctdSection": "3.2.P.5.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis confirming conformance to tightened limit",
+          "ctdSection": "3.2.P.5.4",
+          "required": "Retain"
+        }
+      ],
+      "rationale": "Tightening an acceptance criterion to provide greater assurance of quality is a Minor Change (Annual Report).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_spec_add_cbe0",
+      "market": "US",
+      "changeTypeId": "specification",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": "add_test"
+      },
+      "category": "CBE-0 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "May distribute upon FDA receipt of the supplement (21 CFR 314.70(c)(6)(i)).",
+      "reviewTimeline": "Immediate upon receipt; subject to FDA review.",
+      "clause": "21 CFR 314.70(c)(6)(i); FDA Changes Guidance (2004) Sec. VIII.C.2.a",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated specification table & analytical procedure",
+          "ctdSection": "3.2.P.5.1 / 3.2.P.5.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Method validation/verification & batch analysis",
+          "ctdSection": "3.2.P.5.3 / 3.2.P.5.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Adding a new test and acceptance criterion that provides increased assurance of quality is a CBE-0 supplement under Sec. VIII.C.2.a.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_spec_compendial_cbe30",
+      "market": "US",
+      "changeTypeId": "specification",
+      "priority": 88,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": [
+          "widen",
+          "delete_test"
+        ],
+        "compendial_update": "yes"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(2)(iii)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c)(2)(iii); FDA Changes Guidance (2004) Sec. VIII.C.1.e",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated specification table citing USP/NF monograph",
+          "ctdSection": "3.2.P.5.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Justification of compendial alignment",
+          "ctdSection": "3.2.P.5.6",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Relaxing an acceptance criterion or deleting a test solely to comply with an official compendium is a CBE-30 supplement under 21 CFR 314.70(c)(2)(iii).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_spec_widen_or_delete_pas",
+      "market": "US",
+      "changeTypeId": "specification",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": [
+          "widen",
+          "delete_test"
+        ],
+        "compendial_update": "no"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)(2)(i)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70 (follows GDUFA/PDUFA PAS goal).",
+      "clause": "21 CFR 314.70(b)(2)(i); FDA Changes Guidance (2004) Sec. VIII.B.1–2",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated specification table & scientific justification",
+          "ctdSection": "3.2.P.5.1 / 3.2.P.5.6",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis & stability/safety justification",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Relaxing an acceptance criterion or deleting any part of a specification (outside compendial exemptions) is a Major Change requiring a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_spec_tighten_ia",
+      "market": "EU",
+      "changeTypeId": "specification",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": "tighten"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.d.1(a) (legacy B.II.d.1(a))",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.1 specification table (comparative)",
+          "ctdSection": "3.2.P.5.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Tightening of specification limits (within approved limits) not resulting from an unexpected event or stability concern is Type IA under Q.II.d.1(a).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_spec_add_ia",
+      "market": "EU",
+      "changeTypeId": "specification",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": "add_test"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.d.1(c)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.1 & 3.2.P.5.2 analytical procedure",
+          "ctdSection": "3.2.P.5.1 / 3.2.P.5.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Method validation & batch analysis (2 batches)",
+          "ctdSection": "3.2.P.5.3 / 3.2.P.5.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Addition of a new specification parameter with its corresponding test method (not resulting from a safety/quality issue) is Type IA under Q.II.d.1(c).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_spec_delete_nonsig_ia",
+      "market": "EU",
+      "changeTypeId": "specification",
+      "priority": 88,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": "delete_test",
+        "non_significant_obsolete": "yes"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.d.1(d)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.1 & justification that parameter is non-significant/obsolete",
+          "ctdSection": "3.2.P.5.1 / 3.2.P.5.6",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Deletion of a non-significant or obsolete specification parameter meeting Q.II.d.1(d) conditions is Type IA.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_spec_widen_or_delete_sig_ii",
+      "market": "EU",
+      "changeTypeId": "specification",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": [
+          "widen",
+          "delete_test"
+        ]
+      },
+      "category": "Type II",
+      "severity": "MAJOR",
+      "implementationTiming": "Prior approval required before implementation (Reg. 1234/2008 Art. 10).",
+      "reviewTimeline": "Typically 60 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.d.1(e)/(f)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.1 & scientific/toxicological justification",
+          "ctdSection": "3.2.P.5.1 / 3.2.P.5.6",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis & stability data",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Widening specification limits outside approved ranges or deleting a significant parameter with potential impact on overall quality is a Type II variation.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_spec_tighten_add_compendial_l3",
+      "market": "CA",
+      "changeTypeId": "specification",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": [
+          "tighten",
+          "add_test"
+        ]
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #31",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.1 specification & validation (if adding test)",
+          "ctdSection": "3.2.P.5.1 / 3.2.P.5.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Tightening an acceptance criterion or adding a test meeting Change #31 conditions is a Level III Annual Notification.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_spec_delete_nonsig_l3",
+      "market": "CA",
+      "changeTypeId": "specification",
+      "priority": 88,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": "delete_test",
+        "non_significant_obsolete": "yes"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #31 (Conditions 1, 5–7)",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.1 & justification",
+          "ctdSection": "3.2.P.5.1 / 3.2.P.5.6",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Deletion of a non-significant/obsolete test meeting Change #31 Conditions 1, 5–7 is a Level III Annual Notification.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_spec_compendial_l3",
+      "market": "CA",
+      "changeTypeId": "specification",
+      "priority": 86,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": [
+          "widen",
+          "delete_test"
+        ],
+        "compendial_update": "yes"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #30–#31",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.1 citing Schedule B monograph",
+          "ctdSection": "3.2.P.5.1",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Updating specifications solely to comply with an updated Schedule B pharmacopoeial standard is Level III under Appendix 1 Changes #30–#31.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_spec_widen_l1",
+      "market": "CA",
+      "changeTypeId": "specification",
+      "priority": 78,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "spec_action": [
+          "widen",
+          "delete_test"
+        ],
+        "compendial_update": "no"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #31",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.1 & justification of specification",
+          "ctdSection": "3.2.P.5.1 / 3.2.P.5.6",
+          "required": "Submit"
+        },
+        {
+          "title": "Batch analysis & stability data",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Non-compendial relaxation of acceptance criteria or deletion of a significant test requires a Level I Supplement.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_method_not_equiv_pas",
+      "market": "US",
+      "changeTypeId": "analytical_method",
+      "priority": 95,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "equivalent_or_better": "no"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b); FDA Changes Guidance (2004) Sec. VIII.B.4",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.2 procedure & full validation report",
+          "ctdSection": "3.2.P.5.2 / 3.2.P.5.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative testing results & justification",
+          "ctdSection": "3.2.P.5.4 / 3.2.P.5.6",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "A change in a regulatory analytical procedure that does not provide the same or increased assurance of quality requires a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_method_new_pas",
+      "market": "US",
+      "changeTypeId": "analytical_method",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "method_change_type": "new_or_replace"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b); FDA Changes Guidance (2004) Sec. VIII.B.3",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "New regulatory analytical procedure & full ICH Q2 validation",
+          "ctdSection": "3.2.P.5.2 / 3.2.P.5.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative batch testing results",
+          "ctdSection": "3.2.P.5.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Establishing a new regulatory analytical procedure (including designating an alternative procedure as regulatory) is a Major Change (PAS) under Sec. VIII.B.3.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_method_minor_cbe30",
+      "market": "US",
+      "changeTypeId": "analytical_method",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "method_change_type": "minor_update",
+        "equivalent_or_better": "yes"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. VIII.C.1.a",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.2 procedure & validation/verification data",
+          "ctdSection": "3.2.P.5.2 / 3.2.P.5.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative testing summary",
+          "ctdSection": "3.2.P.5.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Changes in a regulatory analytical procedure other than major or editorial changes (providing equal or better assurance) are CBE-30 under Sec. VIII.C.1.a.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_method_compendial_ar",
+      "market": "US",
+      "changeTypeId": "analytical_method",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "method_change_type": "compendial",
+        "equivalent_or_better": "yes"
+      },
+      "category": "Annual Report",
+      "severity": "MINOR",
+      "implementationTiming": "May implement immediately; report in Annual Report (21 CFR 314.70(d)).",
+      "reviewTimeline": "Annual report.",
+      "clause": "21 CFR 314.70(d); FDA Changes Guidance (2004) Sec. VIII.D.3",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.2 referencing USP/NF procedure",
+          "ctdSection": "3.2.P.5.2",
+          "required": "Submit"
+        },
+        {
+          "title": "USP <1226> method verification report",
+          "ctdSection": "3.2.P.5.3",
+          "required": "Retain"
+        }
+      ],
+      "rationale": "Updating an analytical procedure to comply with an official USP/NF compendium with equal or better assurance is a Minor Change (Annual Report).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_method_minor_or_delete_ia",
+      "market": "EU",
+      "changeTypeId": "analytical_method",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "method_change_type": [
+          "minor_update",
+          "compendial",
+          "delete_method"
+        ],
+        "equivalent_or_better": "yes"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.d.2(a)/(b) (legacy B.II.d.2)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.2 analytical procedure",
+          "ctdSection": "3.2.P.5.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative validation/verification results showing equivalence",
+          "ctdSection": "3.2.P.5.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Minor changes to an approved analytical procedure (validated as equivalent/better) or deletion of an alternate/obsolete procedure are Type IA under Q.II.d.2.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_method_replace_ib",
+      "market": "EU",
+      "changeTypeId": "analytical_method",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "method_change_type": "new_or_replace",
+        "equivalent_or_better": "yes"
+      },
+      "category": "Type IB",
+      "severity": "MODERATE",
+      "implementationTiming": "Notify before implementation; accepted if no unfavourable opinion within 30 days.",
+      "reviewTimeline": "30 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.d.2(d)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.2 & full ICH Q2 validation",
+          "ctdSection": "3.2.P.5.2 / 3.2.P.5.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative batch results",
+          "ctdSection": "3.2.P.5.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Other changes / replacement of a chemical finished product analytical procedure (validated as equivalent/better) is Type IB under Q.II.d.2(d).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_method_equiv_l3",
+      "market": "CA",
+      "changeTypeId": "analytical_method",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "method_change_type": [
+          "minor_update",
+          "new_or_replace",
+          "compendial",
+          "delete_method"
+        ],
+        "equivalent_or_better": "yes"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #32",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.2 & comparative validation/verification data",
+          "ctdSection": "3.2.P.5.2 / 3.2.P.5.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Validated equivalent/better analytical procedure updates, replacements, compendial adoptions, or deletions meeting Change #32 conditions are Level III Annual Notifications.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_method_not_equiv_l1",
+      "market": "CA",
+      "changeTypeId": "analytical_method",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "equivalent_or_better": "no"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #32",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.5.2, validation & justification",
+          "ctdSection": "3.2.P.5.2 / 3.2.P.5.3 / 3.2.P.5.6",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Analytical procedure changes that do not meet Change #32 equivalence/assurance conditions require a Level I Supplement.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_pkg_dose_or_less_pas",
+      "market": "US",
+      "changeTypeId": "packaging",
+      "priority": 95,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "controls_dose": "yes"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b); FDA Changes Guidance (2004) Sec. IX.B.3",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.7 container closure specs & dose-delivery validation",
+          "ctdSection": "3.2.P.7 / 3.2.P.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Primary packaging changes where the container closure controls the dose delivered require a PAS under Sec. IX.B.3.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_pkg_less_prot_pas",
+      "market": "US",
+      "changeTypeId": "packaging",
+      "priority": 92,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "equal_or_better_protection": "no"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b); FDA Changes Guidance (2004) Sec. IX.B.5",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.7 & comparative moisture/light barrier data",
+          "ctdSection": "3.2.P.7 / 3.2.P.2.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Accelerated & long-term stability data",
+          "ctdSection": "3.2.P.8.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Changing to a less protective primary container closure system has substantial potential for adverse effect and requires a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_pkg_new_type_cbe30",
+      "market": "US",
+      "changeTypeId": "packaging",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "pkg_change_scope": "new_container_type",
+        "equal_or_better_protection": "yes",
+        "controls_dose": "no"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. IX.C.1",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.7 specs, CoAs & DMF LoA (if applicable)",
+          "ctdSection": "3.2.P.7 / 1.4.2",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated container/carton labelling & stability commitment",
+          "ctdSection": "1.14 / 3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "A new primary container type for a solid oral dosage form providing equal or better protection is a Moderate Change (CBE-30).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_pkg_same_or_packsize_ar",
+      "market": "US",
+      "changeTypeId": "packaging",
+      "priority": 82,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "pkg_change_scope": [
+          "same_type_material",
+          "pack_size",
+          "secondary_only"
+        ],
+        "equal_or_better_protection": "yes",
+        "controls_dose": "no"
+      },
+      "category": "Annual Report",
+      "severity": "MINOR",
+      "implementationTiming": "May implement immediately; report in Annual Report (21 CFR 314.70(d)).",
+      "reviewTimeline": "Annual report.",
+      "clause": "21 CFR 314.70(d); FDA Changes Guidance (2004) Sec. IX.D.1–3",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.7 specs & USP <661>/<671> compliance",
+          "ctdSection": "3.2.P.7",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability commitment (1 batch long-term if primary CCS)",
+          "ctdSection": "3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Same primary container material type (equal/better protection), pack size changes, or non-functional secondary packaging changes for solid oral dosage forms are Annual Report changes.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_pkg_less_prot_ii",
+      "market": "EU",
+      "changeTypeId": "packaging",
+      "priority": 92,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "equal_or_better_protection": "no"
+      },
+      "category": "Type II",
+      "severity": "MAJOR",
+      "implementationTiming": "Prior approval required before implementation (Reg. 1234/2008 Art. 10).",
+      "reviewTimeline": "Typically 60 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.e.1(a)(4)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.7 & comparative stability data",
+          "ctdSection": "3.2.P.7 / 3.2.P.8.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated SmPC/PL/labelling (Section 6.5)",
+          "ctdSection": "Module 1.3.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Change to a less protective immediate packaging material is a Type II variation under Q.II.e.1(a)(4).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_pkg_same_or_pack_ia",
+      "market": "EU",
+      "changeTypeId": "packaging",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "pkg_change_scope": [
+          "same_type_material",
+          "pack_size",
+          "secondary_only"
+        ],
+        "equal_or_better_protection": "yes",
+        "controls_dose": "no"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.e.1(a)(1) / Q.II.e.6(a) / Q.II.e.8",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.7 & declaration of equivalent/better protection",
+          "ctdSection": "3.2.P.7",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated SmPC/PL/labelling (if pack size/description changes)",
+          "ctdSection": "Module 1.3.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Composition change in solid oral immediate packaging (Q.II.e.1(a)(1)), pack size within approved range (Q.II.e.6(a)), or secondary packaging (Q.II.e.8) are Type IA.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_pkg_new_type_ib",
+      "market": "EU",
+      "changeTypeId": "packaging",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "pkg_change_scope": "new_container_type",
+        "equal_or_better_protection": "yes",
+        "controls_dose": "no"
+      },
+      "category": "Type IB",
+      "severity": "MODERATE",
+      "implementationTiming": "Notify before implementation; accepted if no unfavourable opinion within 30 days.",
+      "reviewTimeline": "30 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.e.1(b)(1)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.7 & comparative suitability/barrier data",
+          "ctdSection": "3.2.P.7 / 3.2.P.2.4",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data/commitment & updated SmPC/PL",
+          "ctdSection": "3.2.P.8 / Module 1.3.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "New type of primary container for a solid oral finished product (equal or better protection) is Type IB under Q.II.e.1(b)(1).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_pkg_new_or_dose_l1",
+      "market": "CA",
+      "changeTypeId": "packaging",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "pkg_change_scope": "new_container_type"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #33",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated Product Monograph & Inner/Outer Labels",
+          "ctdSection": "1.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated 3.2.P.7 & comparative barrier/suitability data",
+          "ctdSection": "3.2.P.2 / 3.2.P.7",
+          "required": "Submit"
+        },
+        {
+          "title": "Stability data & commitment",
+          "ctdSection": "3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "A change in the type of primary container closure (e.g. HDPE to PET or bottle to blister) does not meet Change #33 Condition 1 and requires a Level I Supplement.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_pkg_same_or_size_l3",
+      "market": "CA",
+      "changeTypeId": "packaging",
+      "priority": 82,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "pkg_change_scope": [
+          "same_type_material",
+          "pack_size"
+        ],
+        "equal_or_better_protection": "yes",
+        "controls_dose": "no"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Changes #33–#34",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.7 & Product Monograph/Labels (if pack size)",
+          "ctdSection": "3.2.P.7 / 1.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Same primary container type (non-metering, equal/better protection) or pack size change meets Appendix 1 Changes #33–#34 for Level III Annual Notification.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_pkg_secondary_l4",
+      "market": "CA",
+      "changeTypeId": "packaging",
+      "priority": 82,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "pkg_change_scope": "secondary_only"
+      },
+      "category": "Level IV – Record of Changes",
+      "severity": "RECORD",
+      "implementationTiming": "May implement immediately; maintain internal QMS record (no Health Canada filing required).",
+      "reviewTimeline": "No agency review (internal record only).",
+      "clause": "Health Canada Post-NOC Quality Guidance Sec. 2.1.4 & App. 7",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Internal QMS change control record & updated packaging spec",
+          "ctdSection": "Internal QMS",
+          "required": "Retain"
+        }
+      ],
+      "rationale": "Non-functional secondary packaging changes with no impact on quality or labelling fall under Level IV (Record of Changes).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_api_no_gmp_or_diff_pas",
+      "market": "US",
+      "changeTypeId": "api_source",
+      "priority": 95,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "satisfactory_api_gmp": "no"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b); FDA Changes Guidance (2004) Sec. VI.B.1–2",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "DMF Letter of Authorization & 3.2.S updates",
+          "ctdSection": "1.4.2 / 3.2.S",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative API & DP batch analysis and stability",
+          "ctdSection": "3.2.S.4.4 / 3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Adding an API manufacturer without a satisfactory cGMP inspection requires a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_api_diff_impurity_pas",
+      "market": "US",
+      "changeTypeId": "api_source",
+      "priority": 92,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_impurity_profile": "no"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b)(2)(i); FDA Changes Guidance (2004) Sec. VII.B & VIII.B",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.S.3.2 impurity profile & qualification",
+          "ctdSection": "3.2.S.3.2",
+          "required": "Submit"
+        },
+        {
+          "title": "DMF LoA, comparative API/DP CoAs & stability data",
+          "ctdSection": "1.4.2 / 3.2.S.4.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "A new API supplier with a different impurity profile, solid-state form, or specification change requires a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_api_same_cbe30",
+      "market": "US",
+      "changeTypeId": "api_source",
+      "priority": 82,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "same_impurity_profile": "yes",
+        "satisfactory_api_gmp": "yes"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. VI.C.1.a",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "DMF Letter of Authorization & updated 3.2.S.2.1",
+          "ctdSection": "1.4.2 / 3.2.S.2.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative API & DP batch analysis + stability commitment",
+          "ctdSection": "3.2.S.4.4 / 3.2.P.5.4 / 3.2.P.8.2",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Adding an API source with satisfactory cGMP inspection, unchanged impurity profile/polymorph, and unchanged specs is a Moderate Change (CBE-30) (note: verify if a new DMF with different route requires PAS).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_api_cep_ia",
+      "market": "EU",
+      "changeTypeId": "api_source",
+      "priority": 92,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "has_cep_or_dmf": "valid_cep",
+        "same_impurity_profile": "yes",
+        "satisfactory_api_gmp": "yes"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (or IA IN if adding a new manufacturer under Q.III.1(a)(2)).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.III.1(a) (CEP)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Valid Ph. Eur. CEP + Letter of Access (CEP 2.0)",
+          "ctdSection": "Module 1 / 3.2.S",
+          "required": "Submit"
+        },
+        {
+          "title": "QP declaration of GMP compliance & batch analysis",
+          "ctdSection": "Module 1 / 3.2.S.4.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "New or updated CEP for a chemical active substance meeting Q.III.1 conditions is Type IA.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_api_new_asmf_ii",
+      "market": "EU",
+      "changeTypeId": "api_source",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "has_cep_or_dmf": "new_dmf_asmf"
+      },
+      "category": "Type II",
+      "severity": "MAJOR",
+      "implementationTiming": "Prior approval required before implementation (Reg. 1234/2008 Art. 10).",
+      "reviewTimeline": "Typically 60 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.I.a.1(f) / Q.I.a.1(b)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "New ASMF (Applicant's & Restricted Parts) + Letter of Access",
+          "ctdSection": "3.2.S / Module 1",
+          "required": "Submit"
+        },
+        {
+          "title": "QP declaration, comparative batch analysis & stability",
+          "ctdSection": "Module 1 / 3.2.S.4.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Addition of an API manufacturing site supported by a new ASMF or different synthesis route is a Type II variation under Q.I.a.1(f)/(b).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_api_same_iain",
+      "market": "EU",
+      "changeTypeId": "api_source",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "has_cep_or_dmf": "same_route_spec",
+        "same_impurity_profile": "yes",
+        "satisfactory_api_gmp": "yes"
+      },
+      "category": "Type IA IN",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify immediately after implementation.",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.I.a.1(a)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "QP declaration & updated 3.2.S.2.1",
+          "ctdSection": "Module 1 / 3.2.S.2.1",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative API batch analysis (2 batches)",
+          "ctdSection": "3.2.S.4.4",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Addition/replacement of a chemical AS manufacturing site using the same route, impurity profile, and specs (Conditions 1–3) is Type IA IN under Q.I.a.1(a).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_api_cep_or_same_l3",
+      "market": "CA",
+      "changeTypeId": "api_source",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "has_cep_or_dmf": [
+          "valid_cep",
+          "same_route_spec"
+        ],
+        "same_impurity_profile": "yes",
+        "satisfactory_api_gmp": "yes"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #2",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Valid CEP + LoA or comparative API batch analysis",
+          "ctdSection": "3.2.S.4.4 / 1.2.6",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "API supplier addition/replacement supported by a valid CEP or unchanged route/specs/GMP meets Appendix 1 Change #2 for Level III.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_api_new_l1",
+      "market": "CA",
+      "changeTypeId": "api_source",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "has_cep_or_dmf": "new_dmf_asmf"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #2",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Master File Letter of Access & updated 3.2.S",
+          "ctdSection": "1.2.6 / 3.2.S",
+          "required": "Submit"
+        },
+        {
+          "title": "Comparative API/DP batch analysis & stability data",
+          "ctdSection": "3.2.S.4.4 / 3.2.P.5.4 / 3.2.P.8",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "New API supplier with a different synthesis route or Master File not meeting Change #2 conditions requires a Level I Supplement.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_stab_ext_realtime_ar",
+      "market": "US",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "extend_realtime_approved"
+      },
+      "category": "Annual Report",
+      "severity": "MINOR",
+      "implementationTiming": "May implement immediately; report in Annual Report (21 CFR 314.70(d)(2)(vi)).",
+      "reviewTimeline": "Annual report.",
+      "clause": "21 CFR 314.70(d)(2)(vi); FDA Changes Guidance (2004) Sec. XI.C.1",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Full shelf-life real-time stability data on production batches",
+          "ctdSection": "3.2.P.8.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated stability summary & expiration dating",
+          "ctdSection": "3.2.P.8.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Extending an expiration dating period based on full shelf-life real-time data on production batches under an approved stability protocol is an Annual Report change.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_stab_ext_new_proto_pas",
+      "market": "US",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "extend_extrapolated_or_new_proto"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute with extended expiry until FDA approves the supplement (21 CFR 314.70(b)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b); FDA Changes Guidance (2004) Sec. XI.A.4",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Revised stability protocol & pilot/extrapolated stability data",
+          "ctdSection": "3.2.P.8.2 / 3.2.P.8.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Statistical trend analysis / ICH Q1E evaluation",
+          "ctdSection": "3.2.P.8.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Extending expiration dating based on pilot-scale batches or an unapproved/revised stability protocol requires a PAS under Sec. XI.A.4.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_stab_reduce_cbe30",
+      "market": "US",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "reduce_shelf_life"
+      },
+      "category": "CBE-30 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receives the supplement (21 CFR 314.70(c)(4)).",
+      "reviewTimeline": "30-day waiting period after FDA receipt.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. XI.B.1",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated 3.2.P.8.1 & stability data/root-cause summary",
+          "ctdSection": "3.2.P.8.1 / 3.2.P.8.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Reducing an expiration dating period to provide increased assurance of quality is a CBE-30 supplement under Sec. XI.B.1.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_stab_storage_tight_cbe30",
+      "market": "US",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "change_storage",
+        "more_restrictive_storage": "yes"
+      },
+      "category": "CBE-30 Supplement (verify CBE-0/PAS)",
+      "severity": "MODERATE",
+      "implementationTiming": "Distribute no sooner than 30 days after FDA receipt (confirm labelling impact under Sec. X).",
+      "reviewTimeline": "30-day waiting period.",
+      "clause": "21 CFR 314.70(c); FDA Changes Guidance (2004) Sec. X & XI",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated USPI/container/carton labelling",
+          "ctdSection": "1.14",
+          "required": "Submit"
+        },
+        {
+          "title": "Supporting stability data",
+          "ctdSection": "3.2.P.8.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "More restrictive storage conditions may be submitted via CBE supplement depending on labelling wording; RA review required to confirm CBE-30 vs CBE-0.",
+      "requiresJudgement": true
+    },
+    {
+      "id": "us_stab_storage_relax_pas",
+      "market": "US",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "change_storage",
+        "more_restrictive_storage": "no"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute with relaxed storage statement until FDA approves the supplement.",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b)(2)(v); FDA Changes Guidance (2004) Sec. X.B",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Updated USPI/container/carton labelling",
+          "ctdSection": "1.14",
+          "required": "Submit"
+        },
+        {
+          "title": "Supporting stability data at proposed storage condition",
+          "ctdSection": "3.2.P.8.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Relaxing labelled storage conditions is a labelling/stability change requiring prior approval (PAS).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_stab_ext_ir_fct_ia",
+      "market": "EU",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 92,
+      "dosageFormFilter": "IR_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "extend_realtime_approved",
+        "is_ir_film_coated": "yes"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (annual update).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.f.1(b)(1) (effective 15 Jan 2026: Type IA for IR film-coated tablets)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Real-time stability data on 3 batches covering full proposed shelf life",
+          "ctdSection": "3.2.P.8.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated SmPC Section 6.3 & 3.2.P.8.1",
+          "ctdSection": "Module 1.3.1 / 3.2.P.8.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Under C/2025/5045 Q.II.f.1(b)(1) (effective 15 Jan 2026), shelf-life extension supported by real-time data in line with the approved protocol is Type IA specifically for IR film-coated tablets.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_stab_ext_other_ib",
+      "market": "EU",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "extend_realtime_approved",
+        "is_ir_film_coated": "no"
+      },
+      "category": "Type IB",
+      "severity": "MODERATE",
+      "implementationTiming": "Notify before implementation; accepted if no unfavourable opinion within 30 days.",
+      "reviewTimeline": "30 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.f.1(b)(1)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Real-time stability data on 3 batches",
+          "ctdSection": "3.2.P.8.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated SmPC Section 6.3 & 3.2.P.8.1",
+          "ctdSection": "Module 1.3.1 / 3.2.P.8.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "For oral solid dosage forms other than IR film-coated tablets, shelf-life extension with real-time data under an approved protocol is Type IB under Q.II.f.1(b)(1).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_stab_ext_extrap_ib_ii",
+      "market": "EU",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "extend_extrapolated_or_new_proto"
+      },
+      "category": "Type IB / Type II (verify guideline alignment)",
+      "severity": "MODERATE",
+      "implementationTiming": "Do not implement before 30-day Type IB acceptance or Type II prior approval.",
+      "reviewTimeline": "30 days (Type IB if in line with ICH Q1E) or 60 days (Type II if outside guideline).",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.f.1(b)(5) (IB) / Q.II.f.1(b)(4) (II)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Stability data, statistical extrapolation/modelling & protocol",
+          "ctdSection": "3.2.P.8.2 / 3.2.P.8.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated SmPC Section 6.3",
+          "ctdSection": "Module 1.3.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Extrapolated shelf-life extensions are Type IB under Q.II.f.1(b)(5) if in accordance with EU/ICH guidelines, or Type II under Q.II.f.1(b)(4) if not; RA review required.",
+      "requiresJudgement": true
+    },
+    {
+      "id": "eu_stab_reduce_ia",
+      "market": "EU",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 88,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "reduce_shelf_life"
+      },
+      "category": "Type IA",
+      "severity": "MINOR",
+      "implementationTiming": "Implement, then notify within 12 months (if conditions met; otherwise Type IB/II).",
+      "reviewTimeline": "30 days from receipt.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.f.1(a)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Updated SmPC Section 6.3 & justification for reduction",
+          "ctdSection": "Module 1.3.1 / 3.2.P.8.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Reduction of shelf life meeting Q.II.f.1(a) conditions (not triggered by unexpected quality/safety event) is Type IA.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_stab_storage_ib",
+      "market": "EU",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "change_storage"
+      },
+      "category": "Type IB",
+      "severity": "MODERATE",
+      "implementationTiming": "Notify before implementation; accepted if no unfavourable opinion within 30 days.",
+      "reviewTimeline": "30 days.",
+      "clause": "EC Variations Guidelines C/2025/5045: Q.II.f.1(d)",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Supporting stability data at proposed storage condition",
+          "ctdSection": "3.2.P.8.3",
+          "required": "Submit"
+        },
+        {
+          "title": "Updated SmPC Section 6.4, PL & outer/inner labelling",
+          "ctdSection": "Module 1.3.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Change in storage conditions of a chemical finished product is Type IB under Q.II.f.1(d).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_stab_ext_or_reduce_l3",
+      "market": "CA",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 88,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": [
+          "extend_realtime_approved",
+          "reduce_shelf_life",
+          "change_storage"
+        ]
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Changes #37–#38",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated Product Monograph & Inner/Outer Labels",
+          "ctdSection": "1.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Stability data supporting proposed shelf life / storage",
+          "ctdSection": "3.2.P.8.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Real-time shelf-life extension (Conditions 1–4), shelf-life reduction, or non-sterile storage condition updates are Level III under Appendix 1 Changes #37–#38.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_stab_ext_unapproved_l1",
+      "market": "CA",
+      "changeTypeId": "shelf_life_storage",
+      "priority": 88,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "stability_action": "extend_extrapolated_or_new_proto"
+      },
+      "category": "Level I – Supplement",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not implement until Health Canada issues a Notice of Compliance (NOC).",
+      "reviewTimeline": "Not specified in Quality Guidance.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #37",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated stability protocol, data & Product Monograph",
+          "ctdSection": "3.2.P.8 / 1.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Shelf-life extension not meeting Change #37 Conditions 1–4 (e.g. unapproved protocol or extrapolation) requires a Level I Supplement.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_lbl_editorial_ar",
+      "market": "US",
+      "changeTypeId": "labelling_cmc",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": "editorial_minor"
+      },
+      "category": "Annual Report",
+      "severity": "MINOR",
+      "implementationTiming": "May implement immediately; report in Annual Report (21 CFR 314.70(d)(2)(ix)).",
+      "reviewTimeline": "Annual report.",
+      "clause": "21 CFR 314.70(d)(2)(ix); FDA Changes Guidance (2004) Sec. X.D.1",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Revised final printed labelling & annotated markup",
+          "ctdSection": "1.14",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Editorial or similar minor labelling changes that do not alter meaning are Annual Report changes under 21 CFR 314.70(d)(2)(ix).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_lbl_strengthen_cbe0",
+      "market": "US",
+      "changeTypeId": "labelling_cmc",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": "strengthen_warning"
+      },
+      "category": "CBE-0 Supplement",
+      "severity": "MODERATE",
+      "implementationTiming": "May distribute upon FDA receipt of the supplement (21 CFR 314.70(c)(6)(iii)).",
+      "reviewTimeline": "Immediate upon receipt; subject to FDA review.",
+      "clause": "21 CFR 314.70(c)(6)(iii); FDA Changes Guidance (2004) Sec. X.C.2",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Annotated & clean USPI / container / carton labelling",
+          "ctdSection": "1.14",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Adding or strengthening a cautionary/storage statement is a CBE-0 supplement under 21 CFR 314.70(c)(6)(iii).",
+      "requiresJudgement": false
+    },
+    {
+      "id": "us_lbl_consequential_judge",
+      "market": "US",
+      "changeTypeId": "labelling_cmc",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": "consequential_cmc"
+      },
+      "category": "Submit with underlying CMC filing",
+      "severity": "JUDGEMENT",
+      "implementationTiming": "Follow the implementation timing of the highest-category underlying CMC change (Sec. XII).",
+      "reviewTimeline": "Matches underlying CMC submission.",
+      "clause": "21 CFR 314.70(b)(2)(v); FDA Changes Guidance (2004) Sec. X & XII",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Annotated & clean labelling aligned with the CMC change",
+          "ctdSection": "1.14",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Consequential CMC labelling updates are bundled with the primary CMC filing and follow its reporting category; confirm scope with RA.",
+      "requiresJudgement": true
+    },
+    {
+      "id": "us_lbl_other_pas",
+      "market": "US",
+      "changeTypeId": "labelling_cmc",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": "new_claim_or_relax"
+      },
+      "category": "Prior Approval Supplement (PAS)",
+      "severity": "MAJOR",
+      "implementationTiming": "Do not distribute revised labelling until FDA approves the supplement (21 CFR 314.70(b)(2)(v)).",
+      "reviewTimeline": "Not specified in 21 CFR 314.70.",
+      "clause": "21 CFR 314.70(b)(2)(v); FDA Changes Guidance (2004) Sec. X.B",
+      "sourceId": "us_fda_2004",
+      "supportingDocuments": [
+        {
+          "title": "Annotated & clean labelling + supporting CMC data",
+          "ctdSection": "1.14 / Module 3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Standalone non-editorial CMC labelling changes not qualifying for CBE or Annual Report require a PAS.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_lbl_editorial_ia",
+      "market": "EU",
+      "changeTypeId": "labelling_cmc",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": "editorial_minor"
+      },
+      "category": "Type IA (or include in next PI variation)",
+      "severity": "MINOR",
+      "implementationTiming": "Minor editorial changes without impact on SmPC/PL meaning may be included in the next regulatory procedure affecting Product Information.",
+      "reviewTimeline": "30 days if notified as Type IA.",
+      "clause": "EC Variations Guidelines C/2025/5045 Sec. 2.1",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Annotated & clean SmPC / PL / Labelling",
+          "ctdSection": "Module 1.3.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Minor typographical/editorial Product Information updates that do not alter meaning are handled as Type IA or bundled with the next PI variation.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "eu_lbl_consequential_judge",
+      "market": "EU",
+      "changeTypeId": "labelling_cmc",
+      "priority": 85,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": "consequential_cmc"
+      },
+      "category": "Submit with underlying Quality variation",
+      "severity": "JUDGEMENT",
+      "implementationTiming": "Follow the implementation timing of the underlying Quality variation.",
+      "reviewTimeline": "Matches underlying Quality variation.",
+      "clause": "Regulation (EC) No 1234/2008; EC Variations Guidelines C/2025/5045",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Annotated & clean SmPC / PL / Labelling",
+          "ctdSection": "Module 1.3.1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Consequential Product Information updates are submitted within the corresponding Chapter Q variation; confirm exact Q code with RA.",
+      "requiresJudgement": true
+    },
+    {
+      "id": "eu_lbl_other_ib",
+      "market": "EU",
+      "changeTypeId": "labelling_cmc",
+      "priority": 80,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": [
+          "strengthen_warning",
+          "new_claim_or_relax"
+        ]
+      },
+      "category": "Type IB (default; verify Chapter C/Q)",
+      "severity": "MODERATE",
+      "implementationTiming": "Notify before implementation; accepted if no unfavourable opinion within 30 days.",
+      "reviewTimeline": "30 days (Type IB) or 60 days if Type II.",
+      "clause": "Regulation (EC) No 1234/2008 Art. 5; EC Variations Guidelines C/2025/5045",
+      "sourceId": "eu_guidelines_2025",
+      "supportingDocuments": [
+        {
+          "title": "Annotated & clean SmPC / PL / Labelling + CMC justification",
+          "ctdSection": "Module 1.3.1 / Module 3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Standalone CMC-related SmPC/PL changes not explicitly listed as Type IA default to Type IB under Article 5 unless they significantly impact Q/S/E (Type II); RA review required.",
+      "requiresJudgement": true
+    },
+    {
+      "id": "ca_lbl_editorial_l4",
+      "market": "CA",
+      "changeTypeId": "labelling_cmc",
+      "priority": 90,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": "editorial_minor"
+      },
+      "category": "Level IV – Record of Changes",
+      "severity": "RECORD",
+      "implementationTiming": "May implement immediately; retain internal QMS record (or include in next PM update).",
+      "reviewTimeline": "No agency review (internal record).",
+      "clause": "Health Canada Post-NOC Quality Guidance Sec. 2.1.4",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Internal record of editorial change",
+          "ctdSection": "Internal QMS",
+          "required": "Retain"
+        }
+      ],
+      "rationale": "Minor typographical or formatting updates with no impact on quality, safety, or efficacy are Level IV Records of Changes.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_lbl_strengthen_l3",
+      "market": "CA",
+      "changeTypeId": "labelling_cmc",
+      "priority": 88,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": "strengthen_warning"
+      },
+      "category": "Level III – Annual Notification",
+      "severity": "MINOR",
+      "implementationTiming": "May implement after supporting data are generated; report in Annual Notification.",
+      "reviewTimeline": "Annual notification.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1, Change #38",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated Product Monograph & Inner/Outer Labels",
+          "ctdSection": "1.3",
+          "required": "Retain"
+        },
+        {
+          "title": "Post-NOC Level III Change Form",
+          "ctdSection": "Module 1",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Addition/deletion of a storage or quality cautionary statement for a non-sterile oral solid is Level III under Appendix 1 Change #38.",
+      "requiresJudgement": false
+    },
+    {
+      "id": "ca_lbl_consequential_judge",
+      "market": "CA",
+      "changeTypeId": "labelling_cmc",
+      "priority": 82,
+      "dosageFormFilter": "ANY_ORAL_SOLID",
+      "conditions": {
+        "label_cmc_scope": [
+          "consequential_cmc",
+          "new_claim_or_relax"
+        ]
+      },
+      "category": "Submit with underlying Quality filing",
+      "severity": "JUDGEMENT",
+      "implementationTiming": "Follow the implementation timing of the underlying Quality change (Level I or Level III).",
+      "reviewTimeline": "Matches underlying Quality filing.",
+      "clause": "Health Canada Post-NOC Quality Guidance App. 1",
+      "sourceId": "ca_post_noc_quality",
+      "supportingDocuments": [
+        {
+          "title": "Updated Product Monograph & Inner/Outer Labels",
+          "ctdSection": "1.3",
+          "required": "Submit"
+        }
+      ],
+      "rationale": "Consequential or standalone CMC Product Monograph updates follow the underlying Quality filing category; confirm with RA.",
+      "requiresJudgement": true
+    }
+  ]
+}
