@@ -9,7 +9,6 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -45,7 +44,10 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 fun openInCustomTab(context: Context, url: String, dark: Boolean) {
-    if (url.isBlank()) return
+    if (!SafeUrls.isSafeExternalUrl(url)) {
+        if (url.isNotBlank()) Toast.makeText(context, "Blocked unsafe link", Toast.LENGTH_SHORT).show()
+        return
+    }
     try {
         val toolbarColor = if (dark) 0xFF0B111C.toInt() else 0xFF14243A.toInt()
         val params = CustomTabColorSchemeParams.Builder().setToolbarColor(toolbarColor).build()
@@ -54,7 +56,8 @@ fun openInCustomTab(context: Context, url: String, dark: Boolean) {
             .setShowTitle(true)
             .build()
         intent.launchUrl(context, Uri.parse(url))
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        SafeLog.recordNonFatal("openInCustomTab", e)
         try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (_: Exception) {}
     }
 }
@@ -64,7 +67,7 @@ fun shareNewsItem(context: Context, item: NewsItem) {
     val text = buildString {
         append("${item.title} — ${item.agency} — ${Feeds.formatIst(item.publishedMillis)}")
         if (desc.isNotBlank()) append("\n$desc")
-        if (item.url.isNotBlank()) append("\n${item.url}")
+        if (SafeUrls.isSafeExternalUrl(item.url)) append("\n${item.url}")
         append("\nvia RegPulse")
     }
     try {
@@ -203,7 +206,7 @@ fun ReaderScreen(
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     val sem = LocalRegColors.current
-    val dark = isSystemInDarkTheme()
+    val dark = LocalIsDarkTheme.current
     val offlineCache = remember { OfflineArticleCache.forContext(context) }
     var loading by remember(item.id) { mutableStateOf(true) }
     var article by remember(item.id) { mutableStateOf<ArticleContent?>(null) }
@@ -554,7 +557,7 @@ fun GuidancesTab(
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     val sem = LocalRegColors.current
-    val dark = isSystemInDarkTheme()
+    val dark = LocalIsDarkTheme.current
     var agencyFilter by remember { mutableStateOf<String?>(null) }
     var statusFilter by remember { mutableStateOf<String?>(null) }
     var reminderTarget by remember { mutableStateOf<GuidanceItem?>(null) }
@@ -614,7 +617,7 @@ fun GuidancesTab(
                                     Text(g.status, style = MaterialTheme.typography.labelSmall, color = fg)
                                 }
                                 Spacer(Modifier.weight(1f))
-                                IconButton(onClick = { reminderTarget = g }, modifier = Modifier.size(36.dp)) {
+                                IconButton(onClick = { reminderTarget = g }, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
                                     Icon(Icons.Default.Notifications, contentDescription = "Set deadline reminder", modifier = Modifier.size(18.dp), tint = colors.onSurfaceVariant)
                                 }
                             }
@@ -673,7 +676,7 @@ fun CalendarTab(
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     val sem = LocalRegColors.current
-    val dark = isSystemInDarkTheme()
+    val dark = LocalIsDarkTheme.current
     var showAdd by remember { mutableStateOf(false) }
 
     val all = remember(officialEvents, reminders) {
@@ -818,10 +821,10 @@ fun SavedSection(
                                 AgencyBadge(item.agency)
                                 PriorityBadge(item.priority)
                                 Text(item.category, style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                                IconButton(onClick = { onOpenChecklist(item) }, modifier = Modifier.size(36.dp)) {
+                                IconButton(onClick = { onOpenChecklist(item) }, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
                                     Icon(Icons.Default.Edit, contentDescription = "Impact checklist", modifier = Modifier.size(18.dp))
                                 }
-                                IconButton(onClick = { onUnsave(item) }, modifier = Modifier.size(36.dp)) {
+                                IconButton(onClick = { onUnsave(item) }, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
                                     Icon(Icons.Default.Delete, contentDescription = "Remove saved", modifier = Modifier.size(18.dp))
                                 }
                             }
@@ -844,229 +847,3 @@ fun SavedSection(
     }
 }
 
-@Composable
-fun MoreTab(
-    initialSection: String = "Saved",
-    savedItems: List<NewsItem>,
-    watchlist: List<String>,
-    followedTopics: Set<String>,
-    checklists: Map<String, ImpactChecklist>,
-    digestUrl: String,
-    onOpenSavedItem: (NewsItem) -> Unit,
-    onOpenChecklist: (NewsItem) -> Unit,
-    onUnsave: (NewsItem) -> Unit,
-    onUpdateWatchlist: (List<String>) -> Unit,
-    onToggleTopic: (String) -> Unit,
-    onSaveDigestUrl: (String) -> Unit,
-    onRequestNotificationPermission: () -> Unit,
-    onRefreshNow: () -> Unit,
-    onRerunOnboarding: () -> Unit,
-    accountEmail: String = "",
-    isAdmin: Boolean = false,
-    pendingCount: Int = 0,
-    onOpenAdmin: () -> Unit = {},
-    onSignOut: () -> Unit = {},
-    accountName: String = "",
-    onOpenAccount: () -> Unit = {},
-) {
-    val context = LocalContext.current
-    val colors = MaterialTheme.colorScheme
-    val sem = LocalRegColors.current
-    var section by remember(initialSection) { mutableStateOf(initialSection) }
-    var glossQuery by remember { mutableStateOf("") }
-    var newWatchTerm by remember { mutableStateOf("") }
-    var urlInput by remember(digestUrl) { mutableStateOf(digestUrl) }
-
-    Column(Modifier.fillMaxSize()) {
-        AccountRow(name = accountName, email = accountEmail, onClick = onOpenAccount)
-        Row(
-            Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = RegSpacing.lg, vertical = RegSpacing.xs),
-            horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm)
-        ) {
-            for (sec in listOf("Saved", "Watchlist", "Glossary", "Topics", "Settings")) {
-                FilterChip(
-                    selected = section == sec,
-                    onClick = { section = sec },
-                    label = { Text(if (sec == "Saved" && savedItems.isNotEmpty()) "Saved (${savedItems.size})" else sec) },
-                    shape = RoundedCornerShape(RegRadius.chip)
-                )
-            }
-        }
-        when (section) {
-            "Saved" -> SavedSection(savedItems, checklists, onOpenSavedItem, onOpenChecklist, onUnsave)
-            "Glossary" -> {
-                OutlinedTextField(
-                    value = glossQuery, onValueChange = { glossQuery = it },
-                    placeholder = { Text("Search ${Glossary.TERMS.size} RA terms (PAS, CHMP, ICH Q12…)") },
-                    singleLine = true,
-                    shape = RoundedCornerShape(RegRadius.card),
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = RegSpacing.lg, vertical = RegSpacing.xs)
-                )
-                val hits = remember(glossQuery) { Glossary.search(glossQuery) }
-                LazyColumn(
-                    Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = RegSpacing.lg, vertical = RegSpacing.xs),
-                    verticalArrangement = Arrangement.spacedBy(RegSpacing.sm)
-                ) {
-                    items(hits, key = { it.term }, contentType = { "glossary_item" }) { t ->
-                        Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(RegSpacing.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(t.term, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = sem.accent)
-                                    Spacer(Modifier.width(8.dp))
-                                    Text(t.category, style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
-                                }
-                                Text(t.fullName, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                                Text(t.definition, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                            }
-                        }
-                    }
-                }
-            }
-            "Watchlist" -> {
-                Column(Modifier.fillMaxSize().padding(horizontal = RegSpacing.lg, vertical = RegSpacing.sm), verticalArrangement = Arrangement.spacedBy(RegSpacing.sm)) {
-                    Text("Track molecules, companies, or sites. Matching updates are highlighted and can trigger daily alerts.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm)) {
-                        OutlinedTextField(
-                            value = newWatchTerm, onValueChange = { newWatchTerm = it },
-                            placeholder = { Text("e.g. semaglutide, Apotex, nitrosamine") },
-                            singleLine = true, shape = RoundedCornerShape(RegRadius.card), modifier = Modifier.weight(1f)
-                        )
-                        Button(
-                            shape = RoundedCornerShape(RegRadius.button),
-                            onClick = {
-                                val t = newWatchTerm.trim()
-                                if (t.isNotEmpty()) {
-                                    onUpdateWatchlist((watchlist + t).distinct())
-                                    newWatchTerm = ""
-                                    onRequestNotificationPermission()
-                                }
-                            }
-                        ) { Text("Add") }
-                    }
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        items(watchlist, key = { it }, contentType = { "watch_item" }) { term ->
-                            Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
-                                Row(Modifier.padding(horizontal = RegSpacing.md, vertical = RegSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
-                                    Text(term, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                                    IconButton(onClick = { onUpdateWatchlist(watchlist - term) }) {
-                                        Icon(Icons.Default.Delete, contentDescription = "Remove")
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            "Topics" -> {
-                LazyColumn(
-                    Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = RegSpacing.lg, vertical = RegSpacing.sm),
-                    verticalArrangement = Arrangement.spacedBy(RegSpacing.sm)
-                ) {
-                    item(key = "topics_hint", contentType = "hint") {
-                        Text("Follow topics to filter your Feed with one tap.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                    }
-                    items(TopicsAndWatch.ALL_TOPICS, key = { it }, contentType = { "topic_row" }) { topic ->
-                        val followed = topic in followedTopics
-                        Surface(
-                            color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(),
-                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(RegRadius.card)).clickable { onToggleTopic(topic) }
-                        ) {
-                            Row(Modifier.padding(RegSpacing.md), verticalAlignment = Alignment.CenterVertically) {
-                                Text(topic, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                                if (followed) Icon(Icons.Default.Check, contentDescription = "Followed", tint = sem.accent)
-                            }
-                        }
-                    }
-                }
-            }
-            "Settings" -> {
-                Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = RegSpacing.lg, vertical = RegSpacing.sm),
-                    verticalArrangement = Arrangement.spacedBy(RegSpacing.md)
-                ) {
-                    if (isAdmin) Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(RegSpacing.lg), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Admin · User access", style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                if (pendingCount > 0) "$pendingCount account(s) waiting for your approval." else "No accounts waiting for approval.",
-                                style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant
-                            )
-                            Button(shape = RoundedCornerShape(RegRadius.button), onClick = onOpenAdmin) {
-                                Text(if (pendingCount > 0) "Manage users ($pendingCount pending)" else "Manage users")
-                            }
-                        }
-                    }
-                    Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(RegSpacing.lg), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Digest data URL (optional)", style = MaterialTheme.typography.titleMedium)
-                            Text("Leave blank to read official FDA, EMA, MHRA, and Health Canada feeds directly. If set, loads a news.json with AI summaries.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                            OutlinedTextField(value = urlInput, onValueChange = { urlInput = it }, singleLine = true, placeholder = { Text("https://…/news.json") }, shape = RoundedCornerShape(RegRadius.card), modifier = Modifier.fillMaxWidth())
-                            Button(
-                                shape = RoundedCornerShape(RegRadius.button),
-                                onClick = {
-                                    val u = urlInput.trim()
-                                    if (u.isNotEmpty() && !u.startsWith("https://")) Toast.makeText(context, "URL must start with https://", Toast.LENGTH_SHORT).show()
-                                    else onSaveDigestUrl(u)
-                                }
-                            ) { Text("Save URL & Refresh") }
-                        }
-                    }
-                    Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(RegSpacing.lg), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Background refresh & alerts", style = MaterialTheme.typography.titleMedium)
-                            Text("Scheduled daily around 8:00 AM IST via WorkManager for watchlist matches and saved reminders. No ads or trackers.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedButton(shape = RoundedCornerShape(RegRadius.button), onClick = onRequestNotificationPermission) { Text("Allow notifications") }
-                                OutlinedButton(shape = RoundedCornerShape(RegRadius.button), onClick = onRefreshNow) { Text("Refresh now") }
-                            }
-                        }
-                    }
-                    Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(RegSpacing.lg), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Impact checklists & preferences", style = MaterialTheme.typography.titleMedium)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedButton(shape = RoundedCornerShape(RegRadius.button), onClick = { shareChecklistsCsv(context, checklists.values) }) {
-                                    Text("Export CSV (${checklists.size})")
-                                }
-                                OutlinedButton(shape = RoundedCornerShape(RegRadius.button), onClick = onRerunOnboarding) { Text("Personalise") }
-                            }
-                        }
-                    }
-                    Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
-                        var bioEnabled by remember { mutableStateOf(BiometricPrefs.isEnabled(context)) }
-                        val bioAvailable = remember { BiometricPrefs.canAuthenticate(context) }
-                        Column(Modifier.padding(RegSpacing.lg), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
-                                    Text("Biometric app lock", style = MaterialTheme.typography.titleMedium)
-                                    Text(
-                                        if (bioAvailable) "Require fingerprint, face, or device PIN on launch and after 5 min in background."
-                                        else "Set up a screen lock or biometric on your phone to enable this.",
-                                        style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant
-                                    )
-                                }
-                                Switch(
-                                    checked = bioEnabled,
-                                    enabled = bioAvailable,
-                                    onCheckedChange = { on ->
-                                        bioEnabled = on
-                                        BiometricPrefs.setEnabled(context, on)
-                                    }
-                                )
-                            }
-                        }
-                    }
-                    Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(RegSpacing.lg), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Account", style = MaterialTheme.typography.titleMedium)
-                            Text(if (accountEmail.isBlank()) "Not signed in" else "Signed in as $accountEmail", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                            OutlinedButton(shape = RoundedCornerShape(RegRadius.button), onClick = onOpenAccount) { Text("Account details") }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}

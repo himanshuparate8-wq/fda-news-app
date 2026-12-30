@@ -37,7 +37,7 @@ object AppUpdater {
         val code = o.optInt("versionCode", 0)
         val name = o.optString("versionName", "").trim()
         val url = o.optString("apkUrl", "").trim()
-        if (code <= 0 || name.isEmpty() || !url.startsWith("https://")) null
+        if (code <= 0 || name.isEmpty() || !SafeUrls.isSafeUpdateUrl(url)) null
         else RemoteVersion(
             versionCode = code,
             versionName = name,
@@ -84,12 +84,15 @@ object AppUpdater {
     }
 
     fun openDownload(context: Context, apkUrl: String) {
+        if (!SafeUrls.isSafeUpdateUrl(apkUrl)) return
         try {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl)).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(intent)
-        } catch (_: Exception) {}
+        } catch (e: Exception) {
+            SafeLog.recordNonFatal("AppUpdater.openDownload", e)
+        }
     }
 }
 

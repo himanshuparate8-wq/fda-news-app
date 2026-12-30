@@ -73,22 +73,94 @@ object Feeds {
         } catch (_: Exception) {}
     }
 
-    fun httpGet(url: String): String {
+    const val MAX_RESPONSE_BYTES = 5 * 1024 * 1024 // 5 MB safety cap
+
+    data class ConditionalResponse(
+        val notModified: Boolean,
+        val body: String = "",
+        val etag: String? = null,
+        val lastModified: String? = null,
+    )
+
+    private fun isDisallowedContentType(ct: String?): Boolean {
+        val c = ct?.lowercase()?.substringBefore(';')?.trim().orEmpty()
+        if (c.isEmpty()) return false
+        return c == "application/pdf" ||
+            c == "application/octet-stream" ||
+            c == "application/zip" ||
+            c.startsWith("image/") ||
+            c.startsWith("video/") ||
+            c.startsWith("audio/")
+    }
+
+    private fun readBoundedBody(resp: okhttp3.Response, maxBytes: Int = MAX_RESPONSE_BYTES): String {
+        if (isDisallowedContentType(resp.header("Content-Type"))) {
+            throw IllegalStateException("Unsupported content type: " + (resp.header("Content-Type") ?: "unknown"))
+        }
+        val body = resp.body ?: return ""
+        val declaredLen = body.contentLength()
+        if (declaredLen > maxBytes) {
+            throw IllegalStateException("Response exceeds ${maxBytes / (1024 * 1024)} MB limit")
+        }
+        val stream = body.byteStream()
+        val out = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(8192)
+        var total = 0
+        while (true) {
+            val n = stream.read(buf)
+            if (n <= 0) break
+            total += n
+            if (total > maxBytes) {
+                throw IllegalStateException("Response exceeds ${maxBytes / (1024 * 1024)} MB limit")
+            }
+            out.write(buf, 0, n)
+        }
+        return out.toString(Charsets.UTF_8.name())
+    }
+
+    fun httpGetConditional(url: String, etag: String? = null, lastModified: String? = null): ConditionalResponse {
         var lastError: Exception? = null
-        for (ua in listOf(PRIMARY_UA, FALLBACK_UA, BROWSER_UA)) {
+        val uas = listOf(PRIMARY_UA, FALLBACK_UA, BROWSER_UA)
+        for ((idx, ua) in uas.withIndex()) {
             try {
-                val req = Request.Builder().url(url).header("User-Agent", ua)
-                    .header("Accept", "application/rss+xml, application/xml, text/xml, text/html, application/json, */*").build()
-                client.newCall(req).execute().use { resp ->
-                    if (resp.isSuccessful) return resp.body?.string() ?: ""
+                val rb = Request.Builder().url(url).header("User-Agent", ua)
+                    .header("Accept", "application/rss+xml, application/xml, text/xml, text/html, application/json, */*")
+                if (!etag.isNullOrBlank()) rb.header("If-None-Match", etag)
+                if (!lastModified.isNullOrBlank()) rb.header("If-Modified-Since", lastModified)
+                client.newCall(rb.build()).execute().use { resp ->
+                    if (resp.code == 304) {
+                        return ConditionalResponse(
+                            notModified = true,
+                            etag = resp.header("ETag") ?: etag,
+                            lastModified = resp.header("Last-Modified") ?: lastModified,
+                        )
+                    }
+                    if (resp.isSuccessful) {
+                        return ConditionalResponse(
+                            notModified = false,
+                            body = readBoundedBody(resp),
+                            etag = resp.header("ETag"),
+                            lastModified = resp.header("Last-Modified"),
+                        )
+                    }
                     lastError = Exception("HTTP ${resp.code}")
+                    // Only try alternate User-Agents on bot-block / forbidden responses
+                    if (resp.code != 403 && resp.code != 406 && resp.code != 429) {
+                        throw lastError!!
+                    }
                 }
             } catch (e: Exception) {
                 lastError = e
+                // Don't burn multiple timeouts on unreachable hosts
+                if (idx == 0 && e !is IllegalStateException && e.message?.startsWith("HTTP 403") != true && e.message?.startsWith("HTTP 406") != true && e.message?.startsWith("HTTP 429") != true) {
+                    throw e
+                }
             }
         }
         throw lastError ?: Exception("Unknown network error")
     }
+
+    fun httpGet(url: String): String = httpGetConditional(url).body
 
     fun canonicalize(url: String): String {
         var u = url.trim()
@@ -494,13 +566,53 @@ object Feeds {
             pool.shutdownNow()
         }
         return FetchResult(
-            items = sortNewest(items.values.toList()),
+            items = sortNewest(deduplicateItems(items.values.toList())),
             errors = errors,
             fetchedAtMillis = System.currentTimeMillis(),
             guidances = guidances.values.sortedByDescending { it.issueDateMillis },
             calendarEvents = events.values.sortedBy { it.dateMillis },
         )
     }
+
+    fun normalizeTitleKey(title: String, agency: String): String {
+        val norm = title.lowercase(Locale.US)
+            .replace(Regex("[^a-z0-9]+"), " ")
+            .trim()
+        return agency.lowercase(Locale.US) + "::" + norm
+    }
+
+    /** Deduplicates items by canonical ID and normalized agency+title, keeping the richer entry. */
+    fun deduplicateItems(list: List<NewsItem>): List<NewsItem> {
+        val byId = LinkedHashMap<String, NewsItem>()
+        val byTitle = LinkedHashMap<String, String>()
+        for (item in list) {
+            val existingById = byId[item.id]
+            if (existingById != null) {
+                if (itemRichness(item) > itemRichness(existingById)) byId[item.id] = item
+                continue
+            }
+            val tKey = normalizeTitleKey(item.title, item.agency)
+            val prevId = if (item.title.length >= 12) byTitle[tKey] else null
+            if (prevId != null) {
+                val prev = byId[prevId]
+                if (prev != null && itemRichness(item) > itemRichness(prev)) {
+                    byId.remove(prevId)
+                    byId[item.id] = item
+                    byTitle[tKey] = item.id
+                }
+                continue
+            }
+            byId[item.id] = item
+            if (item.title.length >= 12) byTitle[tKey] = item.id
+        }
+        return byId.values.toList()
+    }
+
+    private fun itemRichness(i: NewsItem): Int =
+        (if (i.publishedMillis > 0L) 100 else 0) +
+            i.summary.length.coerceAtMost(200) +
+            i.snippet.length.coerceAtMost(200) +
+            (if (i.url.isNotBlank()) 50 else 0)
 
     fun sortNewest(list: List<NewsItem>): List<NewsItem> = list.sortedByDescending { it.publishedMillis }
 }

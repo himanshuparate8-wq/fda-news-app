@@ -133,6 +133,28 @@ class Store(context: Context) {
         atomicWrite(remindersFile, arr.toString())
     }
 
+    /** Clears user-specific local state on sign-out or account switch. */
+    fun clearUserLocalData(context: Context) {
+        try {
+            prefs.edit()
+                .remove("saved_ids")
+                .remove("read_ids")
+                .remove("watchlist_csv")
+                .remove("followed_topics")
+                .remove("notified_ids")
+                .remove("known_ids")
+                .remove("digest_url")
+                .remove("search_history")
+                .remove("dashboard_sections")
+                .apply()
+            if (checklistsFile.exists()) checklistsFile.delete()
+            if (remindersFile.exists()) remindersFile.delete()
+            OfflineArticleCache.forContext(context).clear()
+        } catch (e: Exception) {
+            SafeLog.recordNonFatal("Store.clearUserLocalData", e)
+        }
+    }
+
     companion object {
         fun toJson(i: NewsItem): JSONObject = JSONObject()
             .put("id", i.id).put("title", i.title).put("url", i.url).put("source", i.source)
@@ -198,7 +220,8 @@ class Store(context: Context) {
             for (k in 0 until arr.length()) {
                 val o = arr.optJSONObject(k) ?: continue
                 val title = Feeds.cleanHtml(o.optString("title").ifBlank { o.optString("headline") })
-                val url = o.optString("url").ifBlank { o.optString("link") }.trim()
+                val rawUrl = o.optString("url").ifBlank { o.optString("link") }.trim()
+                val url = if (SafeUrls.isSafeExternalUrl(rawUrl)) rawUrl else ""
                 if (title.isEmpty()) continue
                 val summary = Feeds.cleanHtml(o.optString("summary"))
                 val catRaw = o.optString("category")

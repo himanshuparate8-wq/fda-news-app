@@ -11,10 +11,18 @@ import kotlinx.coroutines.delay
 object AccessPrefs {
     private const val PREFS = "regpulse_access"
     private const val KEY = "granted"
+    private const val KEY_LAST_UID = "last_uid"
     fun isGranted(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)
     fun setGranted(context: Context, granted: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, granted).apply()
+    }
+    fun lastUid(context: Context): String? =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_LAST_UID, null)
+    fun setLastUid(context: Context, uid: String?) {
+        val ed = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+        if (uid == null) ed.remove(KEY_LAST_UID) else ed.putString(KEY_LAST_UID, uid)
+        ed.apply()
     }
 }
 
@@ -91,6 +99,15 @@ fun AccessRoot(content: @Composable (userRole: String) -> Unit) {
         status = status,
         profileError = profileError != null,
     )
+
+    LaunchedEffect(authReady, uid) {
+        if (!authReady) return@LaunchedEffect
+        val prev = AccessPrefs.lastUid(context)
+        if (prev != null && prev != uid) {
+            Store(context).clearUserLocalData(context)
+        }
+        AccessPrefs.setLastUid(context, uid)
+    }
 
     LaunchedEffect(screen, uid) {
         if (authReady) AccessPrefs.setGranted(context, screen == AccessGate.Screen.APP)

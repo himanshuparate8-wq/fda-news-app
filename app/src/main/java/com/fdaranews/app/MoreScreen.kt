@@ -51,6 +51,7 @@ import kotlinx.coroutines.withContext
 private enum class MorePage(val title: String) {
     HOME("More"),
     SAVED("Saved updates"),
+    CHECKLISTS("Impact checklists"),
     WATCHLIST("Watchlist"),
     GLOSSARY("RA Glossary"),
     AGENCIES_TOPICS("Agencies & topics"),
@@ -102,6 +103,7 @@ fun RestructuredMoreTab(
         mutableStateOf(
             when (initialSection) {
                 "Saved" -> MorePage.SAVED
+                "Checklists" -> MorePage.CHECKLISTS
                 "Watchlist" -> MorePage.WATCHLIST
                 "Glossary" -> MorePage.GLOSSARY
                 "Topics" -> MorePage.AGENCIES_TOPICS
@@ -370,6 +372,65 @@ fun RestructuredMoreTab(
             }
         }
 
+        MorePage.CHECKLISTS -> MoreSubScaffold("Impact checklists", { page = MorePage.HOME }) {
+            val list = remember(checklists) { checklists.values.sortedByDescending { it.updatedAtMillis } }
+            Column(Modifier.fillMaxSize()) {
+                if (list.isEmpty()) {
+                    RegEmptyState(
+                        title = "No impact checklists yet",
+                        message = "Open any regulatory update and tap the checklist button to record whether it applies to your products, requires change control, or needs a submission.",
+                    )
+                } else {
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = RegSpacing.lg, vertical = RegSpacing.sm),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("${list.size} reviewed item(s)", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        OutlinedButton(
+                            shape = RoundedCornerShape(RegRadius.button),
+                            onClick = { shareChecklistsCsv(context, list) },
+                        ) { Text("Export CSV") }
+                    }
+                    LazyColumn(
+                        contentPadding = PaddingValues(horizontal = RegSpacing.lg, vertical = RegSpacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(RegSpacing.sm),
+                    ) {
+                        items(list, key = { it.itemId }) { cl ->
+                            Surface(
+                                color = colors.surface,
+                                shape = RoundedCornerShape(RegRadius.card),
+                                border = regBorder(),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Column(Modifier.padding(RegSpacing.md), verticalArrangement = Arrangement.spacedBy(RegSpacing.xs)) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                                        AgencyBadge(cl.agency)
+                                        Text(
+                                            "Applies: " + cl.appliesToUs,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (cl.appliesToUs == "Yes") sem.important else colors.onSurfaceVariant,
+                                        )
+                                    }
+                                    Text(cl.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                    val flags = buildList {
+                                        if (cl.changeControlNeeded) add("Change control")
+                                        if (cl.submissionNeeded) add("Submission")
+                                    }
+                                    if (flags.isNotEmpty()) {
+                                        Text("Required: " + flags.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = sem.critical)
+                                    }
+                                    if (cl.notes.isNotBlank()) {
+                                        Text(cl.notes, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         MorePage.WATCHLIST -> MoreSubScaffold("Watchlist", { page = MorePage.HOME }) {
             var newTerm by remember { mutableStateOf("") }
             Column(Modifier.fillMaxSize().padding(RegSpacing.lg), verticalArrangement = Arrangement.spacedBy(RegSpacing.md)) {
@@ -613,11 +674,23 @@ fun RestructuredMoreTab(
                             shape = RoundedCornerShape(RegRadius.card),
                             modifier = Modifier.fillMaxWidth()
                         )
+                        val digestUrlValid = SafeUrls.isSafeDigestUrl(urlInput)
+                        if (!digestUrlValid) {
+                            Text(
+                                "Enter a valid public https:// URL, or leave blank to disable.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.error,
+                            )
+                        }
                         Row(horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm)) {
-                            Button(shape = RoundedCornerShape(RegRadius.button), onClick = {
-                                onSaveDigestUrl(urlInput.trim())
-                                Toast.makeText(context, "Digest URL saved", Toast.LENGTH_SHORT).show()
-                            }) { Text("Save URL") }
+                            Button(
+                                enabled = digestUrlValid,
+                                shape = RoundedCornerShape(RegRadius.button),
+                                onClick = {
+                                    onSaveDigestUrl(urlInput.trim())
+                                    Toast.makeText(context, if (urlInput.isBlank()) "Digest URL cleared" else "Digest URL saved", Toast.LENGTH_SHORT).show()
+                                }
+                            ) { Text("Save URL") }
                             OutlinedButton(shape = RoundedCornerShape(RegRadius.button), onClick = onRefreshNow) { Text("Refresh feeds now") }
                         }
                     }

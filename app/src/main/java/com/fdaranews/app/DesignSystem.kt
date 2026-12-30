@@ -8,6 +8,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -106,6 +108,7 @@ private val DarkSemantic = RegSemanticColors(
 )
 
 val LocalRegColors = staticCompositionLocalOf { LightSemantic }
+val LocalIsDarkTheme = staticCompositionLocalOf { false }
 
 private val RegLightColorScheme = lightColorScheme(
     primary = Color(0xFF14243A),
@@ -196,7 +199,7 @@ fun FdaTheme(themeMode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () ->
         ThemeMode.DARK -> true
     }
     val semantic = if (dark) DarkSemantic else LightSemantic
-    CompositionLocalProvider(LocalRegColors provides semantic) {
+    CompositionLocalProvider(LocalRegColors provides semantic, LocalIsDarkTheme provides dark) {
         MaterialTheme(
             colorScheme = if (dark) RegDarkColorScheme else RegLightColorScheme,
             typography = RegTypography,
@@ -235,6 +238,7 @@ fun AgencyBadge(agency: String) {
         "TGA" -> "TGA"
         "PMDA" -> "PMDA"
         "WHO" -> "WHO"
+        "ICH" -> "ICH"
         else -> agency.take(5).uppercase()
     }
     val colors = MaterialTheme.colorScheme
@@ -266,5 +270,96 @@ fun PriorityBadge(priority: Priority) {
             .padding(horizontal = 6.dp, vertical = 2.dp)
     ) {
         Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = fg)
+    }
+}
+
+
+/** Shared minimalist empty state for lists and tabs. */
+@Composable
+fun RegEmptyState(
+    title: String,
+    message: String,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    androidx.compose.material3.Surface(
+        color = colors.surface,
+        shape = RoundedCornerShape(RegRadius.card),
+        border = regBorder(),
+        modifier = modifier.fillMaxWidth().padding(RegSpacing.lg),
+    ) {
+        androidx.compose.foundation.layout.Column(
+            modifier = Modifier.padding(RegSpacing.xl),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(RegSpacing.sm),
+        ) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
+            Text(message, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            if (!actionLabel.isNullOrBlank() && onAction != null) {
+                androidx.compose.foundation.layout.Spacer(Modifier.height(RegSpacing.xs))
+                androidx.compose.material3.OutlinedButton(
+                    onClick = onAction,
+                    shape = RoundedCornerShape(RegRadius.button),
+                ) { Text(actionLabel) }
+            }
+        }
+    }
+}
+
+/** Shared error banner with optional retry button. */
+@Composable
+fun RegErrorBanner(
+    title: String,
+    message: String,
+    onRetry: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val sem = LocalRegColors.current
+    androidx.compose.material3.Surface(
+        color = sem.criticalContainer,
+        shape = RoundedCornerShape(RegRadius.card),
+        border = BorderStroke(1.dp, sem.critical.copy(alpha = 0.3f)),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        androidx.compose.foundation.layout.Column(
+            modifier = Modifier.padding(RegSpacing.md),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(RegSpacing.xs),
+        ) {
+            Text(title, style = MaterialTheme.typography.labelLarge, color = sem.critical)
+            Text(message, style = MaterialTheme.typography.bodySmall, color = colors.onSurface)
+            if (onRetry != null) {
+                androidx.compose.material3.TextButton(onClick = onRetry) { Text("Retry") }
+            }
+        }
+    }
+}
+
+/** Shared skeleton placeholder list for initial loading states. */
+@Composable
+fun RegSkeletonList(count: Int = 4, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    androidx.compose.foundation.layout.Column(
+        modifier = modifier.fillMaxWidth().padding(RegSpacing.lg),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(RegSpacing.md),
+    ) {
+        repeat(count) {
+            androidx.compose.material3.Surface(
+                color = colors.surface,
+                shape = RoundedCornerShape(RegRadius.card),
+                border = regBorder(),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                androidx.compose.foundation.layout.Column(
+                    modifier = Modifier.padding(RegSpacing.lg),
+                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(RegSpacing.sm),
+                ) {
+                    Box(Modifier.size(width = 96.dp, height = 14.dp).clip(RoundedCornerShape(RegRadius.chip)).background(colors.surfaceVariant))
+                    Box(Modifier.fillMaxWidth(0.92f).height(16.dp).clip(RoundedCornerShape(RegRadius.chip)).background(colors.surfaceVariant))
+                    Box(Modifier.fillMaxWidth(0.70f).height(14.dp).clip(RoundedCornerShape(RegRadius.chip)).background(colors.surfaceVariant))
+                }
+            }
+        }
     }
 }

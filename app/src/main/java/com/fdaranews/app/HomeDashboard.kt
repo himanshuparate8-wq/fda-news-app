@@ -189,7 +189,7 @@ fun HomeDashboard(
                         QuickChip("Guidances (${guidances.size})", onOpenGuidances)
                         QuickChip("Calendar", onOpenCalendar)
                         QuickChip("Glossary") { onOpenMoreSection("Glossary") }
-                        QuickChip("Checklists ($checklistCount)") { onOpenMoreSection("Settings") }
+                        QuickChip("Checklists ($checklistCount)") { onOpenMoreSection("Checklists") }
                         if (isAdmin) {
                             QuickChip(if (pendingCount > 0) "Admin ($pendingCount pending)" else "Admin", onOpenAdmin)
                         }

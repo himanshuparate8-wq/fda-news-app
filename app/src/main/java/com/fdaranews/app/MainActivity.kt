@@ -205,7 +205,7 @@ fun RegPulseContent(
     val context = LocalContext.current
     val store = remember { Store(context) }
     val scope = rememberCoroutineScope()
-    val dark = isSystemInDarkTheme()
+    val dark = LocalIsDarkTheme.current
 
     var showOnboarding by remember { mutableStateOf(!store.onboardingDone) }
     var showAdmin by rememberSaveable { mutableStateOf(false) }
@@ -301,18 +301,26 @@ fun RegPulseContent(
         scope.launch {
             val dUrl = store.digestUrl
             val result = withContext(Dispatchers.IO) {
+                val base = Feeds.fetchAll()
                 if (dUrl.isNotBlank()) {
+                    if (!SafeUrls.isSafeExternalUrl(dUrl)) {
+                        return@withContext base.copy(errors = listOf("Digest data URL blocked (HTTPS required)") + base.errors)
+                    }
                     try {
-                        val parsed = Store.parseDigestJson(Feeds.httpGet(dUrl))
-                        if (parsed.isNotEmpty()) {
-                            val base = Feeds.fetchAll()
-                            return@withContext base.copy(items = parsed, usedDigest = true)
+                        val parsed = Store.parseDigestJson(Feeds.httpGet(dUrl)).map { item ->
+                            val taggedSource = if (item.source.startsWith("Digest")) item.source else "Digest · ${item.source}"
+                            item.copy(source = taggedSource)
                         }
-                    } catch (_: Exception) {}
-                    val r = Feeds.fetchAll()
-                    return@withContext r.copy(errors = listOf("Digest data URL failed; showing official feeds instead") + r.errors)
+                        if (parsed.isNotEmpty()) {
+                            val merged = Feeds.sortNewest(Feeds.deduplicateItems(base.items + parsed))
+                            return@withContext base.copy(items = merged, usedDigest = true)
+                        }
+                    } catch (e: Exception) {
+                        SafeLog.recordNonFatal("refresh.digestUrl", e)
+                    }
+                    return@withContext base.copy(errors = listOf("Digest data URL failed; showing official feeds instead") + base.errors)
                 }
-                Feeds.fetchAll()
+                base
             }
             if (result.items.isNotEmpty()) {
                 items = result.items
@@ -1216,7 +1224,7 @@ fun NewsCard(
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(end = 4.dp)
                 )
-                IconButton(onClick = onToggleRead, modifier = Modifier.size(36.dp)) {
+                IconButton(onClick = onToggleRead, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
                     Icon(
                         Icons.Default.Check,
                         contentDescription = if (isRead) "Mark unread" else "Mark read",
@@ -1224,7 +1232,7 @@ fun NewsCard(
                         modifier = Modifier.size(18.dp)
                     )
                 }
-                IconButton(onClick = onToggleSave, modifier = Modifier.size(36.dp)) {
+                IconButton(onClick = onToggleSave, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
                     Icon(
                         if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                         contentDescription = if (isSaved) "Remove bookmark" else "Bookmark",
@@ -1233,7 +1241,7 @@ fun NewsCard(
                     )
                 }
                 val ctx = LocalContext.current
-                IconButton(onClick = { shareNewsItem(ctx, item) }, modifier = Modifier.size(36.dp)) {
+                IconButton(onClick = { shareNewsItem(ctx, item) }, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
                     Icon(
                         Icons.Default.Share,
                         contentDescription = "Share update",
@@ -1241,7 +1249,7 @@ fun NewsCard(
                         modifier = Modifier.size(18.dp)
                     )
                 }
-                IconButton(onClick = onOpenChecklist, modifier = Modifier.size(36.dp)) {
+                IconButton(onClick = onOpenChecklist, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
                     Icon(
                         Icons.Default.Edit,
                         contentDescription = "Impact checklist",

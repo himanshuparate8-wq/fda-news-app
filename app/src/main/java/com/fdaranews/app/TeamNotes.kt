@@ -112,7 +112,7 @@ fun TeamNotesSection(
                         if (isAdmin || c.uid == currentUid) {
                             IconButton(
                                 onClick = { scope.launch { try { TeamNotesRepo.deleteComment(itemId, c.id) } catch (_: Exception) {} } },
-                                modifier = Modifier.size(36.dp)
+                                modifier = Modifier.size(RegSpacing.minTouchTarget)
                             ) {
                                 Icon(Icons.Default.Delete, contentDescription = "Delete note", modifier = Modifier.size(16.dp), tint = colors.onSurfaceVariant)
                             }
