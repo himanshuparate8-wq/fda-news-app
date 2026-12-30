@@ -18,7 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -49,7 +49,7 @@ fun openInCustomTab(context: Context, url: String, dark: Boolean) {
         return
     }
     try {
-        val toolbarColor = if (dark) 0xFF0B111C.toInt() else 0xFF14243A.toInt()
+        val toolbarColor = if (dark) 0xFF121417.toInt() else 0xFF14243A.toInt()
         val params = CustomTabColorSchemeParams.Builder().setToolbarColor(toolbarColor).build()
         val intent = CustomTabsIntent.Builder()
             .setDefaultColorSchemeParams(params)
@@ -258,14 +258,14 @@ fun ReaderScreen(
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background),
                     navigationIcon = {
-                        IconButton(onClick = onClose) { Icon(Icons.Default.ArrowBack, contentDescription = "Back") }
+                        IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                     },
                     title = { Text("Reader", style = MaterialTheme.typography.titleLarge) },
                     actions = {
                         TextButton(onClick = { onFontChange(fontSp - 1) }) { Text("A-", fontWeight = FontWeight.Bold) }
                         TextButton(onClick = { onFontChange(fontSp + 1) }) { Text("A+", fontWeight = FontWeight.Bold) }
-                        IconButton(onClick = onToggleSave) {
-                            Icon(if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder, contentDescription = if (isSaved) "Remove bookmark" else "Bookmark")
+                        IconButton(onClick = onToggleSave, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
+                            AnimatedBookmarkIcon(saved = isSaved, contentDescription = if (isSaved) "Remove bookmark" else "Bookmark")
                         }
                         IconButton(onClick = { shareNewsItem(context, item) }) {
                             Icon(Icons.Default.Share, contentDescription = "Share update")
@@ -282,7 +282,7 @@ fun ReaderScreen(
         Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             Column(
                 Modifier
-                    .widthIn(max = 680.dp)
+                    .widthIn(max = RegSpacing.maxReadingWidth)
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = RegSpacing.xl, vertical = RegSpacing.lg),
@@ -312,6 +312,30 @@ fun ReaderScreen(
                     fontWeight = FontWeight.SemiBold,
                     color = colors.onBackground
                 )
+
+                val readTime = remember(fullText) { estimatedReadingTime(fullText) }
+                if (readTime != null || SafeUrls.isSafeExternalUrl(item.url)) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        if (readTime != null) {
+                            Text(readTime, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                        } else {
+                            Spacer(Modifier.width(1.dp))
+                        }
+                        if (SafeUrls.isSafeExternalUrl(item.url)) {
+                            Button(
+                                onClick = { openInCustomTab(context, item.url, dark) },
+                                shape = RoundedCornerShape(RegRadius.button),
+                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                            ) {
+                                Text("Open original source", style = MaterialTheme.typography.labelLarge)
+                            }
+                        }
+                    }
+                }
 
                 if (glossaryHits.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(RegSpacing.xs)) {

@@ -14,11 +14,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 enum class DashboardSection(val id: String, val label: String) {
+    LATEST("latest", "Latest updates"),
+    PRIORITY_ALERTS("priority_alerts", "Critical alerts"),
+    AGENCY_UPDATES("agency_updates", "Agency shortcuts"),
+    CALENDAR_PREVIEW("calendar_preview", "Regulatory calendar preview"),
     ASSISTANT("assistant", "Regulatory Assistant & Compare"),
-    PRIORITY_ALERTS("priority_alerts", "Priority alerts"),
     IMPORTANT("important", "Important announcements"),
-    AGENCY_UPDATES("agency_updates", "Agency-wise updates"),
-    LATEST("latest", "Latest regulatory intelligence"),
     GUIDELINES("guidelines", "Recently published guidelines"),
     BOOKMARKS("bookmarks", "Bookmarked updates");
 

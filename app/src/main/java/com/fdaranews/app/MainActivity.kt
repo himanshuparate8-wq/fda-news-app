@@ -33,7 +33,13 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.automirrored.outlined.List
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.outlined.DateRange
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -531,14 +537,18 @@ fun RegPulseContent(
                                 IconButton(onClick = { query = "" }) { Icon(Icons.Default.Close, contentDescription = "Clear search") }
                             }
                         } else if (currentTab == Tab.Home || currentTab == Tab.Feed) {
-                            IconButton(onClick = {
-                                currentTab = Tab.Feed
-                                searchOpen = true
-                            }) {
-                                Icon(Icons.Default.Search, contentDescription = "Search")
+                            if (currentTab == Tab.Feed) {
+                                IconButton(onClick = { searchOpen = true }, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
+                                    Icon(Icons.Default.Search, contentDescription = "Search")
+                                }
                             }
-                            IconButton(onClick = { refresh() }) {
+                            IconButton(onClick = { refresh() }, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
                                 Icon(Icons.Default.Refresh, contentDescription = "Refresh feeds")
+                            }
+                            if (currentTab == Tab.Home) {
+                                IconButton(onClick = { showAccount = true }, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
+                                    Icon(Icons.Outlined.Person, contentDescription = "Account and profile")
+                                }
                             }
                         }
                     }
@@ -548,16 +558,24 @@ fun RegPulseContent(
                 Column {
                     HorizontalDivider(thickness = 1.dp, color = sem.border)
                     NavigationBar(containerColor = colors.surface, tonalElevation = 0.dp) {
+                        val navColors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = sem.accent,
+                            selectedTextColor = sem.accent,
+                            indicatorColor = sem.accentContainer,
+                            unselectedIconColor = colors.onSurfaceVariant,
+                            unselectedTextColor = colors.onSurfaceVariant,
+                        )
                         for (tab in Tab.entries) {
                             val icon = when (tab) {
-                                Tab.Home -> Icons.Default.Home
-                                Tab.Feed -> Icons.Default.List
-                                Tab.Guidances -> Icons.Default.Star
-                                Tab.Calendar -> Icons.Default.DateRange
-                                Tab.More -> Icons.Default.Menu
+                                Tab.Home -> Icons.Outlined.Home
+                                Tab.Feed -> Icons.AutoMirrored.Outlined.List
+                                Tab.Guidances -> Icons.Outlined.Star
+                                Tab.Calendar -> Icons.Outlined.DateRange
+                                Tab.More -> Icons.Outlined.Menu
                             }
                             NavigationBarItem(
                                 selected = currentTab == tab,
+                                colors = navColors,
                                 onClick = {
                                     if (tab != Tab.Feed && searchOpen) closeSearch()
                                     currentTab = tab
@@ -580,12 +598,27 @@ fun RegPulseContent(
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize()) {
                 when (currentTab) {
-                    Tab.Home -> HomeDashboard(
-                        listState = homeListState,
-                        userName = userName,
-                        items = items,
-                        guidances = guidances,
-                        savedItems = items.filter { it.id in savedIds },
+                    Tab.Home -> {
+                        val todayStartMs = remember {
+                            java.time.LocalDate.now(Feeds.IST).atStartOfDay(Feeds.IST).toInstant().toEpochMilli()
+                        }
+                        val upcomingEvents = remember(officialEvents, reminders, todayStartMs) {
+                            (officialEvents + reminders)
+                                .filter { it.dateMillis >= todayStartMs }
+                                .sortedBy { it.dateMillis }
+                                .take(3)
+                        }
+                        HomeDashboard(
+                            listState = homeListState,
+                            userName = userName,
+                            items = items,
+                            guidances = guidances,
+                            upcomingEvents = upcomingEvents,
+                            savedItems = items.filter { it.id in savedIds },
+                            onOpenSearch = {
+                                currentTab = Tab.Feed
+                                searchOpen = true
+                            },
                         errors = errors,
                         newIds = newIds,
                         sectionPrefs = dashboardPrefs,
@@ -629,7 +662,8 @@ fun RegPulseContent(
                         onOpenWeeklyReport = { showWeeklyReport = true },
                         onOpenAssistant = { showAssistant = true },
                         onOpenCompare = { showCompare = true }
-                    )
+                        )
+                    }
 
                     Tab.Feed -> Column(Modifier.fillMaxSize()) {
                         if (searchOpen && searchHistory.isNotEmpty()) {
@@ -1261,21 +1295,22 @@ fun NewsCard(
     val colors = MaterialTheme.colorScheme
     val sem = LocalRegColors.current
     val body = item.summary.ifBlank { item.snippet }
+    val readTime = remember(item.id) { estimatedReadingTime(item.title, item.summary, item.snippet) }
     val desc = "${item.agency}. ${item.priority.label}. ${item.title}. ${item.category}. ${Feeds.formatIst(item.publishedMillis)}."
 
-    Surface(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .alpha(if (isRead) 0.72f else 1f)
-            .clip(RoundedCornerShape(RegRadius.card))
+            .background(colors.background)
+            .alpha(if (isRead) 0.70f else 1f)
             .clickable(onClick = onClick)
             .semantics { contentDescription = desc },
-        shape = RoundedCornerShape(RegRadius.card),
-        color = colors.surface,
-        border = regBorder(),
     ) {
-        Column(Modifier.padding(RegSpacing.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            // Row 1: Agency code badge, Priority badge, category, NEW, quick actions
+        Column(
+            Modifier.padding(vertical = RegSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            // Row 1: Agency label, Priority indicator, category, NEW
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 AgencyBadge(item.agency)
                 PriorityBadge(item.priority)
@@ -1285,98 +1320,87 @@ fun NewsCard(
                     color = colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 if (isNew && !isRead) {
                     Box(
-                        Modifier.clip(RoundedCornerShape(RegRadius.chip)).background(sem.positiveContainer)
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                        Modifier.clip(RoundedCornerShape(6.dp)).background(sem.positiveContainer)
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
                     ) {
                         Text("NEW", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = sem.positive)
                     }
                 }
             }
 
-            // Headline
+            // Prominent editorial headline
             Text(
                 item.title,
                 style = MaterialTheme.typography.titleMedium,
                 color = colors.onSurface,
                 maxLines = 3,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
 
-            // 2-line description
+            // Compact 2-line excerpt
             if (body.isNotBlank()) {
                 Text(
                     body,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
 
-            // Watchlist / Warning letter CMC themes
-            if (watchlistHits.isNotEmpty() || item.warningThemes.isNotEmpty() || item.tags.isNotEmpty()) {
+            // Optional Watchlist / Warning letter CMC tags
+            if (watchlistHits.isNotEmpty() || (item.isWarningLetter && item.warningThemes.isNotEmpty())) {
                 Row(
                     Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (watchlistHits.isNotEmpty()) {
-                        Box(Modifier.clip(RoundedCornerShape(RegRadius.chip)).background(sem.importantContainer).padding(horizontal = 6.dp, vertical = 2.dp)) {
+                        Box(Modifier.clip(RoundedCornerShape(6.dp)).background(sem.importantContainer).padding(horizontal = 6.dp, vertical = 2.dp)) {
                             Text("Watch: ${watchlistHits.joinToString(", ")}", style = MaterialTheme.typography.labelSmall, color = sem.important)
                         }
                     }
                     if (item.isWarningLetter && item.warningThemes.isNotEmpty()) {
-                        Box(Modifier.clip(RoundedCornerShape(RegRadius.chip)).background(sem.criticalContainer).padding(horizontal = 6.dp, vertical = 2.dp)) {
-                            Text("CMC (kw): ${item.warningThemes.take(2).joinToString(", ")}", style = MaterialTheme.typography.labelSmall, color = sem.critical)
-                        }
-                    }
-                    for (tag in item.tags.take(3)) {
-                        Box(Modifier.clip(RoundedCornerShape(RegRadius.chip)).background(colors.surfaceVariant).padding(horizontal = 6.dp, vertical = 2.dp)) {
-                            Text(tag, style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                        Box(Modifier.clip(RoundedCornerShape(6.dp)).background(sem.criticalContainer).padding(horizontal = 6.dp, vertical = 2.dp)) {
+                            Text("CMC: ${item.warningThemes.take(2).joinToString(", ")}", style = MaterialTheme.typography.labelSmall, color = sem.critical)
                         }
                     }
                 }
             }
 
-            // Footer: Date + Source + Read more + Save/Read/Checklist actions
+            // Footer: Date + Reading time + Source + One-tap animated bookmark & compact actions (48dp targets)
             Row(
-                Modifier.fillMaxWidth().padding(top = 2.dp),
+                Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    "${Feeds.formatIst(item.publishedMillis)} · ${item.source}",
+                    Feeds.formatIst(item.publishedMillis) +
+                        (if (readTime != null) " · $readTime" else "") +
+                        " · ${item.source}",
                     style = MaterialTheme.typography.labelSmall,
                     color = colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
-                Text(
-                    "Read more",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = sem.accent,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(end = 4.dp)
-                )
+                IconButton(onClick = onToggleSave, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
+                    AnimatedBookmarkIcon(
+                        saved = isSaved,
+                        contentDescription = if (isSaved) "Remove bookmark" else "Bookmark",
+                        sizeDp = 18,
+                    )
+                }
                 IconButton(onClick = onToggleRead, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
                     Icon(
                         Icons.Default.Check,
                         contentDescription = if (isRead) "Mark unread" else "Mark read",
                         tint = if (isRead) sem.positive else colors.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-                IconButton(onClick = onToggleSave, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
-                    Icon(
-                        if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                        contentDescription = if (isSaved) "Remove bookmark" else "Bookmark",
-                        tint = if (isSaved) sem.accent else colors.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(18.dp),
                     )
                 }
                 val ctx = LocalContext.current
@@ -1385,7 +1409,7 @@ fun NewsCard(
                         Icons.Default.Share,
                         contentDescription = "Share update",
                         tint = colors.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(18.dp),
                     )
                 }
                 IconButton(onClick = onOpenChecklist, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
@@ -1393,10 +1417,11 @@ fun NewsCard(
                         Icons.Default.Edit,
                         contentDescription = "Impact checklist",
                         tint = if (hasChecklist) sem.accent else colors.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(18.dp),
                     )
                 }
             }
         }
+        HorizontalDivider(thickness = 1.dp, color = sem.border)
     }
 }

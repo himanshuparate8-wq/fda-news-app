@@ -1,15 +1,16 @@
 package com.fdaranews.app
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
@@ -22,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,6 +33,7 @@ fun HomeDashboard(
     userName: String,
     items: List<NewsItem>,
     guidances: List<GuidanceItem>,
+    upcomingEvents: List<CalendarEvent> = emptyList(),
     savedItems: List<NewsItem> = emptyList(),
     errors: List<String> = emptyList(),
     newIds: Set<String>,
@@ -43,6 +47,7 @@ fun HomeDashboard(
     sectionPrefs: List<DashboardSectionPref> = DashboardConfigCodec.defaultPrefs(),
     onSaveSectionPrefs: (List<DashboardSectionPref>) -> Unit = {},
     onRefresh: () -> Unit,
+    onOpenSearch: () -> Unit = {},
     onOpenItem: (NewsItem) -> Unit,
     onOpenGuidanceUrl: (String) -> Unit,
     onOpenFeed: () -> Unit,
@@ -60,13 +65,16 @@ fun HomeDashboard(
     val sem = LocalRegColors.current
     var showCustomise by remember { mutableStateOf(false) }
 
-    val greeting = remember {
-        val h = ZonedDateTime.now(Feeds.IST).hour
+    val nowIst = remember { ZonedDateTime.now(Feeds.IST) }
+    val greeting = remember(nowIst) {
         when {
-            h < 12 -> "Good morning"
-            h < 17 -> "Good afternoon"
+            nowIst.hour < 12 -> "Good morning"
+            nowIst.hour < 17 -> "Good afternoon"
             else -> "Good evening"
         }
+    }
+    val todayFormatted = remember(nowIst) {
+        nowIst.format(DateTimeFormatter.ofPattern("EEEE, dd MMM yyyy", Locale.US))
     }
     val displayName = remember(userName) {
         userName.trim().substringBefore(" ").ifBlank { "there" }
@@ -84,7 +92,7 @@ fun HomeDashboard(
     val tgaUnavailable = remember(items, errors) {
         items.none { it.agency == "TGA" } && errors.any { it.startsWith("TGA", ignoreCase = true) }
     }
-    val priorityAlerts = remember(items) {
+    val criticalAlerts = remember(items) {
         val crit = items.filter { it.priority == Priority.CRITICAL }.take(4)
         if (crit.isNotEmpty()) crit
         else items.filter { it.priority == Priority.IMPORTANT }.take(4)
@@ -95,6 +103,7 @@ fun HomeDashboard(
     val latest = remember(items) { items.take(5) }
     val recentGuidances = remember(guidances) { guidances.take(5) }
     val bookmarkedPreview = remember(savedItems) { savedItems.take(4) }
+    val calendarPreview = remember(upcomingEvents) { upcomingEvents.take(3) }
 
     if (showCustomise) {
         DashboardCustomiseDialog(
@@ -114,7 +123,7 @@ fun HomeDashboard(
             contentPadding = PaddingValues(horizontal = RegSpacing.lg, vertical = RegSpacing.md),
             verticalArrangement = Arrangement.spacedBy(RegSpacing.md),
         ) {
-            // 1. Compact welcome + Customise button
+            // (2) Greeting + current date + Customise control
             item(key = "welcome", contentType = "welcome") {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -123,15 +132,40 @@ fun HomeDashboard(
                             style = MaterialTheme.typography.headlineSmall,
                             color = colors.onBackground,
                         )
-                        if (status.isNotBlank()) {
-                            Text(status, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                        }
+                        Text(
+                            todayFormatted + if (status.isNotBlank()) " · " + status.substringAfter("· ").trim() else "",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
-                    OutlinedButton(
-                        onClick = { showCustomise = true },
-                        shape = RoundedCornerShape(RegRadius.button),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                    ) { Text("Customise", style = MaterialTheme.typography.labelMedium) }
+                    TextButton(onClick = { showCustomise = true }) {
+                        Text("Customise", style = MaterialTheme.typography.labelLarge, color = sem.accent)
+                    }
+                }
+            }
+
+            // (3) Compact search bar on Home
+            item(key = "home_search", contentType = "search") {
+                Surface(
+                    color = colors.surface,
+                    shape = RoundedCornerShape(RegRadius.card),
+                    border = regBorder(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = RegSpacing.minTouchTarget)
+                        .clip(RoundedCornerShape(RegRadius.card))
+                        .clickable(onClick = onOpenSearch),
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = RegSpacing.md, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm),
+                    ) {
+                        Icon(Icons.Outlined.Search, contentDescription = "Search regulatory updates", tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                        Text("Search FDA, EMA, MHRA, ICH, PMDA, topics…", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                 }
             }
 
@@ -149,11 +183,7 @@ fun HomeDashboard(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Column(Modifier.weight(1f)) {
-                                Text(
-                                    "$pendingCount access request(s) pending",
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = sem.important,
-                                )
+                                Text("$pendingCount access request(s) pending", style = MaterialTheme.typography.titleSmall, color = sem.important)
                                 Text("Tap to review in Admin console", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                             }
                             Text("Review", style = MaterialTheme.typography.labelLarge, color = sem.accent)
@@ -162,16 +192,28 @@ fun HomeDashboard(
                 }
             }
 
-            // 2. Summary metrics
+            // (4) Compact intelligence summary strip (single surface, hairline vertical dividers)
             item(key = "metrics", contentType = "metrics") {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm)) {
-                    MetricTile("Today", todayCount.toString(), sem.accent, Modifier.weight(1f), onOpenFeed)
-                    MetricTile("Critical", criticalCount.toString(), sem.critical, Modifier.weight(1f), onOpenFeed)
-                    MetricTile("Important", importantCount.toString(), sem.important, Modifier.weight(1f), onOpenFeed)
+                Surface(
+                    color = colors.surface,
+                    shape = RoundedCornerShape(RegRadius.card),
+                    border = regBorder(),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = RegSpacing.md),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        SummaryStat("Today", todayCount.toString(), sem.accent, Modifier.weight(1f), onOpenFeed)
+                        VerticalDivider(Modifier.height(28.dp), thickness = 1.dp, color = sem.border)
+                        SummaryStat("Critical", criticalCount.toString(), sem.critical, Modifier.weight(1f), onOpenFeed)
+                        VerticalDivider(Modifier.height(28.dp), thickness = 1.dp, color = sem.border)
+                        SummaryStat("Important", importantCount.toString(), sem.important, Modifier.weight(1f), onOpenFeed)
+                    }
                 }
             }
 
-            // 3. Quick actions row
+            // Compact quick actions strip
             item(key = "quick_actions", contentType = "chips") {
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -181,20 +223,84 @@ fun HomeDashboard(
                     QuickChip("Watchlist ($watchlistCount)") { onOpenMoreSection("Watchlist") }
                     QuickChip("Warning Letters") { onOpenWarningLetters() }
                     QuickChip("Weekly PDF") { onOpenWeeklyReport() }
-                    QuickChip("Glossary") { onOpenMoreSection("Glossary") }
                     QuickChip("Checklists ($checklistCount)") { onOpenMoreSection("Checklists") }
-                    QuickChip("Calendar") { onOpenCalendar() }
+                    QuickChip("Glossary") { onOpenMoreSection("Glossary") }
                 }
             }
 
             if (loading && items.isEmpty()) {
-                items(3, key = { "home_skel_$it" }, contentType = { "skeleton" }) {
-                    SkeletonCard()
-                }
+                item(key = "home_skel") { RegSkeletonList(count = 4) }
             } else {
                 for (pref in sectionPrefs) {
                     if (!pref.visible) continue
                     when (pref.section) {
+                        DashboardSection.LATEST -> {
+                            if (latest.isNotEmpty()) {
+                                item(key = "hdr_latest", contentType = "section_header") {
+                                    SectionHeader("Latest updates", actionLabel = "See all", onAction = onOpenFeed)
+                                }
+                                itemsIndexed(latest, key = { _, it -> "latest_${it.id}" }, contentType = { _, _ -> "editorial_row" }) { idx, item ->
+                                    EditorialUpdateRow(item = item, showDivider = idx > 0, onClick = { onOpenItem(item) })
+                                }
+                            }
+                        }
+
+                        DashboardSection.PRIORITY_ALERTS -> {
+                            if (criticalAlerts.isNotEmpty()) {
+                                item(key = "hdr_alerts", contentType = "section_header") {
+                                    SectionHeader("Critical alerts", actionLabel = "View feed", onAction = onOpenFeed)
+                                }
+                                itemsIndexed(criticalAlerts, key = { _, it -> "alert_${it.id}" }, contentType = { _, _ -> "editorial_row" }) { idx, item ->
+                                    EditorialUpdateRow(item = item, showDivider = idx > 0, onClick = { onOpenItem(item) })
+                                }
+                            }
+                        }
+
+                        DashboardSection.AGENCY_UPDATES -> {
+                            item(key = "hdr_agencies", contentType = "section_header") {
+                                SectionHeader("Agency shortcuts", actionLabel = "All feeds", onAction = onOpenFeed)
+                            }
+                            item(key = "agency_row", contentType = "chips") {
+                                Row(
+                                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm),
+                                ) {
+                                    for ((ag, cnt) in agencyCounts) {
+                                        val label = if (ag == "TGA" && tgaUnavailable) "TGA · Unavailable" else "$ag ($cnt)"
+                                        QuickChip(label) { onOpenFeedWithAgency(ag) }
+                                    }
+                                }
+                            }
+                        }
+
+                        DashboardSection.CALENDAR_PREVIEW -> {
+                            if (calendarPreview.isNotEmpty()) {
+                                item(key = "hdr_calendar", contentType = "section_header") {
+                                    SectionHeader("Regulatory calendar", actionLabel = "Open", onAction = onOpenCalendar)
+                                }
+                                item(key = "calendar_box", contentType = "calendar_preview") {
+                                    Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
+                                        Column(Modifier.padding(horizontal = RegSpacing.md, vertical = RegSpacing.xs)) {
+                                            calendarPreview.forEachIndexed { idx, ev ->
+                                                if (idx > 0) HorizontalDivider(thickness = 1.dp, color = sem.border)
+                                                Row(
+                                                    Modifier.fillMaxWidth().clickable(onClick = onOpenCalendar).padding(vertical = RegSpacing.sm),
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm),
+                                                ) {
+                                                    AgencyBadge(ev.agency)
+                                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                        Text(ev.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                        Text("${ev.type} · ${Feeds.formatIst(ev.dateMillis)}", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         DashboardSection.ASSISTANT -> {
                             item(key = "sec_assistant", contentType = "assistant_card") {
                                 Surface(
@@ -204,9 +310,9 @@ fun HomeDashboard(
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
                                     Column(Modifier.padding(RegSpacing.md), verticalArrangement = Arrangement.spacedBy(RegSpacing.sm)) {
-                                        Text("Regulatory Intelligence Tools", style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
+                                        Text("On-device Regulatory Tools", style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
                                         Text(
-                                            "On-device tools — no external AI key required. Summaries extract directly from official text; templates are clearly labelled.",
+                                            "Extract key sentences from official text, search DOCX/TXT files, or compare document versions — no external AI key required.",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurfaceVariant,
                                         )
@@ -227,52 +333,13 @@ fun HomeDashboard(
                             }
                         }
 
-                        DashboardSection.AGENCY_UPDATES -> {
-                            item(key = "hdr_agencies", contentType = "section_header") {
-                                SectionHeader("Agency-wise updates", actionLabel = "All feeds", onAction = onOpenFeed)
-                            }
-                            item(key = "agency_row", contentType = "chips") {
-                                Row(
-                                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                                    horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm),
-                                ) {
-                                    for ((ag, cnt) in agencyCounts) {
-                                        val label = if (ag == "TGA" && tgaUnavailable) "TGA · Unavailable" else "$ag ($cnt)"
-                                        QuickChip(label) { onOpenFeedWithAgency(ag) }
-                                    }
-                                }
-                            }
-                        }
-
-                        DashboardSection.PRIORITY_ALERTS -> {
-                            if (priorityAlerts.isNotEmpty()) {
-                                item(key = "hdr_alerts", contentType = "section_header") {
-                                    SectionHeader("Priority alerts", actionLabel = "View feed", onAction = onOpenFeed)
-                                }
-                                items(priorityAlerts, key = { "alert_${it.id}" }, contentType = { "compact_item" }) { item ->
-                                    CompactUpdateRow(item = item, onClick = { onOpenItem(item) })
-                                }
-                            }
-                        }
-
                         DashboardSection.IMPORTANT -> {
                             if (importantAnnouncements.isNotEmpty()) {
                                 item(key = "hdr_important", contentType = "section_header") {
                                     SectionHeader("Important announcements", actionLabel = "View feed", onAction = onOpenFeed)
                                 }
-                                items(importantAnnouncements, key = { "imp_${it.id}" }, contentType = { "compact_item" }) { item ->
-                                    CompactUpdateRow(item = item, onClick = { onOpenItem(item) })
-                                }
-                            }
-                        }
-
-                        DashboardSection.LATEST -> {
-                            if (latest.isNotEmpty()) {
-                                item(key = "hdr_latest", contentType = "section_header") {
-                                    SectionHeader("Latest regulatory intelligence", actionLabel = "See all", onAction = onOpenFeed)
-                                }
-                                items(latest, key = { "latest_${it.id}" }, contentType = { "compact_item" }) { item ->
-                                    CompactUpdateRow(item = item, onClick = { onOpenItem(item) })
+                                itemsIndexed(importantAnnouncements, key = { _, it -> "imp_${it.id}" }, contentType = { _, _ -> "editorial_row" }) { idx, item ->
+                                    EditorialUpdateRow(item = item, showDivider = idx > 0, onClick = { onOpenItem(item) })
                                 }
                             }
                         }
@@ -282,29 +349,29 @@ fun HomeDashboard(
                                 item(key = "hdr_guidances", contentType = "section_header") {
                                     SectionHeader("Recently published guidelines", actionLabel = "Library", onAction = onOpenGuidances)
                                 }
-                                items(recentGuidances, key = { "guid_${it.id}" }, contentType = { "guidance_row" }) { g ->
-                                    Surface(
-                                        color = colors.surface,
-                                        shape = RoundedCornerShape(RegRadius.card),
-                                        border = regBorder(),
-                                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(RegRadius.card)).clickable { onOpenGuidanceUrl(g.url) },
+                                itemsIndexed(recentGuidances, key = { _, g -> "guid_${g.id}" }, contentType = { _, _ -> "guidance_row" }) { idx, g ->
+                                    Column(
+                                        Modifier.fillMaxWidth().clickable { onOpenGuidanceUrl(g.url) }.padding(vertical = RegSpacing.xs)
                                     ) {
-                                        Column(Modifier.padding(RegSpacing.md), verticalArrangement = Arrangement.spacedBy(RegSpacing.xs)) {
-                                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm)) {
-                                                AgencyBadge(g.agency)
-                                                val (sBg, sFg) = when (g.status) {
-                                                    "Final" -> sem.positiveContainer to sem.positive
-                                                    "Draft" -> sem.importantContainer to sem.important
-                                                    else -> sem.infoContainer to sem.info
-                                                }
-                                                Box(Modifier.clip(RoundedCornerShape(RegRadius.chip)).background(sBg).padding(horizontal = 6.dp, vertical = 2.dp)) {
-                                                    Text(g.status, style = MaterialTheme.typography.labelSmall, color = sFg)
-                                                }
-                                                Spacer(Modifier.weight(1f))
-                                                Text(Feeds.formatIst(g.issueDateMillis), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
-                                            }
-                                            Text(g.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                        if (idx > 0) {
+                                            HorizontalDivider(thickness = 1.dp, color = sem.border)
+                                            Spacer(Modifier.height(RegSpacing.sm))
                                         }
+                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(RegSpacing.sm)) {
+                                            AgencyBadge(g.agency)
+                                            val (sBg, sFg) = when (g.status) {
+                                                "Final" -> sem.positiveContainer to sem.positive
+                                                "Draft" -> sem.importantContainer to sem.important
+                                                else -> sem.accentContainer to sem.accent
+                                            }
+                                            Box(Modifier.clip(RoundedCornerShape(6.dp)).background(sBg).padding(horizontal = 6.dp, vertical = 2.dp)) {
+                                                Text(g.status, style = MaterialTheme.typography.labelSmall, color = sFg)
+                                            }
+                                            Spacer(Modifier.weight(1f))
+                                            Text(Feeds.formatIst(g.issueDateMillis), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                                        }
+                                        Spacer(Modifier.height(4.dp))
+                                        Text(g.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     }
                                 }
                             }
@@ -315,8 +382,8 @@ fun HomeDashboard(
                                 item(key = "hdr_bookmarks", contentType = "section_header") {
                                     SectionHeader("Bookmarked updates", actionLabel = "Saved", onAction = { onOpenMoreSection("Saved") })
                                 }
-                                items(bookmarkedPreview, key = { "bm_${it.id}" }, contentType = { "compact_item" }) { item ->
-                                    CompactUpdateRow(item = item, onClick = { onOpenItem(item) })
+                                itemsIndexed(bookmarkedPreview, key = { _, it -> "bm_${it.id}" }, contentType = { _, _ -> "editorial_row" }) { idx, item ->
+                                    EditorialUpdateRow(item = item, showDivider = idx > 0, onClick = { onOpenItem(item) })
                                 }
                             }
                         }
@@ -332,24 +399,20 @@ fun HomeDashboard(
 }
 
 @Composable
-private fun MetricTile(
+private fun SummaryStat(
     label: String,
     value: String,
     accent: androidx.compose.ui.graphics.Color,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val colors = MaterialTheme.colorScheme
-    Surface(
-        color = colors.surface,
-        shape = RoundedCornerShape(RegRadius.card),
-        border = regBorder(),
-        modifier = modifier.clip(RoundedCornerShape(RegRadius.card)).clickable(onClick = onClick),
+    Column(
+        modifier = modifier.clickable(onClick = onClick).padding(horizontal = RegSpacing.sm),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Column(Modifier.padding(RegSpacing.md), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(value, style = MaterialTheme.typography.headlineSmall, color = accent, fontWeight = FontWeight.SemiBold)
-            Text(label, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
+        Text(value, style = MaterialTheme.typography.titleLarge, color = accent, fontWeight = FontWeight.SemiBold)
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -357,7 +420,7 @@ private fun MetricTile(
 private fun SectionHeader(title: String, actionLabel: String? = null, onAction: (() -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
     val sem = LocalRegColors.current
-    Row(Modifier.fillMaxWidth().padding(top = RegSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(top = RegSpacing.sm), verticalAlignment = Alignment.CenterVertically) {
         Text(title, style = MaterialTheme.typography.titleLarge, color = colors.onBackground, modifier = Modifier.weight(1f))
         if (actionLabel != null && onAction != null) {
             Text(
@@ -384,23 +447,25 @@ private fun QuickChip(label: String, onClick: () -> Unit) {
     ) {
         Text(
             label,
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.labelMedium,
             color = colors.onSurface,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
         )
     }
 }
 
 @Composable
-private fun CompactUpdateRow(item: NewsItem, onClick: () -> Unit) {
+private fun EditorialUpdateRow(item: NewsItem, showDivider: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Surface(
-        color = colors.surface,
-        shape = RoundedCornerShape(RegRadius.card),
-        border = regBorder(),
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(RegRadius.card)).clickable(onClick = onClick),
+    val sem = LocalRegColors.current
+    val readTime = remember(item.id) { estimatedReadingTime(item.title, item.summary, item.snippet) }
+    Column(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)
     ) {
-        Column(Modifier.padding(RegSpacing.md), verticalArrangement = Arrangement.spacedBy(RegSpacing.xs)) {
+        if (showDivider) {
+            HorizontalDivider(thickness = 1.dp, color = sem.border)
+        }
+        Column(Modifier.padding(vertical = RegSpacing.sm), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 AgencyBadge(item.agency)
                 PriorityBadge(item.priority)
@@ -412,9 +477,19 @@ private fun CompactUpdateRow(item: NewsItem, onClick: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                Text(Feeds.formatIst(item.publishedMillis), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                Text(
+                    Feeds.formatIst(item.publishedMillis) + (if (readTime != null) " · $readTime" else ""),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.onSurfaceVariant,
+                )
             }
-            Text(item.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, color = colors.onSurface)
+            Text(
+                item.title,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                color = colors.onSurface,
+            )
         }
     }
 }
