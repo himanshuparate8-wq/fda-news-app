@@ -53,9 +53,32 @@ object Feeds {
         FeedSource("MHRA Updates", "https://www.gov.uk/government/organisations/medicines-and-healthcare-products-regulatory-agency.atom", false, Categories.OTHER, "MHRA"),
         FeedSource("MHRA Drug Safety Update", "https://www.gov.uk/drug-safety-update.atom", false, Categories.SAFETY, "MHRA"),
         FeedSource("MHRA Alerts & Recalls", "https://www.gov.uk/drug-device-alerts.atom", true, Categories.SAFETY, "MHRA"),
+        FeedSource("ICH News & Guidelines", "https://ich.org/feed/", false, Categories.GUIDANCE, "ICH"),
+        FeedSource("PMDA Reviews", "https://www.pmda.go.jp/rss_011.xml", true, Categories.APPROVALS, "PMDA"),
+        FeedSource("PMDA Safety Measures", "https://www.pmda.go.jp/rss_013.xml", true, Categories.SAFETY, "PMDA"),
+        FeedSource("PMDA Standards & JP", "https://www.pmda.go.jp/rss_012.xml", true, Categories.CMC, "PMDA"),
+        FeedSource("PMDA International", "https://www.pmda.go.jp/rss_009.xml", true, Categories.GUIDANCE, "PMDA"),
+        FeedSource("PMDA What's New", "https://www.pmda.go.jp/rss_008.xml", true, Categories.OTHER, "PMDA"),
+        FeedSource("TGA News", "https://www.tga.gov.au/feeds/article/news.xml", true, Categories.OTHER, "TGA"),
+        FeedSource("TGA Guidance", "https://www.tga.gov.au/feeds/guidance.xml", true, Categories.GUIDANCE, "TGA"),
+        FeedSource("TGA Safety Alerts", "https://www.tga.gov.au/feeds/alert.xml", true, Categories.SAFETY, "TGA"),
     )
-    val AGENCIES = listOf("FDA", "EMA", "MHRA", "Health Canada", "CDSCO", "WHO")
-    val UNVERIFIED_AGENCIES = listOf("TGA", "PMDA")
+    val AGENCIES = listOf("FDA", "EMA", "MHRA", "Health Canada", "CDSCO", "TGA", "PMDA", "WHO", "ICH")
+    val UNVERIFIED_AGENCIES = emptyList<String>()
+
+    val AGENCY_COUNTRIES: Map<String, String> = linkedMapOf(
+        "FDA" to "United States",
+        "EMA" to "European Union",
+        "MHRA" to "United Kingdom",
+        "Health Canada" to "Canada",
+        "CDSCO" to "India",
+        "TGA" to "Australia",
+        "PMDA" to "Japan",
+        "WHO" to "Global (WHO)",
+        "ICH" to "Global (ICH)",
+    )
+
+    fun countryForAgency(agency: String): String = AGENCY_COUNTRIES[agency] ?: "International"
 
     val IST: ZoneId = ZoneId.of("Asia/Kolkata")
 
@@ -506,7 +529,10 @@ object Feeds {
                         // Derive guidances from EMA guidelines & Health Canada guidance/consultation items
                         if ((src.agency == "EMA" && src.name.contains("guideline", true)) ||
                             (src.agency == "Health Canada" && (it.title.contains("guidance", true) || it.title.contains("consultation", true) || it.title.contains("monograph", true) || it.category == Categories.GUIDANCE)) ||
-                            (src.agency == "MHRA" && (it.title.contains("guidance", true) || it.title.contains("consultation", true)))
+                            (src.agency == "MHRA" && (it.title.contains("guidance", true) || it.title.contains("consultation", true))) ||
+                            (src.agency == "ICH" && (it.title.contains("guideline", true) || it.title.contains("draft", true) || it.title.contains("consultation", true) || it.title.contains("step", true))) ||
+                            (src.agency == "PMDA" && (src.name.contains("Standards", true) || it.title.contains("guideline", true) || it.title.contains("guidance", true))) ||
+                            (src.agency == "TGA" && (src.name.contains("Guidance", true) || it.title.contains("guidance", true)))
                         ) {
                             val st = TopicsAndWatch.parseGuidanceStatus("", it.title)
                             guidances.putIfAbsent(it.id, GuidanceItem(it.id, it.title, it.url, it.agency, st, it.publishedMillis, 0L, it.category))

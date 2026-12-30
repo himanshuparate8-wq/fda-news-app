@@ -262,11 +262,17 @@ fun RegPulseContent(
     var query by rememberSaveable { mutableStateOf("") }
     var selectedAgency by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedCat by rememberSaveable { mutableStateOf<String?>(null) }
+    var filterCountry by rememberSaveable { mutableStateOf<String?>(null) }
+    var filterDateRange by rememberSaveable { mutableStateOf(DateRangeFilter.ANY) }
+    var filterTopic by rememberSaveable { mutableStateOf<String?>(null) }
+    var filterPriority by rememberSaveable { mutableStateOf<Priority?>(null) }
+    var showFilterDialog by remember { mutableStateOf(false) }
     var sortMode by rememberSaveable { mutableStateOf(FeedSort.LATEST) }
     var followedOnly by rememberSaveable { mutableStateOf(false) }
     var warningLettersOnly by rememberSaveable { mutableStateOf(false) }
     var visibleLimit by rememberSaveable { mutableStateOf(30) }
     var showMoreAgenciesDialog by remember { mutableStateOf(false) }
+    var dashboardPrefs by remember { mutableStateOf(store.dashboardConfig) }
 
     var preferredAgencies by remember { mutableStateOf(store.preferredAgencies) }
     var followedTopics by remember { mutableStateOf(store.followedTopics) }
@@ -402,17 +408,26 @@ fun RegPulseContent(
         return
     }
 
-    val filteredFeed by remember(items, selectedAgency, preferredAgencies, selectedCat, followedOnly, followedTopics, warningLettersOnly, query, sortMode) {
+    val activeFilterState = FeedFilterState(
+        agency = selectedAgency,
+        country = filterCountry,
+        dateRange = filterDateRange,
+        topic = filterTopic,
+        category = selectedCat,
+        priority = filterPriority,
+    )
+    val filteredFeed by remember(items, activeFilterState, preferredAgencies, followedOnly, followedTopics, warningLettersOnly, query, sortMode) {
         derivedStateOf {
             val q = query.trim()
+            val nowMs = System.currentTimeMillis()
             val base = items.filter { it ->
-                val agOk = if (selectedAgency != null) it.agency == selectedAgency
+                val agOk = if (activeFilterState.agency != null) true
                 else preferredAgencies.isEmpty() || it.agency in preferredAgencies
                 agOk &&
-                    (selectedCat == null || it.category == selectedCat) &&
+                    activeFilterState.matches(it, nowMs) &&
                     (!followedOnly || followedTopics.isEmpty() || it.tags.any { t -> t in followedTopics }) &&
                     (!warningLettersOnly || it.isWarningLetter) &&
-                    (q.isEmpty() || listOf(it.title, it.snippet, it.source, it.agency, it.category, it.summary, it.tags.joinToString(" "))
+                    (q.isEmpty() || listOf(it.title, it.snippet, it.source, it.agency, it.category, it.summary, it.tags.joinToString(" "), Feeds.countryForAgency(it.agency))
                         .any { f -> f.contains(q, ignoreCase = true) })
             }
             when (sortMode) {
@@ -545,7 +560,11 @@ fun RegPulseContent(
                         userName = userName,
                         items = items,
                         guidances = guidances,
+                        savedItems = items.filter { it.id in savedIds },
+                        errors = errors,
                         newIds = newIds,
+                        sectionPrefs = dashboardPrefs,
+                        onSaveSectionPrefs = { p -> dashboardPrefs = p; store.dashboardConfig = p },
                         savedCount = savedIds.size,
                         watchlistCount = watchlist.size,
                         checklistCount = checklists.size,
@@ -633,6 +652,13 @@ fun RegPulseContent(
                                     }
                                 }
                             }
+                            val fCount = activeFilterState.activeCount()
+                            FilterChip(
+                                selected = fCount > 0,
+                                onClick = { showFilterDialog = true },
+                                label = { Text(if (fCount > 0) "Filters ($fCount)" else "Filters", style = MaterialTheme.typography.labelMedium) },
+                                shape = RoundedCornerShape(RegRadius.chip)
+                            )
                             FilterChip(
                                 selected = sortMode == FeedSort.PRIORITY,
                                 onClick = { sortMode = if (sortMode == FeedSort.LATEST) FeedSort.PRIORITY else FeedSort.LATEST },
@@ -693,16 +719,32 @@ fun RegPulseContent(
                                 ) {
                                     items(5, key = { "skel_$it" }, contentType = { "skeleton" }) { SkeletonCard() }
                                 }
-                                filteredFeed.isEmpty() -> Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
-                                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Text(
-                                            if (items.isEmpty()) "No updates loaded yet" else "No matching updates",
-                                            style = MaterialTheme.typography.titleMedium
-                                        )
-                                        Text(
-                                            if (items.isEmpty()) "Pull down to fetch official regulatory feeds." else "Try clearing a filter or search term.",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = colors.onSurfaceVariant
+                                filteredFeed.isEmpty() -> {
+                                    val tgaDown = selectedAgency == "TGA" && items.none { it.agency == "TGA" } && errors.any { it.startsWith("TGA", ignoreCase = true) }
+                                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                        RegEmptyState(
+                                            title = when {
+                                                tgaDown -> "TGA source currently unavailable"
+                                                items.isEmpty() -> "No updates loaded yet"
+                                                else -> "No matching updates"
+                                            },
+                                            message = when {
+                                                tgaDown -> "Could not reach tga.gov.au from this network. Pull down to retry or switch to another health authority."
+                                                items.isEmpty() -> "Pull down to fetch official regulatory feeds."
+                                                else -> "Try clearing one or more filters or adjusting your search query."
+                                            },
+                                            actionLabel = if (activeFilterState.activeCount() > 0 || query.isNotBlank() || warningLettersOnly || followedOnly) "Clear filters" else null,
+                                            onAction = {
+                                                selectedAgency = null
+                                                selectedCat = null
+                                                filterCountry = null
+                                                filterDateRange = DateRangeFilter.ANY
+                                                filterTopic = null
+                                                filterPriority = null
+                                                warningLettersOnly = false
+                                                followedOnly = false
+                                                query = ""
+                                            },
                                         )
                                     }
                                 }
@@ -1007,16 +1049,38 @@ fun RegPulseContent(
         )
     }
 
+    if (showFilterDialog) {
+        FeedFilterDialog(
+            initial = activeFilterState,
+            onApply = { f ->
+                selectedAgency = f.agency
+                filterCountry = f.country
+                filterDateRange = f.dateRange
+                filterTopic = f.topic
+                selectedCat = f.category
+                filterPriority = f.priority
+                showFilterDialog = false
+            },
+            onDismiss = { showFilterDialog = false },
+        )
+    }
+
     if (showMoreAgenciesDialog) {
         AlertDialog(
             onDismissRequest = { showMoreAgenciesDialog = false },
-            title = { Text("More health authorities") },
+            title = { Text("Connected health authorities") },
             text = {
                 Text(
-                    "Active verified official sources: FDA, EMA, MHRA (UK), Health Canada, CDSCO (India), and WHO.\n\n" +
-                        "Not yet connected (no verified/reachable official feed):\n" +
-                        "• TGA (Australia) — official feeds timed out\n" +
-                        "• PMDA (Japan) — no English RSS feed",
+                    "Active verified official sources (9):\n" +
+                        "• FDA (United States)\n" +
+                        "• EMA (European Union)\n" +
+                        "• MHRA (United Kingdom)\n" +
+                        "• Health Canada (Canada)\n" +
+                        "• CDSCO (India)\n" +
+                        "• TGA (Australia — availability may vary by network)\n" +
+                        "• PMDA (Japan — English RSS feeds)\n" +
+                        "• WHO (Global)\n" +
+                        "• ICH (Global harmonised guidelines)",
                     style = MaterialTheme.typography.bodyMedium
                 )
             },

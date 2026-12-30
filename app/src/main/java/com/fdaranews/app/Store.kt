@@ -32,8 +32,21 @@ class Store(context: Context) {
         set(v) { prefs.edit().putInt("reader_font_sp", v.coerceIn(13, 24)).apply() }
 
     var preferredAgencies: Set<String>
-        get() = prefs.getStringSet("preferred_agencies", Feeds.AGENCIES.toSet())?.toSet() ?: Feeds.AGENCIES.toSet()
-        set(v) { prefs.edit().putStringSet("preferred_agencies", v).apply() }
+        get() {
+            val saved = prefs.getStringSet("preferred_agencies", null)?.toSet() ?: return Feeds.AGENCIES.toSet()
+            // Migrate v3.3 default selection to include newly added ICH/PMDA/TGA automatically
+            if (!prefs.getBoolean("migrated_v4_agencies", false)) {
+                val upgraded = saved + setOf("ICH", "PMDA", "TGA")
+                prefs.edit().putStringSet("preferred_agencies", upgraded).putBoolean("migrated_v4_agencies", true).apply()
+                return upgraded
+            }
+            return saved
+        }
+        set(v) { prefs.edit().putStringSet("preferred_agencies", v).putBoolean("migrated_v4_agencies", true).apply() }
+
+    var dashboardConfig: List<DashboardSectionPref>
+        get() = DashboardConfigCodec.decode(prefs.getString("dashboard_sections", null))
+        set(v) { prefs.edit().putString("dashboard_sections", DashboardConfigCodec.encode(v)).apply() }
 
     var followedTopics: Set<String>
         get() = prefs.getStringSet("followed_topics", emptySet())?.toSet() ?: emptySet()
