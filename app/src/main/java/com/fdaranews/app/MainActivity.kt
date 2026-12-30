@@ -213,6 +213,8 @@ fun RegPulseContent(
     var showWeeklyReport by rememberSaveable { mutableStateOf(false) }
     var showAccount by rememberSaveable { mutableStateOf(false) }
     var showMarketLibrary by rememberSaveable { mutableStateOf(false) }
+    var showAssistant by rememberSaveable { mutableStateOf(false) }
+    var showCompare by rememberSaveable { mutableStateOf(false) }
     var showUsageInsights by rememberSaveable { mutableStateOf(false) }
     var availableUpdate by remember { mutableStateOf<RemoteVersion?>(null) }
     val offlineCache = remember { OfflineArticleCache.forContext(context) }
@@ -601,7 +603,9 @@ fun RegPulseContent(
                             currentTab = Tab.More
                         },
                         onOpenAdmin = { showAdmin = true },
-                        onOpenWeeklyReport = { showWeeklyReport = true }
+                        onOpenWeeklyReport = { showWeeklyReport = true },
+                        onOpenAssistant = { showAssistant = true },
+                        onOpenCompare = { showCompare = true }
                     )
 
                     Tab.Feed -> Column(Modifier.fillMaxSize()) {
@@ -911,6 +915,8 @@ fun RegPulseContent(
                         onOpenUsageInsights = { showUsageInsights = true },
                         onOpenWeeklyReport = { showWeeklyReport = true },
                         onOpenMarketLibrary = { showMarketLibrary = true },
+                        onOpenAssistant = { showAssistant = true },
+                        onOpenCompare = { showCompare = true },
                         onCheckForUpdates = {
                             Toast.makeText(context, "Checking for updates…", Toast.LENGTH_SHORT).show()
                             scope.launch(Dispatchers.IO) {
@@ -953,6 +959,28 @@ fun RegPulseContent(
                     onOpenAdmin = { if (isAdminUser) { showAccount = false; adminInitialTab = AccessGate.PENDING; showAdmin = true } },
                     onNameChanged = { editedName = it }
                 )
+            }
+        }
+
+        if (showAssistant && readerItem == null) {
+            BackHandler { showAssistant = false }
+            Surface(Modifier.fillMaxSize(), color = colors.background) {
+                AssistantScreen(
+                    items = items,
+                    onBack = { showAssistant = false },
+                    onOpenItem = { item ->
+                        readIds = readIds + item.id
+                        store.readIds = readIds
+                        readerItem = item
+                    },
+                )
+            }
+        }
+
+        if (showCompare && readerItem == null) {
+            BackHandler { showCompare = false }
+            Surface(Modifier.fillMaxSize(), color = colors.background) {
+                CompareScreen(onBack = { showCompare = false })
             }
         }
 

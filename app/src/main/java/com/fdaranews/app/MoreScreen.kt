@@ -92,6 +92,8 @@ fun RestructuredMoreTab(
     onOpenUsageInsights: () -> Unit,
     onOpenWeeklyReport: () -> Unit,
     onOpenMarketLibrary: () -> Unit,
+    onOpenAssistant: () -> Unit = {},
+    onOpenCompare: () -> Unit = {},
     onCheckForUpdates: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -186,6 +188,20 @@ fun RestructuredMoreTab(
                 item(key = "tools_hdr") { MoreSectionHeader("Tools") }
                 item(key = "tools_group") {
                     MoreGroupedCard {
+                        MoreNavRow(
+                            icon = Icons.Default.Search,
+                            title = "Regulatory Assistant",
+                            subtitle = "On-device summaries, agency compare, templates & DOCX/TXT Q&A",
+                            onClick = onOpenAssistant
+                        )
+                        HorizontalDivider(thickness = 1.dp, color = sem.border)
+                        MoreNavRow(
+                            icon = Icons.Default.Edit,
+                            title = "Compare document versions",
+                            subtitle = "Side-by-side regulatory diff for DOCX, TXT or pasted text",
+                            onClick = onOpenCompare
+                        )
+                        HorizontalDivider(thickness = 1.dp, color = sem.border)
                         MoreNavRow(
                             icon = Icons.Default.Favorite,
                             title = "Saved",

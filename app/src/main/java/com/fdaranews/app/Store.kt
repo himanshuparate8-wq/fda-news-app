@@ -163,6 +163,7 @@ class Store(context: Context) {
             if (checklistsFile.exists()) checklistsFile.delete()
             if (remindersFile.exists()) remindersFile.delete()
             OfflineArticleCache.forContext(context).clear()
+            UploadedDocsStore.forContext(context).clear()
         } catch (e: Exception) {
             SafeLog.recordNonFatal("Store.clearUserLocalData", e)
         }
