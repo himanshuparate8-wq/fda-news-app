@@ -85,6 +85,8 @@ class MainActivity : FragmentActivity() {
     private var bioError by mutableStateOf<String?>(null)
     private var openAdminRequest by mutableStateOf(false)
     private var deepLinkItemId by mutableStateOf<String?>(null)
+    private var deepLinkOpenChange by mutableStateOf(false)
+    private var deepLinkChangeId by mutableStateOf<String?>(null)
 
     private fun triggerBiometric() {
         bioError = null
@@ -108,6 +110,10 @@ class MainActivity : FragmentActivity() {
             openAdminRequest = true
         }
         DeepLinks.parseItemId(intent)?.let { deepLinkItemId = it }
+        if (DeepLinks.isChangeControlIntent(intent)) {
+            deepLinkOpenChange = true
+            deepLinkChangeId = DeepLinks.parseChangeAssessmentId(intent?.data)
+        }
         if (BiometricPrefs.isEnabled(this)) {
             appLocked = true
         }
@@ -136,7 +142,10 @@ class MainActivity : FragmentActivity() {
                         openAdminRequested = openAdminRequest,
                         onConsumeOpenAdmin = { openAdminRequest = false },
                         deepLinkItemId = deepLinkItemId,
-                        onConsumeDeepLink = { deepLinkItemId = null }
+                        onConsumeDeepLink = { deepLinkItemId = null },
+                        deepLinkOpenChange = deepLinkOpenChange,
+                        deepLinkChangeId = deepLinkChangeId,
+                        onConsumeChangeDeepLink = { deepLinkOpenChange = false; deepLinkChangeId = null }
                     )
                 }
             }
@@ -149,6 +158,10 @@ class MainActivity : FragmentActivity() {
             openAdminRequest = true
         }
         DeepLinks.parseItemId(intent)?.let { deepLinkItemId = it }
+        if (DeepLinks.isChangeControlIntent(intent)) {
+            deepLinkOpenChange = true
+            deepLinkChangeId = DeepLinks.parseChangeAssessmentId(intent.data)
+        }
     }
 
     override fun onStop() {
@@ -193,6 +206,9 @@ fun RegPulseApp(
     onConsumeOpenAdmin: () -> Unit = {},
     deepLinkItemId: String? = null,
     onConsumeDeepLink: () -> Unit = {},
+    deepLinkOpenChange: Boolean = false,
+    deepLinkChangeId: String? = null,
+    onConsumeChangeDeepLink: () -> Unit = {},
 ) {
     AccessRoot { userRole ->
         RegPulseContent(
@@ -203,6 +219,9 @@ fun RegPulseApp(
             onConsumeOpenAdmin = onConsumeOpenAdmin,
             deepLinkItemId = deepLinkItemId,
             onConsumeDeepLink = onConsumeDeepLink,
+            deepLinkOpenChange = deepLinkOpenChange,
+            deepLinkChangeId = deepLinkChangeId,
+            onConsumeChangeDeepLink = onConsumeChangeDeepLink,
         )
     }
 }
@@ -218,6 +237,9 @@ fun RegPulseContent(
     onConsumeOpenAdmin: () -> Unit = {},
     deepLinkItemId: String? = null,
     onConsumeDeepLink: () -> Unit = {},
+    deepLinkOpenChange: Boolean = false,
+    deepLinkChangeId: String? = null,
+    onConsumeChangeDeepLink: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val store = remember { Store(context) }
@@ -232,6 +254,15 @@ fun RegPulseContent(
     var showMarketLibrary by rememberSaveable { mutableStateOf(false) }
     var showAssistant by rememberSaveable { mutableStateOf(false) }
     var showCompare by rememberSaveable { mutableStateOf(false) }
+    var showChangeControl by rememberSaveable { mutableStateOf(false) }
+    var changeControlInitialId by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(deepLinkOpenChange, deepLinkChangeId) {
+        if (deepLinkOpenChange) {
+            changeControlInitialId = deepLinkChangeId
+            showChangeControl = true
+            onConsumeChangeDeepLink()
+        }
+    }
     var showUsageInsights by rememberSaveable { mutableStateOf(false) }
     var availableUpdate by remember { mutableStateOf<RemoteVersion?>(null) }
     val offlineCache = remember { OfflineArticleCache.forContext(context) }
@@ -661,7 +692,8 @@ fun RegPulseContent(
                         onOpenAdmin = { showAdmin = true },
                         onOpenWeeklyReport = { showWeeklyReport = true },
                         onOpenAssistant = { showAssistant = true },
-                        onOpenCompare = { showCompare = true }
+                        onOpenCompare = { showCompare = true },
+                        onOpenChangeControl = { changeControlInitialId = null; showChangeControl = true }
                         )
                     }
 
@@ -998,6 +1030,7 @@ fun RegPulseContent(
                         onOpenMarketLibrary = { showMarketLibrary = true },
                         onOpenAssistant = { showAssistant = true },
                         onOpenCompare = { showCompare = true },
+                        onOpenChangeControl = { changeControlInitialId = null; showChangeControl = true },
                         onCheckForUpdates = {
                             Toast.makeText(context, "Checking for updates…", Toast.LENGTH_SHORT).show()
                             scope.launch(Dispatchers.IO) {
@@ -1062,6 +1095,23 @@ fun RegPulseContent(
             BackHandler { showCompare = false }
             Surface(Modifier.fillMaxSize(), color = colors.background) {
                 CompareScreen(onBack = { showCompare = false })
+            }
+        }
+
+        if (showChangeControl && readerItem == null) {
+            BackHandler { showChangeControl = false }
+            Surface(Modifier.fillMaxSize(), color = colors.background) {
+                ChangeControlScreen(
+                    feedItems = items,
+                    guidances = guidances,
+                    initialAssessmentId = changeControlInitialId,
+                    onOpenLinkedItem = { item ->
+                        readIds = readIds + item.id
+                        store.readIds = readIds
+                        readerItem = item
+                    },
+                    onBack = { showChangeControl = false }
+                )
             }
         }
 

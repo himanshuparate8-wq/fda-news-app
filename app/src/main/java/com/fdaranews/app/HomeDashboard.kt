@@ -60,6 +60,7 @@ fun HomeDashboard(
     onOpenWeeklyReport: () -> Unit = {},
     onOpenAssistant: () -> Unit = {},
     onOpenCompare: () -> Unit = {},
+    onOpenChangeControl: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val sem = LocalRegColors.current
@@ -328,6 +329,11 @@ fun HomeDashboard(
                                                 modifier = Modifier.weight(1f),
                                             ) { Text("Compare docs", style = MaterialTheme.typography.labelLarge) }
                                         }
+                                        OutlinedButton(
+                                            onClick = onOpenChangeControl,
+                                            shape = RoundedCornerShape(RegRadius.button),
+                                            modifier = Modifier.fillMaxWidth().heightIn(min = RegSpacing.minTouchTarget),
+                                        ) { Text("Change Control Assessment (US / EU / CA)", style = MaterialTheme.typography.labelLarge) }
                                     }
                                 }
                             }

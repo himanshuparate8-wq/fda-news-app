@@ -188,6 +188,7 @@ class Store(context: Context) {
             OfflineArticleCache.forContext(context).clear()
             UploadedDocsStore.forContext(context).clear()
             FileSmartSummaryCache.forContext(context).clear()
+            ChangeControlStore.clearAll(context)
         } catch (e: Exception) {
             SafeLog.recordNonFatal("Store.clearUserLocalData", e)
         }

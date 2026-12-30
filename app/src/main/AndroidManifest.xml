@@ -23,6 +23,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="regpulse" android:host="item" />
+                <data android:scheme="regpulse" android:host="change" />
             </intent-filter>
         </activity>
 
