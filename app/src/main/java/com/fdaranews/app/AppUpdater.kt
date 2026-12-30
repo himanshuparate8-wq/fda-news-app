@@ -63,13 +63,13 @@ object AppUpdater {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) pInfo.longVersionCode.toInt()
         else @Suppress("DEPRECATION") pInfo.versionCode
     } catch (_: Exception) {
-        11
+        12
     }
 
     fun currentVersionName(context: Context): String = try {
-        context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "3.3.0"
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "4.0.0"
     } catch (_: Exception) {
-        "3.3.0"
+        "4.0.0"
     }
 
     /** Returns RemoteVersion if an update is available, else null. */

@@ -54,30 +54,56 @@ object ChangeIntelligence {
             greedyDiff(a, b)
         }
 
-        // Pair adjacent DELETED + ADDED blocks that are similar (>= 0.30 Jaccard) into MODIFIED
+        // Pair best-matching DELETED + ADDED blocks (>= 0.30 Jaccard) across contiguous changed runs into MODIFIED
         val merged = ArrayList<DiffBlock>()
         var i = 0
         while (i < rawOps.size) {
-            val cur = rawOps[i]
-            val next = rawOps.getOrNull(i + 1)
-            if (cur.kind == DiffKind.DELETED && next != null && next.kind == DiffKind.ADDED && similarity(cur.oldText, next.newText) >= 0.30) {
-                val kws = (detectImportantKeywords(cur.oldText) + detectImportantKeywords(next.newText)).distinct()
-                merged.add(
-                    DiffBlock(
-                        kind = DiffKind.MODIFIED,
-                        oldText = cur.oldText,
-                        newText = next.newText,
-                        oldIndex = cur.oldIndex,
-                        newIndex = next.newIndex,
-                        isImportant = kws.isNotEmpty(),
-                        matchedKeywords = kws,
+            if (rawOps[i].kind == DiffKind.UNCHANGED) {
+                merged.add(rawOps[i])
+                i++
+                continue
+            }
+            val dels = ArrayList<DiffBlock>()
+            val adds = ArrayList<DiffBlock>()
+            while (i < rawOps.size && rawOps[i].kind != DiffKind.UNCHANGED) {
+                if (rawOps[i].kind == DiffKind.DELETED) dels.add(rawOps[i]) else adds.add(rawOps[i])
+                i++
+            }
+            val matchedAddIdx = HashSet<Int>()
+            for (d in dels) {
+                var bestIdx = -1
+                var bestSim = 0.299
+                for (ai in adds.indices) {
+                    if (ai in matchedAddIdx) continue
+                    val sim = similarity(d.oldText, adds[ai].newText)
+                    if (sim > bestSim) { bestSim = sim; bestIdx = ai }
+                }
+                if (bestIdx >= 0) {
+                    matchedAddIdx.add(bestIdx)
+                    val aBlock = adds[bestIdx]
+                    val kws = (detectImportantKeywords(d.oldText) + detectImportantKeywords(aBlock.newText)).distinct()
+                    merged.add(
+                        DiffBlock(
+                            kind = DiffKind.MODIFIED,
+                            oldText = d.oldText,
+                            newText = aBlock.newText,
+                            oldIndex = d.oldIndex,
+                            newIndex = aBlock.newIndex,
+                            isImportant = kws.isNotEmpty(),
+                            matchedKeywords = kws,
+                        )
                     )
-                )
-                i += 2
-            } else {
-                val kws = if (cur.kind != DiffKind.UNCHANGED) detectImportantKeywords(cur.oldText + " " + cur.newText) else emptyList()
-                merged.add(cur.copy(isImportant = kws.isNotEmpty(), matchedKeywords = kws))
-                i += 1
+                } else {
+                    val kws = detectImportantKeywords(d.oldText)
+                    merged.add(d.copy(isImportant = kws.isNotEmpty(), matchedKeywords = kws))
+                }
+            }
+            for (ai in adds.indices) {
+                if (ai !in matchedAddIdx) {
+                    val aBlock = adds[ai]
+                    val kws = detectImportantKeywords(aBlock.newText)
+                    merged.add(aBlock.copy(isImportant = kws.isNotEmpty(), matchedKeywords = kws))
+                }
             }
         }
 

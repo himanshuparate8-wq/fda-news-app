@@ -235,7 +235,7 @@ fun regBorder(): BorderStroke = BorderStroke(1.dp, LocalRegColors.current.border
 fun estimatedReadingTime(vararg texts: String): String? {
     val combined = texts.joinToString(" ").trim()
     if (combined.isEmpty()) return null
-    val words = combined.split(Regex("""s+""")).count { it.isNotEmpty() }
+    val words = combined.split(Regex("""\s+""")).count { it.isNotEmpty() }
     if (words < 25) return null
     val mins = ((words + 199) / 200).coerceAtLeast(1)
     return "$mins min read"
