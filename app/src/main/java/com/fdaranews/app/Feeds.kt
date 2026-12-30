@@ -482,8 +482,22 @@ object Feeds {
         return out
     }
 
-    /** Lightweight fetch of only critical safety feeds for 15-min background alerts. */
-    fun fetchCriticalFeeds(): List<NewsItem> {
+    /** Lightweight conditional fetch (ETag / If-Modified-Since) of critical safety feeds for 15-min background alerts. */
+    fun fetchCriticalFeeds(context: Context? = null): List<NewsItem> {
+        val condPrefs = context?.applicationContext?.getSharedPreferences("regpulse_http_cond", Context.MODE_PRIVATE)
+        fun getCond(url: String): String? {
+            val k = itemId(url, url)
+            val etag = condPrefs?.getString("e_" + k, null)
+            val lm = condPrefs?.getString("l_" + k, null)
+            val resp = httpGetConditional(url, etag, lm)
+            if (condPrefs != null) {
+                val ed = condPrefs.edit()
+                if (!resp.etag.isNullOrBlank()) ed.putString("e_" + k, resp.etag)
+                if (!resp.lastModified.isNullOrBlank()) ed.putString("l_" + k, resp.lastModified)
+                ed.apply()
+            }
+            return if (resp.notModified) null else resp.body
+        }
         val criticalSources = SOURCES.filter {
             it.name in setOf("MedWatch Safety", "FDA Recalls", "MHRA Alerts & Recalls", "Health products recalls and alerts")
         }
@@ -491,11 +505,23 @@ object Feeds {
         val futures = ArrayList<java.util.concurrent.Future<List<NewsItem>>>()
         for (src in criticalSources) {
             futures.add(pool.submit<List<NewsItem>> {
-                try { relevantItems(httpGet(src.url), src) } catch (_: Exception) { emptyList() }
+                try {
+                    val body = getCond(src.url) ?: return@submit emptyList()
+                    relevantItems(body, src)
+                } catch (e: Exception) {
+                    SafeLog.recordNonFatal("criticalFeed." + src.agency, e)
+                    emptyList()
+                }
             })
         }
         futures.add(pool.submit<List<NewsItem>> {
-            try { parseFdaDrugSafetyComms(httpGet(FDA_DSC_URL)) } catch (_: Exception) { emptyList() }
+            try {
+                val body = getCond(FDA_DSC_URL) ?: return@submit emptyList()
+                parseFdaDrugSafetyComms(body)
+            } catch (e: Exception) {
+                SafeLog.recordNonFatal("criticalFeed.FDA_DSC", e)
+                emptyList()
+            }
         })
         val all = ArrayList<NewsItem>()
         for (f in futures) {

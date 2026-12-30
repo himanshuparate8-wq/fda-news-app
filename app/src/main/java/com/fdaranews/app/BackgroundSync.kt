@@ -63,18 +63,29 @@ object BackgroundSync {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-    fun notify(context: Context, id: Int, title: String, body: String) {
+    fun notify(context: Context, id: Int, title: String, body: String, itemId: String? = null) {
         if (!hasNotificationPermission(context)) return
         ensureChannel(context)
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            if (!itemId.isNullOrBlank()) {
+                putExtra(DeepLinks.EXTRA_ITEM_ID, itemId)
+                data = DeepLinks.itemUri(itemId)
+            }
         }
         val pi = PendingIntent.getActivity(context, id, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val publicNotif = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_launcher_fg)
+            .setContentTitle("RegPulse")
+            .setContentText("New regulatory update available")
+            .build()
         val notif = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_fg)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(publicNotif)
             .setAutoCancel(true)
             .setContentIntent(pi)
             .build()

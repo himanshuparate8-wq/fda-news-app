@@ -1,3 +1,13 @@
 <resources>
-    <color name="app_bg">#0B111C</color>
+    <color name="app_bg">#121417</color>
+    <color name="widget_bg">#1A1D21</color>
+    <color name="widget_surface">#23272E</color>
+    <color name="widget_header">#E6ECF2</color>
+    <color name="widget_ink">#ECEFF4</color>
+    <color name="widget_muted">#9AA4B2</color>
+    <color name="widget_accent">#2DD4BF</color>
+    <color name="widget_divider">#2C313A</color>
+    <color name="widget_critical">#F87171</color>
+    <color name="widget_critical_bg">#3B181A</color>
+    <color name="widget_important">#FBBF24</color>
 </resources>

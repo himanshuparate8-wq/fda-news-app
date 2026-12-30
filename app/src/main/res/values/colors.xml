@@ -1,4 +1,14 @@
 <resources>
     <color name="ic_bg">#14243A</color>
-    <color name="app_bg">#F8FAFC</color>
+    <color name="app_bg">#F7F8FA</color>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_surface">#F1F5F9</color>
+    <color name="widget_header">#14243A</color>
+    <color name="widget_ink">#172033</color>
+    <color name="widget_muted">#5B6678</color>
+    <color name="widget_accent">#0F766E</color>
+    <color name="widget_divider">#E2E8F0</color>
+    <color name="widget_critical">#B91C1C</color>
+    <color name="widget_critical_bg">#FEE2E2</color>
+    <color name="widget_important">#B45309</color>
 </resources>

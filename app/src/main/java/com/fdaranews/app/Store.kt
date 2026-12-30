@@ -48,6 +48,29 @@ class Store(context: Context) {
         get() = DashboardConfigCodec.decode(prefs.getString("dashboard_sections", null))
         set(v) { prefs.edit().putString("dashboard_sections", DashboardConfigCodec.encode(v)).apply() }
 
+    var searchHistory: List<String>
+        get() = (prefs.getString("search_history", "") ?: "")
+            .split("\n")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .take(10)
+        set(v) {
+            val cleaned = v.map { it.trim() }.filter { it.isNotEmpty() }.distinct().take(10)
+            prefs.edit().putString("search_history", cleaned.joinToString("\n")).apply()
+        }
+
+    fun addSearchHistory(query: String): List<String> {
+        val q = query.trim()
+        if (q.length < 2) return searchHistory
+        val updated = (listOf(q) + searchHistory.filterNot { it.equals(q, ignoreCase = true) }).take(10)
+        searchHistory = updated
+        return updated
+    }
+
+    fun clearSearchHistory() {
+        prefs.edit().remove("search_history").apply()
+    }
+
     var followedTopics: Set<String>
         get() = prefs.getStringSet("followed_topics", emptySet())?.toSet() ?: emptySet()
         set(v) { prefs.edit().putStringSet("followed_topics", v).apply() }

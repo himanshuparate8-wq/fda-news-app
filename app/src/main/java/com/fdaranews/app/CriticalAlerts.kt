@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.glance.appwidget.updateAll
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -115,20 +116,31 @@ object CriticalAlertScheduler {
         }
     }
 
-    fun notifyHigh(context: Context, id: Int, title: String, body: String, openAdmin: Boolean = false) {
+    fun notifyHigh(context: Context, id: Int, title: String, body: String, openAdmin: Boolean = false, itemId: String? = null) {
         if (!BackgroundSync.hasNotificationPermission(context)) return
         ensureChannel(context)
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             if (openAdmin) putExtra(EXTRA_OPEN_ADMIN, true)
+            if (!itemId.isNullOrBlank()) {
+                putExtra(DeepLinks.EXTRA_ITEM_ID, itemId)
+                data = DeepLinks.itemUri(itemId)
+            }
         }
         val pi = PendingIntent.getActivity(context, id, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val publicNotif = NotificationCompat.Builder(context, CRITICAL_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_launcher_fg)
+            .setContentTitle("RegPulse")
+            .setContentText(if (openAdmin) "New notification" else "New regulatory safety alert")
+            .build()
         val notif = NotificationCompat.Builder(context, CRITICAL_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_fg)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(publicNotif)
             .setAutoCancel(true)
             .setContentIntent(pi)
             .build()
@@ -154,7 +166,7 @@ class CriticalAlertsWorker(context: Context, params: WorkerParameters) : Corouti
         if (CriticalAlertPrefs.isCriticalEnabled(applicationContext)) {
             try {
                 Feeds.init(applicationContext)
-                val items = Feeds.fetchCriticalFeeds()
+                val items = Feeds.fetchCriticalFeeds(applicationContext)
                 if (items.isNotEmpty()) {
                     val seen = CriticalAlertPrefs.seenIds(applicationContext).toMutableSet()
                     if (!CriticalAlertPrefs.isSeeded(applicationContext)) {
@@ -169,9 +181,17 @@ class CriticalAlertsWorker(context: Context, params: WorkerParameters) : Corouti
                             else fresh.size.toString() + " critical safety alerts"
                             val body = if (fresh.size == 1) first.title
                             else first.agency + ": " + first.title + " (+" + (fresh.size - 1) + " more)"
-                            CriticalAlertScheduler.notifyHigh(applicationContext, 4001, title, body, openAdmin = false)
+                            // Merge fresh critical items into local cache so deep link & widget show them immediately
+                            val store = Store(applicationContext)
+                            val cached = store.loadCache()
+                            if (cached != null) {
+                                val merged = Feeds.sortNewest(Feeds.deduplicateItems(fresh + cached.items))
+                                store.saveCache(cached.copy(items = merged, fetchedAtMillis = System.currentTimeMillis()))
+                            }
+                            CriticalAlertScheduler.notifyHigh(applicationContext, 4001, title, body, openAdmin = false, itemId = first.id)
                             seen.addAll(fresh.map { it.id })
                             CriticalAlertPrefs.saveSeenIds(applicationContext, seen)
+                            try { RegPulseWidget().updateAll(applicationContext) } catch (_: Exception) {}
                         }
                     }
                 }

@@ -78,6 +78,7 @@ class MainActivity : FragmentActivity() {
     private var appLocked by mutableStateOf(false)
     private var bioError by mutableStateOf<String?>(null)
     private var openAdminRequest by mutableStateOf(false)
+    private var deepLinkItemId by mutableStateOf<String?>(null)
 
     private fun triggerBiometric() {
         bioError = null
@@ -100,6 +101,7 @@ class MainActivity : FragmentActivity() {
         if (intent?.getBooleanExtra(CriticalAlertScheduler.EXTRA_OPEN_ADMIN, false) == true) {
             openAdminRequest = true
         }
+        DeepLinks.parseItemId(intent)?.let { deepLinkItemId = it }
         if (BiometricPrefs.isEnabled(this)) {
             appLocked = true
         }
@@ -126,7 +128,9 @@ class MainActivity : FragmentActivity() {
                         themeMode = themeMode,
                         onChangeThemeMode = { m -> themeMode = m; store.themeMode = m },
                         openAdminRequested = openAdminRequest,
-                        onConsumeOpenAdmin = { openAdminRequest = false }
+                        onConsumeOpenAdmin = { openAdminRequest = false },
+                        deepLinkItemId = deepLinkItemId,
+                        onConsumeDeepLink = { deepLinkItemId = null }
                     )
                 }
             }
@@ -138,6 +142,7 @@ class MainActivity : FragmentActivity() {
         if (intent.getBooleanExtra(CriticalAlertScheduler.EXTRA_OPEN_ADMIN, false)) {
             openAdminRequest = true
         }
+        DeepLinks.parseItemId(intent)?.let { deepLinkItemId = it }
     }
 
     override fun onStop() {
@@ -180,6 +185,8 @@ fun RegPulseApp(
     onChangeThemeMode: (ThemeMode) -> Unit = {},
     openAdminRequested: Boolean = false,
     onConsumeOpenAdmin: () -> Unit = {},
+    deepLinkItemId: String? = null,
+    onConsumeDeepLink: () -> Unit = {},
 ) {
     AccessRoot { userRole ->
         RegPulseContent(
@@ -188,6 +195,8 @@ fun RegPulseApp(
             onChangeThemeMode = onChangeThemeMode,
             openAdminRequested = openAdminRequested,
             onConsumeOpenAdmin = onConsumeOpenAdmin,
+            deepLinkItemId = deepLinkItemId,
+            onConsumeDeepLink = onConsumeDeepLink,
         )
     }
 }
@@ -201,6 +210,8 @@ fun RegPulseContent(
     onChangeThemeMode: (ThemeMode) -> Unit = {},
     openAdminRequested: Boolean = false,
     onConsumeOpenAdmin: () -> Unit = {},
+    deepLinkItemId: String? = null,
+    onConsumeDeepLink: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val store = remember { Store(context) }
@@ -275,6 +286,7 @@ fun RegPulseContent(
     var visibleLimit by rememberSaveable { mutableStateOf(30) }
     var showMoreAgenciesDialog by remember { mutableStateOf(false) }
     var dashboardPrefs by remember { mutableStateOf(store.dashboardConfig) }
+    var searchHistory by remember { mutableStateOf(store.searchHistory) }
 
     var preferredAgencies by remember { mutableStateOf(store.preferredAgencies) }
     var followedTopics by remember { mutableStateOf(store.followedTopics) }
@@ -292,6 +304,17 @@ fun RegPulseContent(
     var sessionIds by remember { mutableStateOf<Set<String>>(baseline ?: emptySet()) }
 
     var readerItem by remember { mutableStateOf<NewsItem?>(null) }
+    LaunchedEffect(deepLinkItemId, items) {
+        val targetId = deepLinkItemId ?: return@LaunchedEffect
+        val match = items.firstOrNull { it.id == targetId }
+        if (match != null) {
+            readIds = readIds + match.id
+            store.readIds = readIds
+            readerItem = match
+            onConsumeDeepLink()
+        }
+    }
+
     var checklistItem by remember { mutableStateOf<NewsItem?>(null) }
 
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -609,6 +632,27 @@ fun RegPulseContent(
                     )
 
                     Tab.Feed -> Column(Modifier.fillMaxSize()) {
+                        if (searchOpen && searchHistory.isNotEmpty()) {
+                            Row(
+                                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                                    .padding(horizontal = RegSpacing.lg, vertical = RegSpacing.xs),
+                                horizontalArrangement = Arrangement.spacedBy(RegSpacing.xs),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text("Recent:", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                                for (h in searchHistory) {
+                                    AssistChip(
+                                        onClick = { query = h },
+                                        label = { Text(h, style = MaterialTheme.typography.labelSmall) },
+                                        shape = RoundedCornerShape(RegRadius.chip),
+                                    )
+                                }
+                                TextButton(onClick = {
+                                    store.clearSearchHistory()
+                                    searchHistory = emptyList()
+                                }) { Text("Clear", style = MaterialTheme.typography.labelSmall) }
+                            }
+                        }
                         // Agency filter row
                         Row(
                             Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = RegSpacing.lg, vertical = RegSpacing.xs),
@@ -811,6 +855,9 @@ fun RegPulseContent(
                                                     },
                                                     onOpenChecklist = { checklistItem = item },
                                                     onClick = {
+                                                        if (query.trim().length >= 2) {
+                                                            searchHistory = store.addSearchHistory(query)
+                                                        }
                                                         readIds = readIds + item.id
                                                         store.readIds = readIds
                                                         readerItem = item
