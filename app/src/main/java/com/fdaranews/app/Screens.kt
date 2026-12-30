@@ -370,6 +370,16 @@ fun ReaderScreen(
                     }
                 }
 
+                val smartArt = article
+                if (!loading && smartArt != null && smartArt.paragraphs.isNotEmpty()) {
+                    SmartSummarySection(
+                        articleId = item.id,
+                        title = smartArt.title.ifBlank { item.title },
+                        paragraphs = smartArt.paragraphs,
+                        sourceUrl = item.url,
+                    )
+                }
+
                 when {
                     loading -> {
                         Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {

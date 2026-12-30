@@ -187,6 +187,7 @@ class Store(context: Context) {
             if (remindersFile.exists()) remindersFile.delete()
             OfflineArticleCache.forContext(context).clear()
             UploadedDocsStore.forContext(context).clear()
+            FileSmartSummaryCache.forContext(context).clear()
         } catch (e: Exception) {
             SafeLog.recordNonFatal("Store.clearUserLocalData", e)
         }

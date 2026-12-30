@@ -233,6 +233,17 @@ fun AssistantScreen(
                                 }
                             }
 
+                            if (fetchedParagraphs.isNotEmpty()) {
+                                item(key = "smart_summary") {
+                                    SmartSummarySection(
+                                        articleId = cur.id,
+                                        title = cur.title,
+                                        paragraphs = fetchedParagraphs,
+                                        sourceUrl = cur.url,
+                                    )
+                                }
+                            }
+
                             item(key = "impact_hints") {
                                 Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
                                     Column(Modifier.padding(RegSpacing.lg), verticalArrangement = Arrangement.spacedBy(RegSpacing.xs)) {
