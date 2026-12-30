@@ -10,7 +10,9 @@ import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
 import java.security.SecureRandom
 
 @Immutable
@@ -67,45 +69,66 @@ object AccessRepo {
      * Sign up with required invite code (admin email exempt).
      * Creates Auth account, atomically redeems invite code in Firestore, then writes pending users/{uid}.
      * If invite code is invalid/inactive/exhausted, deletes the just-created Auth account and throws.
+     *
+     * Runs in a NonCancellable context: creating the Auth account signs the user in, which makes
+     * AccessRoot swap the auth screens for the loading/pending screen. That used to dispose
+     * SignUpScreen and cancel its coroutine in the middle of the invite transaction, so the code was
+     * never redeemed and the half-created account was left behind or signed out.
      */
-    suspend fun signUp(name: String, email: String, password: String, inviteCodeRaw: String = "") {
-        val cleanEmail = email.trim()
-        val isAdminEmail = AccessGate.isAdminEmail(cleanEmail)
-        val cleanCode = inviteCodeRaw.trim().uppercase()
-        if (!isAdminEmail && cleanCode.isEmpty()) {
-            throw IllegalArgumentException("An invite code from the administrator is required to sign up.")
-        }
+    suspend fun signUp(name: String, email: String, password: String, inviteCodeRaw: String = ""): Unit =
+        withContext(NonCancellable) {
+            val cleanEmail = email.trim()
+            val isAdminEmail = AccessGate.isAdminEmail(cleanEmail)
+            val cleanCode = inviteCodeRaw.trim().uppercase()
+            if (!isAdminEmail && cleanCode.isEmpty()) {
+                throw SignUpException(SignUpStage.VALIDATE, IllegalArgumentException("An invite code from the administrator is required to sign up."))
+            }
 
-        val res = auth.createUserWithEmailAndPassword(cleanEmail, password).await()
-        val user = res.user ?: return
-
-        if (!isAdminEmail) {
-            try {
-                val codeRef = db.collection("codes").document(cleanCode)
-                db.runTransaction { tx ->
-                    val snap = tx.get(codeRef)
-                    if (!snap.exists()) throw IllegalArgumentException("Invalid invite code.")
-                    val active = snap.getBoolean("active") ?: false
-                    val uses = snap.getLong("uses") ?: 0L
-                    val maxUses = snap.getLong("maxUses") ?: 1L
-                    if (!active || uses >= maxUses) throw IllegalArgumentException("This invite code is revoked or has reached its maximum uses.")
-                    tx.update(codeRef, "uses", uses + 1L)
-                }.await()
+            val res = try {
+                auth.createUserWithEmailAndPassword(cleanEmail, password).await()
             } catch (e: Exception) {
-                try { user.delete().await() } catch (_: Exception) {}
-                auth.signOut()
-                throw e
+                throw SignUpException(SignUpStage.CREATE_ACCOUNT, e)
+            }
+            val user = res.user ?: throw SignUpException(SignUpStage.CREATE_ACCOUNT, IllegalStateException("Firebase returned no user after sign-up."))
+
+            if (!isAdminEmail) {
+                try {
+                    val codeRef = db.collection("codes").document(cleanCode)
+                    db.runTransaction { tx ->
+                        val snap = tx.get(codeRef)
+                        if (!snap.exists()) throw IllegalArgumentException("Invalid invite code.")
+                        val active = snap.getBoolean("active") ?: false
+                        val uses = snap.getLong("uses") ?: 0L
+                        val maxUses = snap.getLong("maxUses") ?: 1L
+                        if (!active || uses >= maxUses) throw IllegalArgumentException("This invite code is revoked or has reached its maximum uses.")
+                        tx.update(codeRef, "uses", uses + 1L)
+                    }.await()
+                } catch (e: Exception) {
+                    // Roll back the just-created account so a failed invite doesn't leave an orphan login.
+                    try { user.delete().await() } catch (deleteError: Exception) {
+                        SafeLog.recordNonFatal("SignUp.rollback", AuthReportedError(signUpErrorCode(deleteError)))
+                    }
+                    auth.signOut()
+                    throw SignUpException(SignUpStage.REDEEM_INVITE, e)
+                }
+            }
+
+            try {
+                user.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(name.trim()).build()).await()
+            } catch (e: Exception) {
+                SafeLog.recordNonFatal("SignUp.displayName", AuthReportedError(signUpErrorCode(e)))
+            }
+            if (isAdminEmail) {
+                try { user.sendEmailVerification().await() } catch (e: Exception) {
+                    SafeLog.recordNonFatal("SignUp.verificationEmail", AuthReportedError(signUpErrorCode(e)))
+                }
+            }
+            // The account and invite are already committed. If the profile write fails, AccessRoot
+            // creates the pending profile itself, so record the failure instead of failing sign-up.
+            try { ensureProfile(user, name.trim(), if (isAdminEmail) "" else cleanCode) } catch (e: Exception) {
+                SafeLog.recordNonFatal("SignUp.profile", AuthReportedError(signUpErrorCode(e)))
             }
         }
-
-        try {
-            user.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(name.trim()).build()).await()
-        } catch (_: Exception) {}
-        if (isAdminEmail) {
-            try { user.sendEmailVerification().await() } catch (_: Exception) {}
-        }
-        try { ensureProfile(user, name.trim(), if (isAdminEmail) "" else cleanCode) } catch (_: Exception) {}
-    }
 
     suspend fun sendPasswordReset(email: String) {
         auth.sendPasswordResetEmail(email.trim()).await()

@@ -193,8 +193,10 @@ private fun SignUpScreen(onBack: () -> Unit) {
                 val v = AccessGate.validateSignUp(name, email, password, confirm)
                 if (v != null) { error = v; return@Button }
                 busy = true; error = null
+                SignUpProgress.active = true
                 scope.launch {
-                    try { AccessRepo.signUp(name, email, password, inviteCode) } catch (e: Exception) { error = authErrorMessage(e) }
+                    try { AccessRepo.signUp(name, email, password, inviteCode) } catch (e: Exception) { error = signUpErrorMessage(e) }
+                    finally { SignUpProgress.active = false }
                     busy = false
                 }
             },

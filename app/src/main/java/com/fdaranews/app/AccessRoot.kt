@@ -90,7 +90,7 @@ fun AccessRoot(content: @Composable (userRole: String) -> Unit) {
         }
     }
 
-    val screen = if (!authReady) AccessGate.Screen.LOADING else AccessGate.screenFor(
+    val resolvedScreen = if (!authReady) AccessGate.Screen.LOADING else AccessGate.screenFor(
         signedIn = user != null,
         email = user?.email,
         emailVerified = verified,
@@ -99,6 +99,9 @@ fun AccessRoot(content: @Composable (userRole: String) -> Unit) {
         status = status,
         profileError = profileError != null,
     )
+    // Sign-up signs the new user in before the invite code is redeemed. Keep the Create account
+    // screen composed until sign-up finishes, otherwise it is disposed and its work cancelled.
+    val screen = if (SignUpProgress.active) AccessGate.Screen.SIGN_IN else resolvedScreen
 
     LaunchedEffect(authReady, uid) {
         if (!authReady) return@LaunchedEffect
