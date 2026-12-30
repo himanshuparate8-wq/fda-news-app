@@ -275,11 +275,21 @@ fun HomeDashboard(
                         }
 
                         DashboardSection.CALENDAR_PREVIEW -> {
-                            if (calendarPreview.isNotEmpty()) {
+                            run {
                                 item(key = "hdr_calendar", contentType = "section_header") {
-                                    SectionHeader("Regulatory calendar", actionLabel = "Open", onAction = onOpenCalendar)
+                                    SectionHeader("Regulatory calendar", actionLabel = "View calendar", onAction = onOpenCalendar)
                                 }
-                                item(key = "calendar_box", contentType = "calendar_preview") {
+                                if (calendarPreview.isEmpty()) {
+                                    item(key = "calendar_empty", contentType = "calendar_preview") {
+                                        Text(
+                                            "No upcoming events loaded. Tap View calendar to open the full calendar or add a reminder.",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = colors.onSurfaceVariant,
+                                            modifier = Modifier.fillMaxWidth().clickable(onClick = onOpenCalendar).padding(vertical = RegSpacing.xs),
+                                        )
+                                    }
+                                }
+                                if (calendarPreview.isNotEmpty()) item(key = "calendar_box", contentType = "calendar_preview") {
                                     Surface(color = colors.surface, shape = RoundedCornerShape(RegRadius.card), border = regBorder(), modifier = Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(horizontal = RegSpacing.md, vertical = RegSpacing.xs)) {
                                             calendarPreview.forEachIndexed { idx, ev ->

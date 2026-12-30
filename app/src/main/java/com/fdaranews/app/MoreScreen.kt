@@ -95,6 +95,7 @@ fun RestructuredMoreTab(
     onOpenAssistant: () -> Unit = {},
     onOpenCompare: () -> Unit = {},
     onOpenChangeControl: () -> Unit = {},
+    onOpenCalendar: () -> Unit = {},
     onCheckForUpdates: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -192,8 +193,15 @@ fun RestructuredMoreTab(
                         MoreNavRow(
                             icon = Icons.Default.CheckCircle,
                             title = "Change Control Assessment",
-                            subtitle = "US FDA, EU (2026) & Health Canada CMC classification + PDF/CSV",
+                            subtitle = "Opens the Change tab · US FDA, EU (2026) & Health Canada CMC classification",
                             onClick = onOpenChangeControl
+                        )
+                        HorizontalDivider(thickness = 1.dp, color = sem.border)
+                        MoreNavRow(
+                            icon = Icons.Default.DateRange,
+                            title = "Calendar",
+                            subtitle = "Official agency events, comment deadlines & your reminders",
+                            onClick = onOpenCalendar
                         )
                         HorizontalDivider(thickness = 1.dp, color = sem.border)
                         MoreNavRow(

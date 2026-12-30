@@ -8,6 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -52,6 +54,11 @@ fun ChangeControlScreen(
     initialLinkedItem: NewsItem? = null,
     onOpenLinkedItem: (NewsItem) -> Unit = {},
     onBack: () -> Unit,
+    /** Incremented by the host each time it asks the tab to (re)open the hub or a specific assessment. */
+    openRequest: Int = 0,
+    /** True when hosted as the bottom-nav Change tab: the hub has no back arrow and back falls through to the host. */
+    embeddedInTab: Boolean = false,
+    listState: LazyListState = rememberLazyListState(),
 ) {
     val context = LocalContext.current
     val dark = LocalIsDarkTheme.current
@@ -69,6 +76,23 @@ fun ChangeControlScreen(
     }
     var activeAssessmentId by remember { mutableStateOf(initialAssessmentId) }
     var editingAssessmentId by remember { mutableStateOf<String?>(null) }
+
+    // Host navigation requests (deep link regpulse://change[/<id>], Home shortcut, More > Tools).
+    var handledOpenRequest by remember { mutableStateOf(openRequest) }
+    LaunchedEffect(openRequest) {
+        if (openRequest != handledOpenRequest) {
+            handledOpenRequest = openRequest
+            assessments = ChangeControlStore.loadAll(context)
+            val id = initialAssessmentId
+            if (id != null && assessments.any { it.id == id }) {
+                activeAssessmentId = id
+                view = CcView.RESULT
+            } else {
+                activeAssessmentId = null
+                view = CcView.LIST
+            }
+        }
+    }
 
     // Intake draft state
     var intakeStep by remember { mutableStateOf(0) }
@@ -167,7 +191,7 @@ fun ChangeControlScreen(
         assessments.firstOrNull { it.id == activeAssessmentId }
     }
 
-    BackHandler {
+    BackHandler(enabled = !(embeddedInTab && view == CcView.LIST)) {
         when (view) {
             CcView.LIST -> onBack()
             CcView.INTAKE -> if (intakeStep > 0) intakeStep-- else view = CcView.LIST
@@ -181,6 +205,8 @@ fun ChangeControlScreen(
             pack = pack,
             assessments = assessments,
             onBack = onBack,
+            showBack = !embeddedInTab,
+            listState = listState,
             onNew = { startNewIntake() },
             onOpen = { a -> activeAssessmentId = a.id; view = CcView.RESULT },
             onDuplicate = { a ->
@@ -283,6 +309,8 @@ private fun CcSavedListView(
     pack: CcRulePack,
     assessments: List<CcSavedAssessment>,
     onBack: () -> Unit,
+    showBack: Boolean = true,
+    listState: LazyListState = rememberLazyListState(),
     onNew: () -> Unit,
     onOpen: (CcSavedAssessment) -> Unit,
     onDuplicate: (CcSavedAssessment) -> Unit,
@@ -304,8 +332,10 @@ private fun CcSavedListView(
             TopAppBar(
                 title = { Text("Change Control", style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    if (showBack) {
+                        IconButton(onClick = onBack, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        }
                     }
                 },
                 actions = {
@@ -321,6 +351,7 @@ private fun CcSavedListView(
         containerColor = colors.background,
     ) { innerPadding ->
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize().padding(innerPadding),
             contentPadding = PaddingValues(horizontal = RegSpacing.lg, vertical = RegSpacing.md),
             verticalArrangement = Arrangement.spacedBy(RegSpacing.md),
@@ -351,7 +382,7 @@ private fun CcSavedListView(
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("New Change Control Assessment", style = MaterialTheme.typography.labelLarge)
+                        Text("New assessment", style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -410,7 +441,7 @@ private fun CcSavedListView(
                     )
                 }
             } else {
-                items(filtered, key = { it.id }) { a ->
+                items(filtered, key = { it.id }, contentType = { "cc_assessment" }) { a ->
                     val ctTitle = pack.changeTypeById(a.input.changeTypeId)?.shortTitle ?: a.input.changeTypeId
                     Surface(
                         color = colors.surface,

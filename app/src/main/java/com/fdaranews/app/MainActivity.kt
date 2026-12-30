@@ -190,10 +190,6 @@ private fun dateHeader(millis: Long): String {
     }
 }
 
-private enum class Tab(val label: String) {
-    Home("Home"), Feed("Feed"), Guidances("Guidances"), Calendar("Calendar"), More("More")
-}
-
 private enum class FeedSort(val label: String) {
     LATEST("Latest"), PRIORITY("Priority")
 }
@@ -254,15 +250,9 @@ fun RegPulseContent(
     var showMarketLibrary by rememberSaveable { mutableStateOf(false) }
     var showAssistant by rememberSaveable { mutableStateOf(false) }
     var showCompare by rememberSaveable { mutableStateOf(false) }
-    var showChangeControl by rememberSaveable { mutableStateOf(false) }
-    var changeControlInitialId by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(deepLinkOpenChange, deepLinkChangeId) {
-        if (deepLinkOpenChange) {
-            changeControlInitialId = deepLinkChangeId
-            showChangeControl = true
-            onConsumeChangeDeepLink()
-        }
-    }
+    var changeControlInitialId by rememberSaveable { mutableStateOf<String?>(null) }
+    var changeControlOpenRequest by rememberSaveable { mutableStateOf(0) }
+    var showCalendar by rememberSaveable { mutableStateOf(false) }
     var showUsageInsights by rememberSaveable { mutableStateOf(false) }
     var availableUpdate by remember { mutableStateOf<RemoteVersion?>(null) }
     val offlineCache = remember { OfflineArticleCache.forContext(context) }
@@ -294,6 +284,19 @@ fun RegPulseContent(
     }
 
     var currentTab by rememberSaveable { mutableStateOf(Tab.Home) }
+    fun openChangeTab(assessmentId: String?) {
+        changeControlInitialId = assessmentId
+        changeControlOpenRequest++
+        showCalendar = false
+        currentTab = Tab.Change
+    }
+    LaunchedEffect(deepLinkOpenChange, deepLinkChangeId) {
+        if (deepLinkOpenChange) {
+            val target = NavRoutes.changeDeepLinkTarget(deepLinkChangeId)
+            openChangeTab(target.assessmentId)
+            onConsumeChangeDeepLink()
+        }
+    }
     var moreInitialSection by rememberSaveable { mutableStateOf("Saved") }
 
     // Preserved scroll states per tab (survive tab switches and Reader open/close).
@@ -301,6 +304,7 @@ fun RegPulseContent(
     val feedListState = rememberLazyListState()
     val guidancesListState = rememberLazyListState()
     val calendarListState = rememberLazyListState()
+    val changeListState = rememberLazyListState()
 
     var items by remember { mutableStateOf<List<NewsItem>>(emptyList()) }
     var guidances by remember { mutableStateOf<List<GuidanceItem>>(emptyList()) }
@@ -517,7 +521,9 @@ fun RegPulseContent(
     val focus = remember { FocusRequester() }
     val closeSearch = { searchOpen = false; query = "" }
     BackHandler(enabled = searchOpen) { closeSearch() }
-    BackHandler(enabled = !searchOpen && readerItem == null && currentTab != Tab.Home) { currentTab = Tab.Home }
+    BackHandler(enabled = !searchOpen && readerItem == null && !showCalendar && Tab.backTarget(currentTab) != null) {
+        Tab.backTarget(currentTab)?.let { currentTab = it }
+    }
     LaunchedEffect(searchOpen) { if (searchOpen) focus.requestFocus() }
 
     val colors = MaterialTheme.colorScheme
@@ -596,19 +602,21 @@ fun RegPulseContent(
                             unselectedIconColor = colors.onSurfaceVariant,
                             unselectedTextColor = colors.onSurfaceVariant,
                         )
-                        for (tab in Tab.entries) {
+                        for (tab in Tab.bottomTabs) {
                             val icon = when (tab) {
                                 Tab.Home -> Icons.Outlined.Home
                                 Tab.Feed -> Icons.AutoMirrored.Outlined.List
                                 Tab.Guidances -> Icons.Outlined.Star
+                                Tab.Change -> ChangeTabIcon
                                 Tab.Calendar -> Icons.Outlined.DateRange
                                 Tab.More -> Icons.Outlined.Menu
                             }
                             NavigationBarItem(
-                                selected = currentTab == tab,
+                                selected = Tab.highlightedBottomTab(currentTab) == tab,
                                 colors = navColors,
                                 onClick = {
                                     if (tab != Tab.Feed && searchOpen) closeSearch()
+                                    if (showCalendar) showCalendar = false
                                     currentTab = tab
                                 },
                                 icon = {
@@ -684,7 +692,7 @@ fun RegPulseContent(
                             currentTab = Tab.Feed
                         },
                         onOpenGuidances = { currentTab = Tab.Guidances },
-                        onOpenCalendar = { currentTab = Tab.Calendar },
+                        onOpenCalendar = { showCalendar = true },
                         onOpenMoreSection = { sec ->
                             moreInitialSection = sec
                             currentTab = Tab.More
@@ -693,7 +701,7 @@ fun RegPulseContent(
                         onOpenWeeklyReport = { showWeeklyReport = true },
                         onOpenAssistant = { showAssistant = true },
                         onOpenCompare = { showCompare = true },
-                        onOpenChangeControl = { changeControlInitialId = null; showChangeControl = true }
+                        onOpenChangeControl = { openChangeTab(null) }
                         )
                     }
 
@@ -968,6 +976,21 @@ fun RegPulseContent(
                         }
                     )
 
+                    Tab.Change -> ChangeControlScreen(
+                        feedItems = items,
+                        guidances = guidances,
+                        initialAssessmentId = changeControlInitialId,
+                        openRequest = changeControlOpenRequest,
+                        embeddedInTab = true,
+                        listState = changeListState,
+                        onOpenLinkedItem = { item ->
+                            readIds = readIds + item.id
+                            store.readIds = readIds
+                            readerItem = item
+                        },
+                        onBack = { currentTab = Tab.Home },
+                    )
+
                     Tab.Calendar -> CalendarTab(
                         listState = calendarListState,
                         officialEvents = officialEvents,
@@ -1030,7 +1053,8 @@ fun RegPulseContent(
                         onOpenMarketLibrary = { showMarketLibrary = true },
                         onOpenAssistant = { showAssistant = true },
                         onOpenCompare = { showCompare = true },
-                        onOpenChangeControl = { changeControlInitialId = null; showChangeControl = true },
+                        onOpenChangeControl = { openChangeTab(null) },
+                        onOpenCalendar = { showCalendar = true },
                         onCheckForUpdates = {
                             Toast.makeText(context, "Checking for updates…", Toast.LENGTH_SHORT).show()
                             scope.launch(Dispatchers.IO) {
@@ -1098,20 +1122,36 @@ fun RegPulseContent(
             }
         }
 
-        if (showChangeControl && readerItem == null) {
-            BackHandler { showChangeControl = false }
+        if (showCalendar && readerItem == null) {
+            BackHandler { showCalendar = false }
             Surface(Modifier.fillMaxSize(), color = colors.background) {
-                ChangeControlScreen(
-                    feedItems = items,
-                    guidances = guidances,
-                    initialAssessmentId = changeControlInitialId,
-                    onOpenLinkedItem = { item ->
-                        readIds = readIds + item.id
-                        store.readIds = readIds
-                        readerItem = item
-                    },
-                    onBack = { showChangeControl = false }
-                )
+                Column(Modifier.fillMaxSize().statusBarsPadding()) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = RegSpacing.sm, vertical = RegSpacing.xs),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        IconButton(onClick = { showCalendar = false }, modifier = Modifier.size(RegSpacing.minTouchTarget)) {
+                            Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        }
+                        Spacer(Modifier.width(RegSpacing.xs))
+                        Text("Calendar", style = MaterialTheme.typography.titleLarge, color = colors.onBackground)
+                    }
+                    CalendarTab(
+                        listState = calendarListState,
+                        officialEvents = officialEvents,
+                        reminders = reminders,
+                        onAddReminder = { title, agency, ms ->
+                            val ev = CalendarEvent("rem_" + UUID.randomUUID().toString(), title, ms, agency, "Reminder", "", true)
+                            reminders = (reminders + ev).sortedBy { it.dateMillis }
+                            store.saveReminders(reminders)
+                            requestNotifPermission()
+                        },
+                        onDeleteReminder = { ev ->
+                            reminders = reminders.filterNot { it.id == ev.id }
+                            store.saveReminders(reminders)
+                        }
+                    )
+                }
             }
         }
 
