@@ -20,8 +20,8 @@ android {
         applicationId 'com.fdaranews.app'
         minSdk 26
         targetSdk 35
-        versionCode 12
-        versionName '4.0.0'
+        versionCode 13
+        versionName '4.0.1'
     }
     signingConfigs {
         release {
@@ -62,6 +62,9 @@ dependencies {
     implementation 'androidx.core:core-ktx:1.15.0'
     implementation 'androidx.browser:browser:1.8.0'
     implementation 'androidx.biometric:biometric:1.1.0'
+    // biometric 1.1.0 pulls fragment 1.2.5, whose FragmentActivity rejects the
+    // request codes (>= 65536) used by the Activity Result API -> crash on file pickers.
+    implementation 'androidx.fragment:fragment:1.8.5'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
     implementation 'androidx.work:work-runtime-ktx:2.10.0'
     implementation 'androidx.glance:glance-appwidget:1.1.1'
