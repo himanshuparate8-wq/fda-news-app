@@ -121,7 +121,7 @@ private fun SignInScreen(onCreate: () -> Unit, onForgot: () -> Unit) {
             onClick = {
                 busy = true; error = null
                 scope.launch {
-                    try { AccessRepo.signIn(email, password) } catch (e: Exception) { error = AccessRepo.friendlyError(e) }
+                    try { AccessRepo.signIn(email, password) } catch (e: Exception) { error = authErrorMessage(e) }
                     busy = false
                 }
             },
@@ -194,7 +194,7 @@ private fun SignUpScreen(onBack: () -> Unit) {
                 if (v != null) { error = v; return@Button }
                 busy = true; error = null
                 scope.launch {
-                    try { AccessRepo.signUp(name, email, password, inviteCode) } catch (e: Exception) { error = AccessRepo.friendlyError(e) }
+                    try { AccessRepo.signUp(name, email, password, inviteCode) } catch (e: Exception) { error = authErrorMessage(e) }
                     busy = false
                 }
             },
@@ -231,7 +231,7 @@ private fun ResetScreen(onBack: () -> Unit) {
                     try {
                         AccessRepo.sendPasswordReset(email)
                         message = "If an account exists for this email, a reset link has been sent. Check your inbox and spam folder."
-                    } catch (e: Exception) { error = AccessRepo.friendlyError(e) }
+                    } catch (e: Exception) { error = authErrorMessage(e) }
                     busy = false
                 }
             },
@@ -275,7 +275,7 @@ fun VerifyEmailScreen(user: FirebaseUser, onVerified: (FirebaseUser?) -> Unit) {
                         val fresh = AccessRepo.reloadUser()
                         if (fresh?.isEmailVerified == true) onVerified(fresh)
                         else message = "Not verified yet. Open the link in the email first."
-                    } catch (e: Exception) { message = AccessRepo.friendlyError(e) }
+                    } catch (e: Exception) { message = authErrorMessage(e) }
                     busy = false
                 }
             },
@@ -289,7 +289,7 @@ fun VerifyEmailScreen(user: FirebaseUser, onVerified: (FirebaseUser?) -> Unit) {
                 busy = true
                 scope.launch {
                     try { AccessRepo.sendVerification(); message = "Verification email sent again." }
-                    catch (e: Exception) { message = AccessRepo.friendlyError(e) }
+                    catch (e: Exception) { message = authErrorMessage(e) }
                     busy = false
                 }
             },
@@ -321,10 +321,8 @@ fun VerifyEmailScreen(user: FirebaseUser, onVerified: (FirebaseUser?) -> Unit) {
                         val fresh = AccessRepo.applyVerificationLink(copiedLink)
                         if (fresh?.isEmailVerified == true) onVerified(fresh)
                         else message = "Not verified yet. Please try again or resend the email."
-                    } catch (e: IllegalArgumentException) {
-                        message = e.message
-                    } catch (_: Exception) {
-                        message = "Couldn't use this link. It may have expired or already been used."
+                    } catch (e: Exception) {
+                        message = authErrorMessage(e)
                     }
                     busy = false
                 }
