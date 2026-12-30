@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://recalls-rappels.canada.ca/en">
+  <channel>
+    <title>Health and safety recalls and alerts</title>
+    <link>https://recalls-rappels.canada.ca/en</link>
+    <description>Health product</description>
+    <language>en</language>
+    
+    <item>
+  <title>Nitrogen NF: Affected lot was released to market without adequate testing.</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/nitrogen-nf-affected-lot-was-released-market-without-adequate-testing</link>
+  <description>The affected lot was released to market without adequate testing.
+</description>
+  <pubDate>2026-12-24T12:00:00</pubDate>
+    <dc:creator>Drugs and health products</dc:creator>
+    <guid isPermaLink="false">83182</guid>
+    </item>
+<item>
+  <title>Rhinorinse by Rhinoclear: One lot recalled due to bacterial contamination</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/rhinorinse-rhinoclear-one-lot-recalled-due-bacterial-contamination</link>
+  <description>Rhinoclear Nasal Care Solutions Inc. is recalling one lot of Rhinorinse due to bacterial contamination with Burkholderia cepacia, which belongs to the Burkholderia cepacia complex (Bcc). Bcc generally poses a low medical risk to most healthy people; however, people with cystic fibrosis, chronic pulmonary diseases or compromised immune systems, including children, people who are pregnant, and seniors, may be at a higher risk of illness.
+Rhinorinse is a nasal irrigation rinse used to relieve sinus and nasal symptoms, including congestion, dryness, and as a supportive treatment to help relieve symptoms associated with sinusitis and allergic rhinitis. It is indicated for use in adults and children aged 3 years and older.
+The company indicates that approximately 1,895 bags were distributed to pharmacies in Alberta, the Calgary Sinus Centre in Alberta, and directly to consumers in Alberta, British Columbia, Saskatchewan, Manitoba and Ontario.
+The effects of Burkholderia cepacia vary widely, ranging from no symptoms to serious infections. It can lead to respiratory infections, pneumonia, bloodstream infections that may result in sepsis (a serious medical condition caused by an overwhelming immune response to an infection) and, in severe cases, death. The bacteria is often resistant to common antibiotics. People experiencing persistent or worsening symptoms, such as fevers, or facial pain or pressure, should seek medical attention.
+Health Canada is monitoring the company's recall and investigation, including the implementation of corrective and preventive actions to stop this issue from reoccurring. The department will inform the public if any new health risks are identified.
+</description>
+  <pubDate>2026-12-24T12:00:00</pubDate>
+    <dc:creator>Controlled substances and cannabis</dc:creator>
+    <guid isPermaLink="false">83180</guid>
+    </item>
+<item>
+  <title>Rhinorinse by Rhinoclear: One lot recalled due to bacterial contamination</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/rhinorinse-rhinoclear-one-lot-recalled-due-bacterial-contamination</link>
+  <description>Rhinoclear Nasal Care Solutions Inc. is recalling one lot of Rhinorinse due to bacterial contamination with Burkholderia cepacia, which belongs to the Burkholderia cepacia complex (Bcc). Bcc generally poses a low medical risk to most healthy people; however, people with cystic fibrosis, chronic pulmonary diseases or compromised immune systems, including children, people who are pregnant, and seniors, may be at a higher risk of illness.
+Rhinorinse is a nasal irrigation rinse used to relieve sinus and nasal symptoms, including congestion, dryness, and as a supportive treatment to help relieve symptoms associated with sinusitis and allergic rhinitis. It is indicated for use in adults and children aged 3 years and older.
+The company indicates that approximately 1,895 bags were distributed to pharmacies in Alberta, the Calgary Sinus Centre in Alberta, and directly to consumers in Alberta, British Columbia, Saskatchewan, Manitoba and Ontario.
+The effects of Burkholderia cepacia vary widely, ranging from no symptoms to serious infections. It can lead to respiratory infections, pneumonia, bloodstream infections that may result in sepsis (a serious medical condition caused by an overwhelming immune response to an infection) and, in severe cases, death. The bacteria is often resistant to common antibiotics. People experiencing persistent or worsening symptoms, such as fevers, or facial pain or pressure, should seek medical attention.
+Health Canada is monitoring the company's recall and investigation, including the implementation of corrective and preventive actions to stop this issue from reoccurring. The department will inform the public if any new health risks are identified.
+</description>
+  <pubDate>2026-12-24T12:00:00</pubDate>
+    <dc:creator>Controlled substances and cannabis</dc:creator>
+    <guid isPermaLink="false">83180</guid>
+    </item>
+
+  </channel>
+</rss>

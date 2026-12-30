@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>RegPulse</title>
+<style>
+body{font-family:sans-serif;padding:24px;max-width:480px;margin:auto;line-height:1.5}
+h1{color:#0f766e}
+textarea{box-sizing:border-box;width:100%;min-height:110px;padding:10px;font:inherit}
+button{margin-top:12px;padding:12px 18px;background:#0f766e;color:white;border:0;border-radius:24px;font:inherit}
+#error{color:#b3261e}
+</style>
+</head>
+<body>
+<h1>RegPulse</h1>
+<p>If an email link showed an error, copy the full link from the newest RegPulse email and paste it here.</p>
+<form id="form">
+<textarea id="link" aria-label="Link from RegPulse email" placeholder="Paste the link from your email" required></textarea>
+<button type="submit">Continue</button>
+</form>
+<p id="error" role="alert"></p>
+<script>
+document.getElementById("form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  var error = document.getElementById("error");
+  try {
+    var url = new URL(document.getElementById("link").value.trim());
+    if (url.protocol !== "https:" ||
+        ["regpulse-app.firebaseapp.com", "regpulse-app.web.app"].indexOf(url.hostname) < 0 ||
+        (url.pathname !== "/__/auth/action" && url.pathname !== "/email-action.html")) {
+      throw new Error("invalid");
+    }
+    var params = url.searchParams;
+    if (!params.get("mode") || !params.get("oobCode")) throw new Error("invalid");
+    if (!params.get("apiKey")) params.set("apiKey", "AIzaSyBQXBz3IFznjhZFKGjzxDd2JPYaUzPk2_k");
+    window.location.assign("https://regpulse-app.firebaseapp.com/__/auth/action?" + params.toString());
+  } catch (e) {
+    error.textContent = "Please paste the complete link from a RegPulse verification or password reset email.";
+  }
+});
+</script>
+</body>
+</html>

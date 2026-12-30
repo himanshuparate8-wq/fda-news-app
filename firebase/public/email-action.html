@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>RegPulse</title>
+</head>
+<body style="font-family:sans-serif;padding:24px">
+<p id="message">Opening RegPulse verification page…</p>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  // Firebase may occasionally send email links with an empty apiKey.
+  if (!params.get("apiKey")) {
+    params.set("apiKey", "AIzaSyBQXBz3IFznjhZFKGjzxDd2JPYaUzPk2_k");
+  }
+  window.location.replace("https://regpulse-app.firebaseapp.com/__/auth/action?" + params.toString());
+})();
+</script>
+<noscript><p>Please enable JavaScript and open this link in Chrome.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "lastVerified": "30-Dec-2026",
+  "disclaimer": "Reference only — always confirm with the current official guidance.",
+  "markets": [
+    {
+      "id": "us-fda",
+      "market": "United States",
+      "agency": "FDA (CDER / CBER)",
+      "region": "North America",
+      "module1Admin": "US Regional Module 1 in eCTD format (FDA Form 356h, cover letter, administrative & prescribing information). Mandatory eCTD submission via FDA Electronic Submissions Gateway (ESG) for NDA, ANDA, BLA, and commercial IND.",
+      "labellingLanguage": "English. Prescription drug labeling follows Physician Labeling Rule (PLR) and Structured Product Labeling (SPL) XML format.",
+      "localAgent": "Foreign applicants for NDA/ANDA/BLA must designate an authorized US Agent residing or maintaining a place of business in the United States (21 CFR 314.50 / 314.94).",
+      "fees": "User fee programs apply per pathway: PDUFA (NDA/BLA) and GDUFA (ANDA, DMF, facility fees), updated annually by fiscal year.",
+      "postApprovalFramework": "Prior Approval Supplement (PAS), Changes Being Effected in 30 Days (CBE-30), Changes Being Effected (CBE-0), and Annual Report (AR) under 21 CFR 314.70 / 601.12.",
+      "links": [
+        {
+          "label": "FDA eCTD Submissions",
+          "url": "https://www.fda.gov/drugs/electronic-regulatory-submission-and-review/electronic-common-technical-document-ectd"
+        },
+        {
+          "label": "Changes to an Approved NDA or ANDA",
+          "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/changes-approved-nda-or-anda"
+        },
+        {
+          "label": "FDA Prescription Drug Labeling Resources",
+          "url": "https://www.fda.gov/drugs/laws-acts-and-rules/fdas-labeling-resources-human-prescription-drugs"
+        },
+        {
+          "label": "PDUFA User Fees",
+          "url": "https://www.fda.gov/industry/fda-user-fee-programs/prescription-drug-user-fee-amendments"
+        },
+        {
+          "label": "GDUFA User Fees",
+          "url": "https://www.fda.gov/industry/fda-user-fee-programs/generic-drug-user-fee-amendments"
+        }
+      ]
+    },
+    {
+      "id": "eu-ema",
+      "market": "European Union / EEA",
+      "agency": "EMA / National Competent Authorities",
+      "region": "Europe",
+      "module1Admin": "EU Module 1 in eCTD format (electronic Application Form, cover letter, SmPC/Labelling/PL, QRD templates, RMP summary). Mandatory eCTD for Centralised, DCP, MRP, and national procedures.",
+      "labellingLanguage": "Centralised Procedure: English during scientific review, then all official EU/EEA languages (plus Icelandic and Norwegian) for final Product Information using QRD templates.",
+      "localAgent": "Marketing Authorisation Holder (MAH) must be established in the EU/EEA; EU Qualified Person for Pharmacovigilance (QPPV) and EU batch release Qualified Person (QP) are required.",
+      "fees": "EMA fees apply to Centralised Procedure applications, variations, extensions, and annual maintenance, with SME fee reductions available.",
+      "postApprovalFramework": "Commission Regulation (EC) No 1234/2008: Type IA (do-and-tell), Type IA(IN) (immediate notification), Type IB (minor), Type II (major), and Line Extensions.",
+      "links": [
+        {
+          "label": "EMA eSubmission & eCTD",
+          "url": "https://esubmission.ema.europa.eu/ectd/"
+        },
+        {
+          "label": "EMA Variations & Post-Authorisation",
+          "url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/variations-including-extensions-marketing-authorisations"
+        },
+        {
+          "label": "EMA Product Information Requirements",
+          "url": "https://www.ema.europa.eu/en/human-regulatory-overview/marketing-authorisation/product-information-requirements"
+        },
+        {
+          "label": "EMA Fees",
+          "url": "https://www.ema.europa.eu/en/about-us/fees-payable-european-medicines-agency"
+        }
+      ]
+    },
+    {
+      "id": "uk-mhra",
+      "market": "United Kingdom",
+      "agency": "MHRA",
+      "region": "Europe",
+      "module1Admin": "UK eCTD Module 1 submitted via the MHRA Submissions portal (cover letter, eAF, SmPC, PIL, mock-ups, UK-specific administrative forms).",
+      "labellingLanguage": "English. UK-compliant SmPC, Patient Information Leaflet (PIL), and packaging labelling following MHRA requirements.",
+      "localAgent": "Marketing Authorisation Holder (MAH) must be established in the UK (or EU/EEA depending on procedure rules); a UK national contact person for pharmacovigilance is required.",
+      "fees": "Statutory MHRA fees apply for initial Marketing Authorisation applications, variations, renewals, and periodic maintenance.",
+      "postApprovalFramework": "Type IA / Type IA(IN) notifications, Type IB minor variations, Type II major variations, and Extensions under UK Human Medicines Regulations.",
+      "links": [
+        {
+          "label": "Apply for a UK Medicine Licence",
+          "url": "https://www.gov.uk/guidance/apply-for-a-licence-to-market-a-medicine-in-the-uk"
+        },
+        {
+          "label": "Apply for a Variation (MHRA)",
+          "url": "https://www.gov.uk/guidance/medicines-apply-for-a-variation-to-your-marketing-authorisation"
+        },
+        {
+          "label": "MHRA Fees",
+          "url": "https://www.gov.uk/government/publications/mhra-fees"
+        }
+      ]
+    },
+    {
+      "id": "ca-hc",
+      "market": "Canada",
+      "agency": "Health Canada",
+      "region": "North America",
+      "module1Admin": "Canadian Module 1 in eCTD format via the Common Electronic Submissions Gateway (CESG) and Regulatory Enrolment Process (REP) XML transactions.",
+      "labellingLanguage": "Bilingual: English and French for Product Monograph, inner/outer labels, and package inserts as required under the Food and Drug Regulations.",
+      "localAgent": "A Canadian importer / sponsor or designated Canadian representative is required for drug establishment licensing and regulatory correspondence.",
+      "fees": "Cost-recovery fees under the Fees in Respect of Drugs and Medical Devices Order (evaluation fees for NDS/ANDS/SNDS/SANDS and annual Right to Sell fees).",
+      "postApprovalFramework": "Post-Notice of Compliance (NOC) Changes framework: Level I – Supplements (SNDS/SANDS), Level II – Notifiable Changes (safety/efficacy, where applicable), Level III – Annual Notifications, Level IV – Record of Changes.",
+      "links": [
+        {
+          "label": "Filing Submissions Electronically",
+          "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/filing-submissions-electronically.html"
+        },
+        {
+          "label": "Post-NOC Changes Guidance",
+          "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/post-notice-compliance-changes.html"
+        },
+        {
+          "label": "Labelling of Pharmaceutical Drugs",
+          "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/labelling-pharmaceutical-drugs-human-use-2014-guidance-document.html"
+        },
+        {
+          "label": "Health Canada Drug Fees",
+          "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/funding-fees/fees-respect-human-drugs-medical-devices.html"
+        }
+      ]
+    },
+    {
+      "id": "au-tga",
+      "market": "Australia",
+      "agency": "TGA",
+      "region": "Asia-Pacific",
+      "module1Admin": "Australian Module 1 in eCTD (mandatory for prescription medicines) submitted via the TGA Business Services (TBS) portal for ARTG registration.",
+      "labellingLanguage": "English. Product Information (PI), Consumer Medicine Information (CMI), and medicine labels must comply with Therapeutic Goods Order (TGO 91) for prescription medicines.",
+      "localAgent": "An Australian Sponsor (resident in Australia or carrying on business in Australia) must hold the ARTG entry and assume legal responsibility.",
+      "fees": "Application, evaluation, and annual ARTG charges apply per submission category under the Therapeutic Goods (Charges) Regulations.",
+      "postApprovalFramework": "Prescription medicine variations: Notifications, Self-Assessable Requests (SAR), Category 3 (quality/CMC changes without clinical/BE data), and Category 1 (major changes requiring full evaluation).",
+      "links": [
+        {
+          "label": "TGA Home",
+          "url": "https://www.tga.gov.au/"
+        },
+        {
+          "label": "Supply a Prescription Medicine (TGA)",
+          "url": "https://www.tga.gov.au/how-we-regulate/supply-therapeutic-good/supply-prescription-medicine"
+        }
+      ]
+    },
+    {
+      "id": "in-cdsco",
+      "market": "India",
+      "agency": "CDSCO",
+      "region": "Asia-Pacific",
+      "module1Admin": "CTD-based dossier submitted electronically via the SUGAM portal under the New Drugs and Clinical Trials (NDCT) Rules, 2019 and Drugs Rules, 1945 (Form CT-18 / CT-21 / Form 40 as applicable).",
+      "labellingLanguage": "English (with applicable statutory warnings, Schedule H/H1/G/X legends, and Drugs Rules labelling particulars).",
+      "localAgent": "Foreign manufacturers importing drugs into India require an authorized Indian Agent holding a valid wholesale licence (Form 20B/21B) to apply for Registration Certificate and Import Licence.",
+      "fees": "Statutory fees specified in the Sixth Schedule of the NDCT Rules, 2019 and Drugs Rules, 1945 (paid via Bharatkosh / SUGAM).",
+      "postApprovalFramework": "Post-Approval Changes (PAC) classified into Major (prior approval) and Minor (notification / approval) quality, safety, and administrative changes under CDSCO PAC guidance and NDCT Rules, 2019.",
+      "links": [
+        {
+          "label": "CDSCO Official Portal",
+          "url": "https://cdsco.gov.in/opencms/opencms/en/Home/"
+        },
+        {
+          "label": "CDSCO New Drugs Division",
+          "url": "https://cdsco.gov.in/opencms/opencms/en/Drugs/New-Drugs/"
+        },
+        {
+          "label": "NDCT Rules & Acts (CDSCO)",
+          "url": "https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/New-Drugs/"
+        }
+      ]
+    },
+    {
+      "id": "who-pq",
+      "market": "WHO Prequalification (Global Procurement)",
+      "agency": "WHO PQT/MED",
+      "region": "Global",
+      "module1Admin": "WHO Prequalification dossier in CTD format (Module 1 cover letter, QOS-PD, QIS, product information, GMP documentation) for eligible priority therapeutic areas listed in WHO Expressions of Interest (EOIs).",
+      "labellingLanguage": "English for WHO assessment and WHOPAR (Summary of Product Characteristics, Patient Information Leaflet, and labelling).",
+      "localAgent": "Not a national marketing authorisation; manufacturers submit directly to WHO PQT/MED, and prequalified products can use the WHO Collaborative Registration Procedure (CRP) with participating national authorities.",
+      "fees": "WHO Prequalification charges application and annual maintenance fees for FPPs and APIs as published in WHO PQT/MED fee schedules.",
+      "postApprovalFramework": "WHO Guidelines on Variations to a Prequalified Product: Annual Notification (AN), Immediate Notification (IN), Minor Variation (Vmin), and Major Variation (Vmaj).",
+      "links": [
+        {
+          "label": "WHO Prequalification of Medicines",
+          "url": "https://extranet.who.int/prequal/medicines"
+        },
+        {
+          "label": "Variations to Prequalified FPPs",
+          "url": "https://extranet.who.int/prequal/medicines/variations-fpps"
+        },
+        {
+          "label": "Procedures & Fees (WHO PQT/MED)",
+          "url": "https://extranet.who.int/prequal/medicines/prequalification-procedures-and-fees-fpps-apis-qcls"
+        },
+        {
+          "label": "WHO Prequalification Guidance Documents",
+          "url": "https://extranet.who.int/prequal/medicines/guidance-documents"
+        }
+      ]
+    }
+  ]
+}

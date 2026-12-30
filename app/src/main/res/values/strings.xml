@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">RegPulse</string>
+    <string name="widget_desc">Latest 3 regulatory headlines from RegPulse</string>
+</resources>

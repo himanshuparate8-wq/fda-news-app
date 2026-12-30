@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Health Canada RSS - Drug Products, Drugs and Health Products</title>
+  <id>https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/rss/dhp-mps/prod-eng.xml</id>
+  <link rel="self" href="https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/rss/dhp-mps/prod-eng.xml" />
+  <author>
+    <name>Health Canada</name>
+    <uri>https://www.canada.ca/en/health-canada.html</uri>
+  </author>
+  <updated>2026-04-30T11:50:00-04:00</updated>
+  <logo>https://www.canada.ca/en/health-canada.html/images/templates/wmms.gif</logo>
+  <icon>https://www.canada.ca/en/health-canada.html/images/common/sm-rss.gif</icon>
+  <subtitle>Stay informed when new items, such as guidance documents, Summary Basis of Decisions for Drug Products, updates to the Registers of Innovative Drugs, policies and forms, are added to the Drug Products section of the website.</subtitle>
+  <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    
+    <entry>
+        <title>Monthly update to the submissions under review lists</title>
+        <id>https://www.canada.ca/en/health-canada/services/drug-health-product-review-approval/submissions-under-review.html</id>
+        <link href="https://www.canada.ca/en/health-canada/services/drug-health-product-review-approval/submissions-under-review.html" />
+        <author>
+            <name>Health Canada</name>
+            <uri>https://www.canada.ca/en/health-canada.html</uri>
+        </author>
+        <updated>2026-12-22T14:30:00-05:00</updated>
+        <published>2026-12-22T14:30:00-05:00</published>
+        <summary>This is a list of certain drug submissions currently under review. The Submissions Under Review List includes the medicinal ingredient(s) and therapeutic area. Downloadable Excel files are included.</summary>
+        <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    </entry>
+
+<entry>
+        <title>Monthly update to the generic submissions under review list</title>
+        <id>https://www.canada.ca/en/health-canada/services/drug-health-product-review-approval/generic-submissions-under-review.html</id>
+        <link href="https://www.canada.ca/en/health-canada/services/drug-health-product-review-approval/generic-submissions-under-review.html" />
+        <author>
+            <name>Health Canada</name>
+            <uri>https://www.canada.ca/en/health-canada.html</uri>
+        </author>
+        <updated>2026-12-22T10:45:00-05:00</updated>
+        <published>2026-12-22T10:45:00-05:00</published>
+        <summary>This is a list of certain generic drug submissions currently under review. The Generic Submissions Under Review list includes the medicinal ingredient(s) and therapeutic area. Downloadable Excel files are included.</summary>
+        <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    </entry>
+
+<entry>
+        <title>Updated Register of Certificates of Supplementary Protection and Applications</title>
+        <id>https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/register-certificates.html</id>
+        <link href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/register-certificates.html" />
+        <author>
+            <name>Health Canada</name>
+            <uri>https://www.canada.ca/en/health-canada.html</uri>
+        </author>
+        <updated>2026-12-21T15:00:00-05:00</updated>
+        <published>2026-12-21T15:00:00-05:00</published>
+        <summary>Listing of drugs pursuant to sub-section 120(1) of the Certificate of Supplementary Protection Regulations.</summary>
+        <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    </entry>
+        
+<entry>
+  <title>Notice of Compliance (NOC) Data Extracts</title>
+  <id>https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/notice-compliance/database/data-extract.html</id>
+  <link href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/notice-compliance/database/data-extract.html" />
+  <author>
+    <name>Health Canada</name>
+    <uri>https://www.canada.ca/en/health-canada.html</uri>
+  </author>
+  <updated>2026-12-18T13:40:57-05:00</updated>
+  <published>2026-12-18T13:40:57-05:00</published>
+  <summary>The data extract is a series of compressed ASCII text files of the Notice of Compliance (NOC) database. </summary>
+  <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+</entry>
+    
+<entry>
+  <title>Register of Innovative Drugs</title>
+  <id>https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/register-innovative-drugs.html</id>
+  <link href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/register-innovative-drugs.html" />
+  <author>
+    <name>Health Canada</name>
+    <uri>https://www.canada.ca/en/health-canada.html</uri>
+  </author>
+  <updated>2026-12-18T10:17:57-05:00</updated>
+  <published>2026-12-18T10:17:57-05:00</published>
+  <summary>A listing of drugs pursuant to sub-section C.08.004.1(9) of the Food and Drug Regulations.</summary>
+  <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+</entry>
+<entry>
+       <title>Summary Basis of Decision for Hernexeos</title>
+        <id>https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1796656228276</id>
+        <link href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1796656228276" />
+        <author>
+            <name>Health Canada</name>
+            <uri>https://www.canada.ca/en/health-canada.html</uri>
+        </author>
+        <updated>2026-12-16T15:15:00-05:00</updated>
+        <published>2026-12-16T15:15:00-05:00</published>
+        <summary>Health Canada Summary Basis of Decision 2026-12-07. Hernexeos, 60 mg zongertinib, tablet, Boehringer Ingelheim (Canada) Ltd. Submission Control Number 304237</summary>
+        <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    </entry>
+    <entry>
+        <title>Summary Basis of Decision for Jascayd</title>
+        <id>https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1796739958215</id>
+        <link href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1796739958215" />
+        <author>
+            <name>Health Canada</name>
+            <uri>https://www.canada.ca/en/health-canada.html</uri>
+        </author>
+        <updated>2026-12-16T15:15:00-05:00</updated>
+        <published>2026-12-16T15:15:00-05:00</published>
+        <summary>Health Canada Summary Basis of Decision 2026-12-08. Jascayd, 9 mg and 18 mg nerandomilast, tablet, Boehringer Ingelheim (Canada) Ltd. Submission Control Number 302973</summary>
+        <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    </entry>
+    <entry>
+        <title>Summary Basis of Decision for Kisunla</title>
+        <id>https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1795638660515</id>
+        <link href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1795638660515" />
+        <author>
+            <name>Health Canada</name>
+            <uri>https://www.canada.ca/en/health-canada.html</uri>
+        </author>
+        <updated>2026-12-16T15:15:00-05:00</updated>
+        <published>2026-12-16T15:15:00-05:00</published>
+        <summary>Health Canada Summary Basis of Decision 2026-11-25. Kisunla, 17.5 mg/mL donanemab, solution for infusion, Eli Lilly Canada Inc. Submission Control Number 282096</summary>
+        <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    </entry> 
+    <entry>
+        <title>Summary Basis of Decision for Myqorzo</title>
+        <id>https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1797361601008</id>
+        <link href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1797361601008" />
+        <author>
+            <name>Health Canada</name>
+            <uri>https://www.canada.ca/en/health-canada.html</uri>
+        </author>
+        <updated>2026-12-16T15:15:00-05:00</updated>
+        <published>2026-12-16T15:15:00-05:00</published>
+        <summary>Health Canada Summary Basis of Decision 2026-12-15. Myqorzo, 5 mg, 10 mg, 15 mg, 20 mg aficamten, tablet, Cytokinetics, Incorporated. Submission Control Number 300660</summary>
+        <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    </entry>
+    <entry>
+        <title>Summary Basis of Decision for Scenesse</title>
+        <id>https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1795013084487</id>
+        <link href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1795013084487" />
+        <author>
+            <name>Health Canada</name>
+            <uri>https://www.canada.ca/en/health-canada.html</uri>
+        </author>
+        <updated>2026-12-16T15:15:00-05:00</updated>
+        <published>2026-12-16T15:15:00-05:00</published>
+        <summary>Health Canada Summary Basis of Decision 2026-11-17. Scenesse, 16 mg afamelanotide, implant, Clinuvel, Inc. Submission Control Number 290853</summary>
+        <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    </entry>
+    <entry>
+        <title>Summary Basis of Decision for Vanrafia</title>
+        <id>https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1794942380764</id>
+        <link href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1794942380764" />
+        <author>
+            <name>Health Canada</name>
+            <uri>https://www.canada.ca/en/health-canada.html</uri>
+        </author>
+        <updated>2026-12-16T15:15:00-05:00</updated>
+        <published>2026-12-16T15:15:00-05:00</published>
+        <summary>Health Canada Summary Basis of Decision 2026-11-16. Vanrafia, 0.75 mg atrasentan, film-coated tablet, Novartis Pharmaceuticals Canada Inc. Submission Control Number 296219</summary>
+        <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+    </entry>
+  <entry>
+    <title>Updated Register of Certificates of Supplementary Protection and Applications</title>
+    <id>https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/register-certificates.html</id>
+    <link href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/register-certificates.html" />
+    <author>
+      <name>Health Canada</name>
+      <uri>https://www.canada.ca/en/health-canada.html</uri>
+    </author>
+    <updated>2026-12-15T11:00:00-05:00</updated>
+    <published>2026-12-15T11:00:00-05:00</published>
+    <summary>Listing of drugs pursuant to sub-section 120(1) of the Certificate of Supplementary Protection Regulations.</summary>
+    <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+  </entry>
+  <entry>
+    <title>Register of Innovative Drugs</title>
+    <id>https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/register-innovative-drugs.html</id>
+    <link href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/register-innovative-drugs.html" />
+    <author>
+      <name>Health Canada</name>
+      <uri>https://www.canada.ca/en/health-canada.html</uri>
+    </author>
+    <updated>2026-12-11T15:00:00-05:00</updated>
+    <published>2026-12-11T15:00:00-05:00</published>
+    <summary>A listing of drugs pursuant to sub-section C.08.004.1(9) of the Food and Drug Regulations.</summary>
+    <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+  </entry>
+  <entry>
+    <title>Qualifying notice for Ocrevus SC (304768)</title>
+    <id>https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/notice-compliance/conditions/qualifying-notice-ocrevus-sc-304768.html</id>
+    <link href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/notice-compliance/conditions/qualifying-notice-ocrevus-sc-304768.html" />
+    <author>
+      <name>Health Canada</name>
+      <uri>https://www.canada.ca/en/health-canada.html</uri>
+    </author>
+    <updated>2026-12-10T09:55:00-05:00</updated>
+    <published>2026-12-10T09:55:00-05:00</published>
+    <summary>A Notice of Compliance with Conditions (NOC/c) is authorization to market a drug (i.e. a Notice of Compliance (NOC)), with the condition that the Sponsor undertake additional studies to verify the clinical benefit. Health Canada issues the NOC under section C.08.004 of the Food and Drug Regulations for a submission that qualifies under the Guidance Document: Notice of Compliance with Conditions (NOC/c).</summary>
+    <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+  </entry>
+  <entry>
+    <title>Consultation: Release of draft (Step 2) ICH S13: Nonclinical Safety Evaluation for Oligonucleotide Based Therapeutics</title>
+    <id>https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/consultations-notices.html</id>
+    <link href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/consultations-notices.html" />
+    <author>
+      <name>Health Canada</name>
+      <uri>https://www.canada.ca/en/health-canada.html</uri>
+    </author>
+    <updated>2026-12-09T14:30:00-05:00</updated>
+    <published>2026-12-09T14:30:00-05:00</published>
+    <summary>Health Canada has implemented and launched public consultations on several International Council for Harmonisation (ICH) guidelines, reflecting Canada’s ongoing commitment to global regulatory harmonization. Stakeholders are encouraged to review and provide feedback on the draft guidelines for consultation by the respective deadlines, as Health Canada will forward all comments to the ICH for consideration in the finalization process. Health Canada has begun implementing finalized guidelines. Stakeholders are encouraged to integrate these guidelines into their drug registration processes.</summary>
+    <rights>The material on this website is covered by the provisions of the Copyright Act, by Canadian laws, policies, regulations and international agreements. Such provisions serve to identify the information source and, in specific instances, to prohibit reproduction of materials without copyright clearance.</rights>
+  </entry>
+
+    
+</feed>
+
